@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import "./redesign.css";
+import "./booking-enhancements.css";
+import "./brand-intro.css";
+import "./home-unified.css";
+import "./booking-dialog.css";
+export const metadata: Metadata = {
+  title: "Jaguar Society Studio | Estilo con carácter",
+  description:
+    "Un espacio para el estilo, la precisión y el cuidado personal. Descubre la experiencia Jaguar Society Studio y reserva tu próximo ritual.",
+};
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="es">
+      <body>{children}</body>
+    </html>
+  );
+}

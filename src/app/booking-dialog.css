@@ -1,0 +1,206 @@
+.reserve-link {
+  border: 0;
+  cursor: pointer;
+}
+.mobile-booking-link {
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 13px 0;
+  font-size: 0.95rem;
+}
+.site .ritual-row {
+  position: relative;
+  padding: 28px 16px 25px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.site .ritual-row:hover,
+.site .ritual-row:focus-within {
+  background: #ededed;
+  box-shadow: inset 2px 0 #111;
+}
+.ritual-select {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ritual-row-bottom .ritual-selection-mark {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #1114;
+  border-radius: 50%;
+  color: #777;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.ritual-row:hover .ritual-selection-mark,
+.ritual-row:focus-within .ritual-selection-mark {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+.experience-details {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+.experience-details li {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid #ffffff24;
+}
+.experience-details svg {
+  flex: none;
+  margin-top: 3px;
+  color: #bbb;
+}
+.experience-details h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.experience-details p {
+  color: #aaa;
+  font-size: 0.875rem;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+.studio-editorial-copy .underlined-link {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #aaa;
+  color: inherit;
+  padding-inline: 0;
+}
+.booking-dialog {
+  width: min(760px, calc(100vw - 40px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #ffffff30;
+  background: #191919;
+  color: #eee;
+  scrollbar-gutter: stable;
+}
+.booking-dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(3px);
+}
+.booking-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #ffffff20;
+  background: #191919;
+}
+.booking-dialog-header .eyebrow {
+  font-size: 0.65rem;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+.site .booking-dialog-header h2 {
+  font:
+    400 1.7rem/1.2 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.booking-dialog-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  background: transparent;
+  color: #eee;
+  cursor: pointer;
+}
+.booking-dialog-close:hover {
+  background: #ffffff12;
+}
+.site .booking-dialog .booking-panel {
+  width: 100%;
+  max-width: none;
+  border: 0;
+  padding: 24px;
+}
+.selected-service-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  background: #ffffff06;
+  border: 1px solid #ffffff24;
+}
+.selected-service-summary > div {
+  display: grid;
+  gap: 3px;
+}
+.selected-service-summary small {
+  color: #aaa;
+  font-size: 0.75rem;
+}
+.selected-service-summary strong {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.selected-service-summary span {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+.selected-service-summary button {
+  flex: none;
+  color: #ddd;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #777;
+  padding: 3px 0;
+  font-size: 0.8rem;
+}
+@media (max-width: 600px) {
+  .booking-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+  .booking-dialog-header {
+    padding: 16px;
+    gap: 12px;
+  }
+  .site .booking-dialog-header h2 {
+    font-size: 1.4rem;
+  }
+  .site .booking-dialog .booking-panel {
+    padding: 18px 14px;
+  }
+  .selected-service-summary {
+    align-items: start;
+    padding: 12px;
+    gap: 10px;
+  }
+  .selected-service-summary button {
+    font-size: 0.75rem;
+  }
+}

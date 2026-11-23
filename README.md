@@ -1,0 +1,131 @@
+# Jaguar Society Studio
+
+## Dirección visual revisada
+
+La propuesta pública activa está en `src/components/landing-v2.tsx` y `src/app/redesign.css`. Usa blanco, negro y grises neutros; portada asimétrica con el símbolo del jaguar, servicios en formato de carta, fotografía monocromática y secciones claras/oscuras. La versión previa se conserva en `landing.tsx` como referencia.
+
+`src/app/booking-enhancements.css` añade una franja de movimiento continuo con pausa manual y soporte de reducción de movimiento, un acceso flotante a WhatsApp y un panel de reservas compacto. WhatsApp usa `NEXT_PUBLIC_BUSINESS_PHONE`; sin número, abre WhatsApp con el mensaje preparado para elegir destinatario. No se envía ningún mensaje automáticamente.
+
+`src/components/booking-calendar.tsx` reemplaza el selector nativo de fecha: mes visible, navegación entre meses, fechas pasadas y días cerrados deshabilitados según `schedule.days`, selección por teclado con flechas y confirmación con Enter/Espacio. Las funciones de calendario están en `src/lib/calendar.ts`. El paso de datos conserva los campos al volver a pasos anteriores y usa una cuadrícula compacta en escritorio.
+
+El símbolo representa medio rostro de un jaguar: manchas separadas, un ojo protagonista y contornos construidos con espacio negativo. La composición asimétrica y el contraste alto trasladan esa identidad a la página. El nombre utiliza las imágenes de marca, en lugar de reconstruirlo con texto HTML.
+
+Los PNG descargables están en `output/logos-png/` y `output/Jaguar-logos-PNG.zip`. Las seis variantes originales se convirtieron directamente desde los JPG, conservando sus fondos y lienzos. `jaguar-logo-transparente.png` es una extracción con ImageGen, revisada visualmente, con canal alfa; puede presentar diferencias mínimas respecto al archivo maestro. Para impresión o precisión vectorial, usar el original editable cuando esté disponible. La extracción descartada con resplandor no se utiliza en el proyecto.
+
+Versión básica en Next.js App Router, TypeScript, Tailwind CSS, componentes de estilo shadcn/ui, PostgreSQL, Prisma y Zod. Proyecto local: no se ha publicado.
+
+## Ejecutar
+
+Requiere Node.js 20.9 o posterior, npm y PostgreSQL.
+
+```sh
+npm install
+npm run db:generate
+npm run dev
+```
+
+Abre http://127.0.0.1:3000. Sin `DATABASE_URL`, la landing funciona en vista previa con catálogo y disponibilidad de muestra. La confirmación de reservas está deshabilitada y no simula un registro exitoso.
+
+En el entorno actual, `npm` no está en el PATH. Se preparó una copia temporal del CLI oficial. Mientras exista esa carpeta, puedes iniciar la vista previa desde PowerShell con:
+
+```powershell
+node "$env:TEMP\jaguar-npm\package\bin\npm-cli.js" run dev
+```
+
+Para una instalación permanente, instala Node.js con npm y utiliza los comandos habituales anteriores.
+
+## Preparar base de datos
+
+1. Crea una base PostgreSQL llamada `jaguar`.
+2. Copia `.env.example` a `.env` y completa los valores.
+3. Define una contraseña administrativa fuerte y un `SESSION_SECRET` aleatorio de al menos 32 caracteres.
+4. Ejecuta:
+
+```sh
+npm run db:generate
+npm run db:push
+npm run db:seed
+```
+
+El seed carga servicios, profesionales y administrador. Usa datos de muestra: reemplaza nombres, precios y servicios en `src/lib/catalog.ts` antes de cargar la agenda real. Al repetir el seed se actualizan esos registros y la contraseña administrativa. Los horarios se configuran exclusivamente en `src/lib/schedule.ts`; referencia inicial: lunes a sábado, 10:00–19:00, intervalos de 30 minutos. Se consideran la duración de cada servicio y los solapamientos. La zona horaria del negocio es `America/Guayaquil`.
+
+## Variables
+
+Consulta `.env.example` para la lista completa.
+
+- `DATABASE_URL`: conexión PostgreSQL, solo servidor.
+- `SESSION_SECRET`: firma de sesión administrativa, solo servidor.
+- `ADMIN_USERNAME`, `ADMIN_PASSWORD`: credenciales usadas por el seed; la contraseña se guarda con scrypt y sal aleatoria.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`: proveedor transaccional y remitente corporativo verificado. Puerto 465 usa TLS; 587 usa STARTTLS. Configura SPF/DKIM en tu proveedor.
+- `NEXT_PUBLIC_BUSINESS_ADDRESS`, `NEXT_PUBLIC_BUSINESS_PHONE`, `NEXT_PUBLIC_BUSINESS_EMAIL`, `NEXT_PUBLIC_INSTAGRAM_URL`: información pública real. El teléfono de WhatsApp debe incluir código de país. Sin estos valores, contacto muestra ejemplos identificados (dirección, teléfono y correo ficticios). Los ejemplos de teléfono/correo no generan enlaces de llamada o envío. Reinicia/recompila tras cambiarlos.
+- `NEXT_PUBLIC_MAP_QUERY`: dirección o coordenadas para centrar el mapa de Google Maps. Si falta, usa la dirección configurada; si tampoco existe, muestra Guayaquil como mapa de referencia, identificado como ejemplo.
+- `LOYALTY_POINTS_PER_VISIT`, `LOYALTY_REWARD_THRESHOLD`, `LOYALTY_REWARD_LABEL`: puntos por visita, umbral y nombre de recompensa. Usa enteros positivos. El método inicial de ejemplo es 5 puntos por visita completada y un corte de cortesía por 50 puntos (10 visitas). La explicación pública y el panel leen la misma configuración. Está pendiente de acuerdo con el negocio; reservar no suma puntos y canjear descuenta el umbral.
+
+## Comportamiento
+
+- Reserva: servicio, profesional, fecha/hora y datos. Validación Zod en servidor, transacción serializable y comprobación de solapamientos. No acepta horarios pasados.
+- Confirmación visual y una plantilla principal de correo. Si SMTP falla, la reserva permanece guardada y se comunica al cliente que el correo no se envió. No hay recordatorios ni campañas.
+- `/admin/login`: acceso con usuario/contraseña, cookie HttpOnly, SameSite y duración de ocho horas. El proceso limita intentos de acceso; en despliegues con varias instancias debe trasladarse ese límite a almacenamiento compartido. HTTPS requerido en producción.
+- `/admin`: reservas del día, filtro por fecha y datos del cliente. Fidelidad: completar visita, ajuste manual con motivo, progreso y registro de recompensa. Registrar una visita dos veces no duplica puntos. Canjear recompensa descuenta el umbral configurado.
+- No incluye modificación/cancelación de reservas, CRUD de servicios/profesionales, ecommerce, pagos, reportes ni otras funciones excluidas.
+- Animaciones con CSS e Intersection Observer; navegación por anchors, menú móvil, estados de selección/carga/error/éxito. Respeta `prefers-reduced-motion`.
+
+## Validación y producción
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
+
+Antes de habilitar el negocio, sustituye el catálogo de muestra, dirección, horario, contacto y perfiles; configura PostgreSQL y SMTP y verifica una reserva y su correo con esos servicios reales.
+
+## Archivos
+
+- `src/app/page.tsx`, `layout.tsx`, `globals.css`: entrada pública, metadatos y diseño responsive.
+- `src/components/landing.tsx`, `booking-form.tsx`, `ui/button.tsx`: experiencia pública, reservas y botón reutilizable.
+- `src/app/api/{catalog,availability,bookings}/route.ts`: catálogo, disponibilidad y registro.
+- `src/app/admin/`: acceso y administración limitada.
+- `src/lib/`: catálogo, horarios, Prisma, autenticación, correo y utilidades.
+- `prisma/schema.prisma`, `prisma/seed.ts`: modelos y datos iniciales.
+- `public/brand/`: identidad suministrada, recortada y optimizada para web sin redibujar el logo.
+- `public/images/`: fotografías editoriales de referencia de Unsplash; no representan al equipo ni al local real. Sustituir por fotografías del estudio cuando estén disponibles.
+- Configuración: `package.json`, lockfile, `tsconfig.json`, `postcss.config.mjs`, `eslint.config.mjs`, `components.json`, `.env.example`, `.gitignore`.
+
+Las fotografías de referencia se obtuvieron de `images.unsplash.com`, identificadores `photo-1503951914875-452162b0f3f1` y `photo-1621605815971-fbc98d665033`.
+
+## Introducción de marca
+
+La bienvenida se reproduce automáticamente al abrir / o /#inicio: jaguar con el nombre debajo, seguido de un desplazamiento del mismo símbolo hacia su posición central en la portada de Inicio mientras se revela la portada, en unos 4 segundos. No depende del scroll ni añade espacio vertical a la página. Mientras se reproduce, el desplazamiento queda temporalmente deshabilitado y el contenido de fondo no recibe foco. Al terminar, se restaura el scroll libre y la dirección queda en /#inicio. Incluye Saltar introducción; con movimiento reducido se omite. Los enlaces directos a otras secciones también omiten la entrada.
+
+Implementación: src/components/brand-intro.tsx y src/app/brand-intro.css. WhatsApp usa un acceso circular monocromo con etiqueta al enfocar o pasar el cursor.
+Copia previa a la transición conectada: ../jaguar-web-basic-backups/antes-transicion-conectada-20261123-145008.zip. Contiene fuentes, recursos y configuración del proyecto; excluye dependencias, compilaciones, salidas y credenciales locales.
+
+El recorrido usa una curva con aceleración y desaceleración suaves. La portada se revela en el tramo final. El fondo de la raíz iguala el color de bienvenida mientras el scroll está bloqueado, y una máscara CSS elimina los bordes defectuosos del PNG original sin modificar el archivo de marca.
+
+Inicio usa ahora un único fondo oscuro continuo con la bienvenida: jaguar central arriba, mensaje y reserva debajo, y encabezado oscuro mientras Inicio esté activo. Estilos: src/app/home-unified.css. Copia previa: ../jaguar-web-basic-backups/antes-inicio-unificado-20261123-150140.zip.
+
+## Servicios y agenda integrada
+
+El recorrido público es Inicio, Servicios, Experiencia, Fidelidad y Contacto. Se eliminan las secciones independientes de Reservas y de perfiles provisionales del equipo. Elegir servicio abre el mismo diálogo de agenda que Agendar, con el servicio preseleccionado y el paso Profesional activo. Agendar empieza por Servicio. El diálogo permite cambiar la selección, conserva los pasos existentes, atrapa el foco de forma nativa, se cierra con Escape o su botón y devuelve el foco al origen. La agenda de muestra continúa sin registrar reservas reales.
+
+Archivos: src/components/booking-dialog.tsx, booking-form.tsx, landing-v2.tsx y src/app/booking-dialog.css. Copia previa: ../jaguar-web-basic-backups/antes-reserva-integrada-20261123-151522.zip.
+
+
+En Servicios, cada fila completa abre la agenda. El hover y el foco resaltan la fila; no queda ninguna marca de selección persistente al cerrar el diálogo. No hay botones de texto separados dentro de las filas; el control completo es accesible con teclado y anuncia el servicio que se agenda.
+
+
+## Panel administrativo
+
+- `/admin`: panel protegido con resumen por fecha, agenda con filtros de cliente/servicio, estado y profesional, fichas de clientes y gestión de fidelidad.
+- `/admin/login`: acceso con usuario y contraseña existentes. Requiere `DATABASE_URL`, `SESSION_SECRET` y el administrador creado con el seed documentado.
+- `/admin/preview`: vista interactiva disponible únicamente en desarrollo. Usa datos ficticios en memoria del navegador; permite probar visitas, ajustes y canjes sin guardar datos ni enviar correos. Restablecer recupera los ejemplos iniciales. En producción devuelve 404.
+- Completar una visita suma puntos una sola vez y no permite completar fechas futuras. Los ajustes requieren motivo y no permiten saldos negativos. El canje descuenta los puntos y registra recompensa y movimiento en la misma transacción.
+- Los indicadores muestran reservas, pendientes, visitas completadas y valor de los servicios agendados; este último no representa cobros.
+- Conserva la configuración de puntos y recompensas de `src/lib/loyalty.ts`. Los estilos del panel están delimitados a sus componentes en `src/app/admin/admin.css`.
+
+Copia anterior al dashboard: `../jaguar-web-basic-backups/antes-dashboard-admin-20261123-161114.zip`.
+
+Las citas distinguen Pendiente, Completada, No asistió y Cancelada. En la agenda, Más opciones permite registrar inasistencia o cancelación únicamente para citas pendientes. No se suman puntos y el estado permanece en Citas recientes del cliente (últimas 10 citas). Las inasistencias solo pueden registrarse para hoy o fechas pasadas. No se modifican visitas ya completadas.
+Para una base existente, ejecutar `prisma/upgrade-booking-status.sql` antes del despliegue; conserva las visitas completadas y sus puntos. Para una base nueva, `prisma db push` crea el esquema actualizado. La vista de ejemplo permite probar los estados sin base de datos.

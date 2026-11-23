@@ -1,0 +1,18 @@
+import { db } from "@/lib/db";
+import { services, professionals } from "@/lib/catalog";
+export async function GET() {
+  if (!process.env.DATABASE_URL)
+    return Response.json({ services, professionals, demo: true });
+  try {
+    return Response.json({
+      services: await db.service.findMany(),
+      professionals: await db.professional.findMany(),
+      demo: false,
+    });
+  } catch {
+    return Response.json(
+      { error: "No se pudo cargar el catálogo." },
+      { status: 503 },
+    );
+  }
+}

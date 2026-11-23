@@ -1,0 +1,171 @@
+html.jaguar-intro-active {
+  background: #202020;
+}
+.brand-intro {
+  --intro-symbol-opacity: 0;
+  --intro-name-opacity: 0;
+  --intro-name-offset: 12px;
+  --intro-cover: 1;
+  --intro-chrome: 1;
+  position: relative;
+  height: 0;
+  pointer-events: none;
+}
+.brand-intro.intro-bypassed {
+  display: none;
+}
+.intro-stage {
+  display: contents;
+  color: #eee;
+  pointer-events: auto;
+  touch-action: none;
+}
+.intro-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: auto;
+  touch-action: none;
+  background: #202020;
+  width: 100vw;
+  right: auto;
+  opacity: var(--intro-cover);
+  will-change: opacity;
+}
+.intro-caption,
+.intro-skip {
+  position: fixed;
+  top: 35px;
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+  z-index: 52;
+  opacity: var(--intro-chrome);
+}
+.intro-caption {
+  left: 5vw;
+  color: #999;
+}
+.intro-skip {
+  right: 5vw;
+  letter-spacing: 0.025em;
+  border-bottom: 1px solid #777;
+  padding-bottom: 5px;
+  pointer-events: auto;
+}
+.intro-skip:hover {
+  color: #fff;
+  border-color: #fff;
+}
+.intro-skip:focus-visible {
+  outline: 2px solid #eee;
+  outline-offset: 6px;
+}
+.brand-intro[data-chrome-hidden="true"] .intro-caption,
+.brand-intro[data-chrome-hidden="true"] .intro-skip {
+  visibility: hidden;
+}
+.intro-origin {
+  position: fixed;
+  width: min(36vw, 360px);
+  height: min(52svh, 470px);
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+}
+.intro-symbol {
+  position: fixed;
+  z-index: 51;
+  inset: 0;
+  opacity: var(--intro-symbol-opacity);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+.intro-symbol img {
+  position: absolute;
+  max-width: none;
+  height: 185%;
+  width: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: grayscale(1);
+  /* The supplied PNG has a discolored outermost column. */
+  clip-path: inset(1px);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 3%,
+    #000 97%,
+    transparent
+  );
+  transform-origin: top left;
+  will-change: transform;
+}
+.intro-name {
+  position: fixed;
+  z-index: 52;
+  width: min(56vw, 420px);
+  aspect-ratio: 190 / 55;
+  overflow: hidden;
+  top: 80%;
+  left: 50%;
+  opacity: var(--intro-name-opacity);
+  transform: translate(-50%, calc(-50% + var(--intro-name-offset)));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.intro-name img {
+  position: absolute;
+  width: 114.74%;
+  height: auto;
+  max-width: none;
+  left: -7.37%;
+  top: -254.55%;
+  filter: grayscale(1) invert(1);
+}
+.brand-intro[data-finished="true"] .intro-stage {
+  visibility: hidden;
+}
+.site:has(.brand-intro:not(.intro-bypassed):not([data-finished="true"]))
+  .jaguar-art,
+.site:has(.brand-intro:not(.intro-bypassed):not([data-finished="true"]))
+  .whatsapp-shortcut,
+.site:has(.brand-intro:not(.intro-bypassed):not([data-finished="true"]))
+  .back-top {
+  visibility: hidden;
+}
+@media (max-width: 600px) {
+  .intro-caption,
+  .intro-skip {
+    top: 24px;
+    font-size: 0.65rem;
+  }
+  .intro-caption {
+    left: 24px;
+    max-width: 110px;
+    line-height: 1.6;
+  }
+  .intro-skip {
+    right: 24px;
+  }
+  .intro-origin {
+    width: 74vw;
+    height: 46svh;
+    top: 40%;
+  }
+  .intro-name {
+    width: 72vw;
+    top: 76%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro {
+    display: none;
+  }
+  .intro-symbol img,
+  .intro-name,
+  .intro-backdrop {
+    will-change: auto;
+  }
+}
