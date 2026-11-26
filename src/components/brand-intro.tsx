@@ -241,6 +241,7 @@ export function BrandIntro() {
             width={1254}
             height={1254}
             sizes="700px"
+            unoptimized
             alt=""
             preload
           />

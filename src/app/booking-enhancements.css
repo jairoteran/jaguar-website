@@ -1,4 +1,4 @@
-/* A quiet moving brand strip, with an explicit pause control. */
+/* A continuous strip with equal spacing on either side of each separator. */
 .site .brand-line {
   display: block;
   position: relative;
@@ -8,43 +8,27 @@
 .brand-line-track {
   display: flex;
   width: max-content;
-  animation: brand-drift 42s linear infinite;
+  animation: brand-drift 64s linear infinite;
 }
 .brand-line-group {
   display: flex;
   align-items: center;
-  justify-content: space-around;
   flex-shrink: 0;
-  min-width: 100vw;
-  gap: clamp(35px, 4vw, 90px);
-  padding-inline: 45px;
+  gap: 0;
 }
 .brand-line-item {
   display: inline-flex;
   align-items: center;
-  gap: clamp(35px, 4vw, 90px);
+  gap: max(28px, 3vw);
+  padding-right: max(28px, 3vw);
   white-space: nowrap;
 }
 .brand-line-item svg {
   flex-shrink: 0;
 }
-.stripe-paused .brand-line-track,
 .brand-line:hover .brand-line-track,
 .brand-line:focus-within .brand-line-track {
   animation-play-state: paused;
-}
-.stripe-toggle {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  border: 1px solid #1112;
-  background: #e7e7e7;
-  color: #333;
-  width: 30px;
-  height: 30px;
 }
 @keyframes brand-drift {
   to {
@@ -334,19 +318,18 @@
 }
 @media (max-width: 600px) {
   .brand-line-group {
-    min-width: max-content;
-    gap: 38px;
-    padding-inline: 25px;
+    gap: 0;
   }
   .brand-line-item {
-    gap: 38px;
+    gap: 28px;
+    padding-right: 28px;
   }
   .site .brand-line {
     font-size: 0.65rem;
     padding-block: 18px;
   }
   .brand-line-track {
-    animation-duration: 32s;
+    animation-duration: 64s;
   }
   .site .booking-panel {
     padding: 20px 16px;
@@ -405,11 +388,12 @@
     flex-wrap: wrap;
   }
   .brand-line-group[aria-hidden="true"],
-  .stripe-toggle {
+  .brand-line-item[aria-hidden="true"] {
     display: none;
   }
   .brand-line-item {
     gap: 16px;
+    padding-right: 0;
   }
   .whatsapp-shortcut {
     transition: none;

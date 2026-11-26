@@ -414,7 +414,11 @@ export function BookingForm({ initialService }: { initialService: string }) {
                     </div>
                     <p className="sample-note">
                       Usaremos tus datos para gestionar esta reserva y su
-                      confirmación.
+                      confirmación.{" "}
+                      <a href="/privacidad" target="_blank" rel="noreferrer">
+                        Consulta la información de privacidad
+                      </a>
+                      .
                     </p>
                     <Button type="submit" disabled={saving || demo}>
                       {saving ? (

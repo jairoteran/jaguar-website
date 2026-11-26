@@ -6,7 +6,7 @@ export async function GET(req: Request) {
   const date = q.get("date") || "";
   const professionalId = q.get("professional") || "";
   const serviceId = q.get("service") || "";
-  if (!process.env.DATABASE_URL) {
+  if (process.env.BOOKINGS_ENABLED !== "true" || !process.env.DATABASE_URL) {
     const s = services.find((s) => s.id === serviceId);
     return Response.json({
       slots: s ? slotsFor(date, s.duration) : [],

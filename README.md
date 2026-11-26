@@ -4,7 +4,7 @@
 
 La propuesta pública activa está en `src/components/landing-v2.tsx` y `src/app/redesign.css`. Usa blanco, negro y grises neutros; portada asimétrica con el símbolo del jaguar, servicios en formato de carta, fotografía monocromática y secciones claras/oscuras. La versión previa se conserva en `landing.tsx` como referencia.
 
-`src/app/booking-enhancements.css` añade una franja de movimiento continuo con pausa manual y soporte de reducción de movimiento, un acceso flotante a WhatsApp y un panel de reservas compacto. WhatsApp usa `NEXT_PUBLIC_BUSINESS_PHONE`; sin número, abre WhatsApp con el mensaje preparado para elegir destinatario. No se envía ningún mensaje automáticamente.
+`src/app/booking-enhancements.css` añade una franja de movimiento continuo con separación uniforme y soporte de reducción de movimiento, un acceso flotante a WhatsApp y un panel de reservas compacto. WhatsApp usa `NEXT_PUBLIC_BUSINESS_PHONE`; sin número, abre WhatsApp con el mensaje preparado para elegir destinatario. No se envía ningún mensaje automáticamente.
 
 `src/components/booking-calendar.tsx` reemplaza el selector nativo de fecha: mes visible, navegación entre meses, fechas pasadas y días cerrados deshabilitados según `schedule.days`, selección por teclado con flechas y confirmación con Enter/Espacio. Las funciones de calendario están en `src/lib/calendar.ts`. El paso de datos conserva los campos al volver a pasos anteriores y usa una cuadrícula compacta en escritorio.
 
@@ -104,7 +104,7 @@ Copia previa a la transición conectada: ../jaguar-web-basic-backups/antes-trans
 
 El recorrido usa una curva con aceleración y desaceleración suaves. La portada se revela en el tramo final. El fondo de la raíz iguala el color de bienvenida mientras el scroll está bloqueado, y una máscara CSS elimina los bordes defectuosos del PNG original sin modificar el archivo de marca.
 
-Inicio usa ahora un único fondo oscuro continuo con la bienvenida: jaguar central arriba, mensaje y reserva debajo, y encabezado oscuro mientras Inicio esté activo. Estilos: src/app/home-unified.css. Copia previa: ../jaguar-web-basic-backups/antes-inicio-unificado-20261123-150140.zip.
+La versión del 23 de noviembre usaba un único fondo oscuro continuo con la bienvenida: jaguar central arriba, mensaje y reserva debajo, y encabezado oscuro mientras Inicio esté activo. Estilos: src/app/home-unified.css. Copia previa: ../jaguar-web-basic-backups/antes-inicio-unificado-20261123-150140.zip.
 
 ## Servicios y agenda integrada
 
@@ -129,3 +129,26 @@ Copia anterior al dashboard: `../jaguar-web-basic-backups/antes-dashboard-admin-
 
 Las citas distinguen Pendiente, Completada, No asistió y Cancelada. En la agenda, Más opciones permite registrar inasistencia o cancelación únicamente para citas pendientes. No se suman puntos y el estado permanece en Citas recientes del cliente (últimas 10 citas). Las inasistencias solo pueden registrarse para hoy o fechas pasadas. No se modifican visitas ya completadas.
 Para una base existente, ejecutar `prisma/upgrade-booking-status.sql` antes del despliegue; conserva las visitas completadas y sus puntos. Para una base nueva, `prisma db push` crea el esquema actualizado. La vista de ejemplo permite probar los estados sin base de datos.
+
+## Actualización de la reunión del 25 de noviembre de 2026
+
+La animación de bienvenida y su llegada a Inicio usan ahora el mismo fondo claro (#f7f7f7), con el símbolo y el nombre de Jaguar en oscuro. Se conserva la duración, el desplazamiento del jaguar y el final en Inicio. El encabezado, los textos y los botones de Inicio siguen la misma paleta para evitar un salto de color. Los logos de bienvenida y encabezado se sirven directamente desde los recursos de marca.
+
+Las reservas se conectarán en una etapa futura al sistema que ya utiliza el estudio. Queda pendiente identificar el proveedor, conocer su API o enlace de agenda y confirmar permisos de acceso, disponibilidad y confirmaciones. La agenda actual sigue siendo una demostración; no se presenta como una integración ya realizada. Antes de activar registros reales, decidir qué sistema será la fuente de disponibilidad y reservas para evitar agendas duplicadas.
+
+Copia de la versión anterior: ../jaguar-web-basic-backups/antes-inicio-claro-20261125.zip.
+
+## Diseño y privacidad — 25 de noviembre de 2026
+
+Inicio mantiene el fondo claro y amplía un 12 % el símbolo. Servicios y Fidelidad usan fondo oscuro; Experiencia y Contacto, claro. Experiencia adapta su altura al espacio visible bajo el menú en escritorio, con los tres puntos en columnas desde 1200 px. En móvil el contenido fluye sin recortes ni desplazamiento forzado. Los ajustes están en `src/app/section-balance.css`.
+
+El mapa se conecta a Google únicamente después de pulsar Cargar mapa y se puede cerrar. Esta elección no se guarda: cada visita empieza sin mapa. No se incluyen analítica ni píxeles publicitarios, por lo que no se ha añadido un banner genérico que simule consentimiento. `/privacidad` y `/cookies` explican la configuración real y están marcadas como borradores no indexables. La cookie administrativa `jaguar-session` es técnica, dura ocho horas y se configura HttpOnly, SameSite=Lax y Secure en producción.
+
+`next.config.ts` añade nosniff, protección frente a incrustación, restricciones de permisos, política de referente y una CSP básica para objetos, formularios, marcos y base URI. HSTS solo se emite en producción y requiere servir la web mediante HTTPS. La CSP todavía no limita scripts mediante nonces; debe ajustarse y probarse con la integración definitiva, sin añadir dominios de forma indiscriminada. Se rechazan sesiones con vencimiento malformado o expirado.
+
+Las rutas de agenda pública requieren `BOOKINGS_ENABLED=true` además de base de datos. El valor por defecto es deshabilitado, incluso si se configura la base para usar el panel. No activar la agenda interna si el sistema del estudio será la fuente de reservas. El endpoint de escritura también comprueba origen cuando se proporciona y exige JSON. Estas comprobaciones no sustituyen protección contra abuso.
+
+Antes del lanzamiento: confirmar razón social/responsable, domicilio y contacto de privacidad; proveedor y contrato de alojamiento/reservas, transferencias y conservación; actualizar el aviso legal, habilitar HTTPS, backups con restauración comprobada, secretos aleatorios y control de acceso. El límite de intentos de login actual vive en memoria de un proceso: para producción hace falta un límite persistente compartido o protección equivalente del alojamiento, también para las reservas cuando se habiliten. Definir atención de derechos, borrado/retención e incidentes. Esta preparación técnica no equivale a una auditoría completa ni certifica cumplimiento legal.
+
+
+El menú incluye Inicio. Servicios ocupa al menos el alto visible bajo el encabezado. Experiencia utiliza un botón negro con calendario para abrir la agenda. El pie agrupa marca, enlaces legales y descripción sobre copyright, con distribuciones adaptadas a escritorio, ventanas estrechas y móvil. La franja no muestra botón de pausa; conserva el movimiento reducido del sistema y la pausa al pasar el cursor. Los avisos de muestra se retiraron del contenido editorial; la agenda conserva el aviso de que todavía no admite confirmaciones reales.

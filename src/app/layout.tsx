@@ -5,6 +5,8 @@ import "./booking-enhancements.css";
 import "./brand-intro.css";
 import "./home-unified.css";
 import "./booking-dialog.css";
+import "./section-balance.css";
+import "./privacy.css";
 export const metadata: Metadata = {
   title: "Jaguar Society Studio | Estilo con carácter",
   description:

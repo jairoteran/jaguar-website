@@ -1,0 +1,218 @@
+/* One horizontal row with three deliberate groups. */
+.site .site-footer {
+  padding-bottom: 28px;
+}
+.site .site-footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto minmax(240px, 1fr);
+  align-items: center;
+  gap: 40px;
+  border-top: 1px solid #ffffff26;
+  padding: 30px 0 0;
+}
+.footer-brand-group {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+}
+.footer-brand-group .wordmark-window {
+  transform: none;
+}
+.footer-information {
+  color: #999;
+  font-size: 0.875rem;
+  text-align: left;
+}
+.footer-legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 26px;
+  color: #ccc;
+  font-size: 0.875rem;
+}
+.footer-legal a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.site .site-footer-bottom .footer-closing {
+  width: auto;
+  justify-self: end;
+  text-align: right;
+  padding-right: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer-closing .footer-information {
+  text-align: inherit;
+  max-width: none;
+}
+.footer-copyright {
+  color: #999;
+  font-size: 0.8rem;
+}
+@media (max-width: 1400px) {
+  .site .site-footer {
+    padding-bottom: 76px;
+  }
+  .site .site-footer-bottom .footer-closing {
+    padding-right: 0;
+  }
+}
+@media (max-width: 1100px) {
+  .site .site-footer-bottom {
+    grid-template-columns: 160px minmax(0, 1fr) minmax(180px, 0.9fr);
+    gap: 24px;
+  }
+  .footer-brand-group .wordmark-window {
+    width: 160px;
+    height: 47px;
+  }
+  .footer-brand-group .wordmark-window img {
+    width: 184px;
+    height: 184px;
+    left: -12px;
+    top: -118px;
+  }
+  .footer-legal {
+    gap: 8px 18px;
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 700px) {
+  .site .site-footer-bottom {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px 20px;
+    padding-top: 24px;
+  }
+  .footer-brand-group {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .site .site-footer-bottom .footer-closing {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 190px;
+    gap: 5px;
+  }
+  .footer-brand-group .wordmark-window {
+    width: 130px;
+    height: 38px;
+  }
+  .footer-brand-group .wordmark-window img {
+    width: 149px;
+    height: 149px;
+    top: -96px;
+    left: -10px;
+  }
+  .footer-closing .footer-information {
+    font-size: 0.75rem;
+  }
+  .footer-copyright {
+    font-size: 0.75rem;
+  }
+  .footer-legal {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    flex-direction: row;
+    border-top: 1px solid #ffffff16;
+    padding-top: 18px;
+    gap: 12px 16px;
+    text-align: left;
+    font-size: 0.8125rem;
+  }
+}
+.map-privacy-placeholder {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 36px;
+  background: #e9e9e9;
+  color: #111;
+}
+.map-privacy-placeholder p {
+  max-width: 440px;
+  color: #555;
+  font-size: 0.875rem;
+}
+.map-privacy-placeholder button {
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  padding: 13px 20px;
+  cursor: pointer;
+}
+.map-privacy-placeholder a {
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+.map-disconnect {
+  margin: 12px;
+  padding: 8px 14px;
+  cursor: pointer;
+  background: #fff;
+  color: #111;
+  border: 1px solid #aaa;
+}
+.booking-panel .sample-note a {
+  text-decoration: underline;
+}
+.legal-page {
+  background: #f7f7f7;
+  color: #111;
+  min-height: 100svh;
+  padding: 40px max(24px, calc((100vw - 800px) / 2));
+}
+.legal-brand {
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+.legal-brand small {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+}
+.legal-draft {
+  padding: 16px;
+  border: 1px solid #aaa;
+  font-size: 0.875rem;
+  margin-bottom: 32px;
+}
+.legal-page h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.04em;
+}
+.legal-page h2 {
+  font-size: 1.3rem;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+.legal-page p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  color: #444;
+}
+.legal-page article a {
+  text-decoration: underline;
+}
+.legal-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-top: 1px solid #aaa;
+  margin-top: 40px;
+  padding-top: 24px;
+}

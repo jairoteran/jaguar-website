@@ -15,8 +15,7 @@ import {
   Phone,
   Mail,
   Gift,
-  Pause,
-  Play,
+  CalendarDays,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { BookingDialog } from "./booking-dialog";
@@ -24,6 +23,7 @@ import { BrandIntro } from "./brand-intro";
 import { services, business } from "@/lib/catalog";
 
 const links = [
+  ["inicio", "Inicio"],
   ["servicios", "Servicios"],
   ["experiencia", "Experiencia"],
   ["fidelidad", "Fidelidad"],
@@ -39,6 +39,7 @@ function Wordmark({ light = false }: { light?: boolean }) {
         height={1254}
         sizes="360px"
         alt="Jaguar Society Studio"
+        unoptimized
       />
     </span>
   );
@@ -56,9 +57,9 @@ export function Landing({
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("inicio");
-  const [stripePaused, setStripePaused] = useState(false);
   const [selection, setSelection] = useState({ service: "", revision: 0 });
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(false);
   const hasAddress = business.address !== "Dirección por confirmar";
   const mapQuery =
     business.mapQuery || (hasAddress ? business.address : "Guayaquil, Ecuador");
@@ -129,7 +130,7 @@ export function Landing({
           className="site-brand"
           aria-label="Jaguar Society Studio, inicio"
         >
-          <Wordmark light={active === "inicio"} />
+          <Wordmark />
         </a>
         <nav className="site-nav" aria-label="Navegación principal">
           {links.map(([id, name]) => (
@@ -221,7 +222,7 @@ export function Landing({
           </a>
         </section>
 
-        <div className={`brand-line ${stripePaused ? "stripe-paused" : ""}`}>
+        <div className="brand-line">
           <div className="brand-line-track">
             {[0, 1].map((copy) => (
               <div
@@ -229,32 +230,26 @@ export function Landing({
                 aria-hidden={copy === 1 ? true : undefined}
                 key={copy}
               >
-                {[
+                {Array.from({ length: 3 }, () => [
                   "PRECISIÓN",
                   "CARÁCTER",
                   "IDENTIDAD",
                   "JAGUAR SOCIETY STUDIO",
-                ].map((word) => (
-                  <span className="brand-line-item" key={word}>
-                    <span>{word}</span>
-                    <Plus size={13} aria-hidden="true" />
-                  </span>
-                ))}
+                ])
+                  .flat()
+                  .map((word, index) => (
+                    <span
+                      className="brand-line-item"
+                      key={`${word}-${index}`}
+                      aria-hidden={index >= 4 ? true : undefined}
+                    >
+                      <span>{word}</span>
+                      <Plus size={13} aria-hidden="true" />
+                    </span>
+                  ))}
               </div>
             ))}
           </div>
-          <button
-            type="button"
-            className="stripe-toggle"
-            aria-label={
-              stripePaused
-                ? "Reanudar movimiento de la franja"
-                : "Pausar movimiento de la franja"
-            }
-            onClick={() => setStripePaused(!stripePaused)}
-          >
-            {stripePaused ? <Play size={13} /> : <Pause size={13} />}
-          </button>
         </div>
 
         <section id="servicios" className="ritual-section page-padding">
@@ -311,10 +306,6 @@ export function Landing({
                 />
               </article>
             ))}
-            <p className="sample-note">
-              Servicios y precios de muestra, pendientes de confirmación del
-              estudio.
-            </p>
           </div>
         </section>
 
@@ -366,10 +357,10 @@ export function Landing({
             </ul>
             <button
               type="button"
-              className="underlined-link"
+              className="experience-booking-button"
               onClick={() => chooseService("")}
             >
-              Agendar mi visita <Plus size={18} />
+              <CalendarDays size={18} aria-hidden="true" /> Agendar una cita
             </button>
           </div>
         </section>
@@ -391,9 +382,6 @@ export function Landing({
               <span aria-hidden="true">=</span>
               <strong>{loyalty.pointsPerVisit} puntos</strong>
             </div>
-            <p className="sample-note">
-              Método inicial de ejemplo, pendiente de confirmación del estudio.
-            </p>
           </div>
           <div className="loyalty-method" data-reveal>
             <ol className="loyalty-steps">
@@ -462,27 +450,52 @@ export function Landing({
             </p>
           </div>
           <div className="visit-map">
-            <iframe
-              title={
-                hasAddress || business.mapQuery
-                  ? "Ubicación de Jaguar Society Studio"
-                  : "Mapa de referencia de Guayaquil, ubicación de ejemplo"
-              }
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            {mapLoaded ? (
+              <iframe
+                title={
+                  hasAddress || business.mapQuery
+                    ? "Ubicación de Jaguar Society Studio"
+                    : "Mapa de Guayaquil"
+                }
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                allowFullScreen
+              />
+            ) : (
+              <div className="map-privacy-placeholder">
+                <MapPin size={32} strokeWidth={1.3} aria-hidden="true" />
+                <h3>Encuentra tu próximo ritual.</h3>
+                <p>
+                  El mapa es de Google. Solo se conecta a ese servicio cuando lo
+                  cargas; Google podrá recibir tu dirección IP y otros datos del
+                  navegador.
+                </p>
+                <button type="button" onClick={() => setMapLoaded(true)}>
+                  Cargar mapa de Google
+                </button>
+                <a href="/cookies">Información sobre servicios externos</a>
+              </div>
+            )}
+            {mapLoaded && (
+              <button
+                className="map-disconnect"
+                type="button"
+                onClick={() => setMapLoaded(false)}
+              >
+                Cerrar mapa
+              </button>
+            )}
             <div className="map-caption">
               <span>
                 {hasAddress || business.mapQuery
                   ? "Ubicación del estudio"
-                  : "Mapa de ejemplo · Guayaquil"}
+                  : "Guayaquil, Ecuador"}
               </span>
               <a href={mapHref} target="_blank" rel="noreferrer">
                 {hasAddress || business.mapQuery
                   ? "Cómo llegar"
-                  : "Abrir mapa de referencia"}
+                  : "Ver en Google Maps"}
               </a>
             </div>
           </div>
@@ -493,13 +506,11 @@ export function Landing({
               <p>
                 {hasAddress ? business.address : "Av. Principal 123, Guayaquil"}
               </p>
-              {!hasAddress && <small>Dirección de ejemplo</small>}
             </div>
             <div>
               <Clock size={20} />
               <h3>Horario del estudio</h3>
               <p>{business.hours}</p>
-              <small>Horario inicial de referencia.</small>
             </div>
             <div>
               <Phone size={20} />
@@ -522,7 +533,6 @@ export function Landing({
               ) : (
                 <>
                   <p>+593 XX XXX XXXX</p>
-                  <small>Teléfono de ejemplo</small>
                 </>
               )}
             </div>
@@ -534,7 +544,6 @@ export function Landing({
               ) : (
                 <>
                   <p>hola@jaguar.example</p>
-                  <small>Correo de ejemplo</small>
                 </>
               )}
               {business.instagram && (
@@ -560,14 +569,24 @@ export function Landing({
           <span>TU HUELLA.</span>
         </div>
         <div className="site-footer-bottom">
-          <a
-            href="#inicio"
-            aria-label="Jaguar Society Studio, volver al inicio"
-          >
-            <Wordmark light />
-          </a>
-          <span>© {new Date().getFullYear()} Jaguar Society Studio</span>
-          <span className="footer-signoff">Barbería y cuidado personal.</span>
+          <div className="footer-brand-group">
+            <a
+              href="#inicio"
+              aria-label="Jaguar Society Studio, volver al inicio"
+            >
+              <Wordmark light />
+            </a>
+          </div>
+          <nav className="footer-legal" aria-label="Información legal">
+            <a href="/privacidad">Privacidad</a>
+            <a href="/cookies">Cookies y servicios externos</a>
+          </nav>
+          <div className="footer-closing">
+            <p className="footer-information">Barbería y cuidado personal.</p>
+            <span className="footer-copyright">
+              © {new Date().getFullYear()} Jaguar Society Studio
+            </span>
+          </div>
         </div>
       </footer>
       <a

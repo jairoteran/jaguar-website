@@ -1,0 +1,137 @@
+/* Alternate full-width surfaces; constrain only the content inside Services. */
+.site .ritual-section {
+  max-width: none;
+  min-height: calc(100svh - var(--site-header-compact-height));
+  align-content: center;
+  padding-inline: max(6vw, calc((100vw - 1268px) / 2));
+  background: #161616;
+  color: #f7f7f7;
+}
+.site .ritual-editorial > p:not(.eyebrow),
+.site .ritual-section .image-caption,
+.site .ritual-section .sample-note,
+.site .ritual-row > p {
+  color: #bdbdbd;
+}
+.site .ritual-row {
+  border-color: #ffffff30;
+}
+.site .ritual-row:hover,
+.site .ritual-row:focus-within {
+  background: #242424;
+  box-shadow: inset 2px 0 #eee;
+}
+.site .ritual-selection-mark {
+  border-color: #ffffff60;
+  color: #ddd;
+}
+.site .ritual-row:hover .ritual-selection-mark,
+.site .ritual-row:focus-within .ritual-selection-mark {
+  background: #eee;
+  color: #111;
+  border-color: #eee;
+}
+.site .studio-editorial {
+  background: #f7f7f7;
+  color: #111;
+}
+.site .studio-editorial-copy {
+  padding: clamp(28px, 4svh, 48px) 5vw;
+  align-self: center;
+}
+.site .studio-editorial-copy h2 span {
+  color: #707070;
+}
+.site .studio-editorial-copy > p:not(.eyebrow) {
+  color: #555;
+  max-width: 540px;
+  margin-top: 20px;
+}
+.site .studio-editorial-image {
+  min-height: 0;
+  align-self: stretch;
+}
+.site .experience-details {
+  margin-top: 20px;
+}
+.site .experience-details li {
+  padding: 12px 0;
+  border-color: #11111124;
+}
+.site .experience-details svg {
+  color: #555;
+}
+.site .experience-details p {
+  color: #555;
+}
+.experience-booking-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 14px 24px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.experience-booking-button:hover {
+  background: #333;
+}
+.site .society-section {
+  background: #161616;
+  color: #f7f7f7;
+}
+.site .society-section h2 span {
+  color: #aaa;
+}
+.site .society-copy > p:not(.eyebrow),
+.site .society-section .sample-note,
+.site .loyalty-steps p {
+  color: #bdbdbd;
+}
+.site .loyalty-equation,
+.site .loyalty-steps li,
+.site .method-number {
+  border-color: #ffffff35;
+}
+.site .loyalty-equation > span:nth-child(2) {
+  color: #aaa;
+}
+.site .reward-explainer {
+  background: #292929;
+}
+@media (min-width: 701px) {
+  .site .studio-editorial {
+    min-height: calc(100svh - var(--site-header-compact-height));
+  }
+}
+@media (min-width: 1200px) {
+  .site .experience-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .site .experience-details li {
+    display: block;
+  }
+  .site .experience-details svg {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .site .studio-editorial-copy h2 {
+    font-size: clamp(2.5rem, 11vw, 3.7rem);
+  }
+  .site .studio-editorial-image {
+    aspect-ratio: 1.5;
+  }
+  .site .studio-editorial-copy {
+    padding: 36px 24px 42px;
+  }
+}

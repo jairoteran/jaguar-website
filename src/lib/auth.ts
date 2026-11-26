@@ -26,12 +26,22 @@ export function createSession() {
   const expiry = String(Date.now() + 8 * 60 * 60 * 1000);
   return `${expiry}.${sign(expiry)}`;
 }
-export async function isAdmin() {
-  const token = (await cookies()).get("jaguar-session")?.value;
+export function validSession(token: string | undefined) {
   if (!token || !process.env.SESSION_SECRET) return false;
-  const [expiry, signature] = token.split(".");
-  if (!signature || Number(expiry) < Date.now()) return false;
+  const parts = token.split(".");
+  const [expiry, signature] = parts;
+  const expiresAt = Number(expiry);
+  if (
+    parts.length !== 2 ||
+    !signature ||
+    !Number.isSafeInteger(expiresAt) ||
+    expiresAt <= Date.now()
+  )
+    return false;
   const expected = Buffer.from(sign(expiry));
   const actual = Buffer.from(signature);
   return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
+export async function isAdmin() {
+  return validSession((await cookies()).get("jaguar-session")?.value);
 }

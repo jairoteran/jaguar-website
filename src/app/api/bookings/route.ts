@@ -13,13 +13,24 @@ const schema = z.object({
   email: z.email().max(200),
 });
 export async function POST(req: Request) {
-  if (!process.env.DATABASE_URL)
+  if (process.env.BOOKINGS_ENABLED !== "true" || !process.env.DATABASE_URL)
     return Response.json(
       {
         error:
           "Las reservas aún no están habilitadas. Estamos preparando la agenda del estudio.",
       },
       { status: 503 },
+    );
+  const origin = req.headers.get("origin");
+  if (origin && origin !== new URL(req.url).origin)
+    return Response.json(
+      { error: "Origen de solicitud no permitido." },
+      { status: 403 },
+    );
+  if (!req.headers.get("content-type")?.startsWith("application/json"))
+    return Response.json(
+      { error: "Formato de solicitud no permitido." },
+      { status: 415 },
     );
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success)

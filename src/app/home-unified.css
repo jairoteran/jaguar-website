@@ -1,27 +1,31 @@
-/* A single dark canvas continues the welcome scene into the homepage. */
+/* The same light canvas continues the welcome scene into the homepage. */
+html:has(.site),
+body:has(.site) {
+  background: #f7f7f7;
+}
 .site-header.is-home,
 .site-header.is-home.is-scrolled {
-  background: #202020;
-  color: #f5f5f5;
-  border-bottom-color: #ffffff12;
+  background: #f7f7f7;
+  color: #111;
+  border-bottom-color: #11111118;
   backdrop-filter: none;
 }
 .site-header.is-home .reserve-link {
-  background: #eee;
-  color: #111;
+  background: #111;
+  color: #fff;
 }
 .site-header.is-home .reserve-link:hover {
-  background: #fff;
+  background: #373737;
 }
 .site-header.is-home .site-menu-button {
-  color: #eee;
+  color: #111;
 }
 .site-header.is-home .site-mobile-nav {
-  background: #202020;
-  color: #eee;
+  background: #f7f7f7;
+  color: #111;
 }
 .site-header.is-home .site-mobile-nav a {
-  border-color: #ffffff24;
+  border-color: #11111124;
 }
 .identity-hero.home-unified {
   --home-header-height: 100px;
@@ -31,8 +35,8 @@
   height: calc(100svh - var(--home-header-height));
   min-height: 730px;
   max-height: 1100px;
-  background: #202020;
-  color: #f5f5f5;
+  background: #f7f7f7;
+  color: #111;
 }
 .home-unified .identity-art {
   position: relative;
@@ -42,10 +46,12 @@
   flex: 1 0 320px;
   min-height: 320px;
   margin: 0;
-  background: #202020;
+  background: #f7f7f7;
 }
 .home-unified .identity-art .jaguar-art {
-  height: 165%;
+  filter: grayscale(1) invert(1) brightness(1.2);
+  mix-blend-mode: multiply;
+  height: 185%;
   left: 50%;
   top: 50%;
 }
@@ -60,7 +66,7 @@
 }
 .home-unified .identity-copy .eyebrow {
   margin: 0 0 22px;
-  color: #aaa;
+  color: #666;
   font-size: 0.7rem;
   letter-spacing: 0.14em;
 }
@@ -68,11 +74,11 @@
   font-size: clamp(3.6rem, 6.3vw, 7rem);
   line-height: 0.97;
   letter-spacing: -0.065em;
-  color: #f5f5f5;
+  color: #111;
   width: auto;
 }
 .home-unified .identity-copy h1 span {
-  color: #999;
+  color: #777;
 }
 .home-unified .identity-copy-bottom {
   display: flex;
@@ -84,29 +90,29 @@
   margin: 0;
 }
 .home-unified .identity-copy-bottom p {
-  color: #b8b8b8;
+  color: #666;
   font-size: 1rem;
   line-height: 1.75;
   max-width: none;
   margin: 0;
 }
 .home-unified .identity-copy-bottom .button {
-  background: #eee;
-  color: #111;
-  border-color: #eee;
+  background: #111;
+  color: #fff;
+  border-color: #111;
   font-size: 0.875rem;
   min-height: 52px;
   padding: 14px 24px;
 }
 .home-unified .identity-copy-bottom .button:hover {
-  background: #fff;
+  background: #373737;
 }
 .home-unified .identity-explore {
   width: auto;
   margin: 0 6vw;
   padding: 20px 0 27px;
-  border-color: #ffffff28;
-  color: #bbb;
+  border-color: #11111128;
+  color: #555;
   font-size: 0.7rem;
 }
 @media (max-width: 1000px) {
