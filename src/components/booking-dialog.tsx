@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useAnimatedDialog } from "./use-animated-dialog";
 import { X } from "lucide-react";
 import { BookingForm } from "./booking-form";
 
@@ -15,27 +15,17 @@ export function BookingDialog({
   revision: number;
   onClose: () => void;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const element = dialog.current;
-    if (!open || !element) return;
-    const previousOverflow = document.documentElement.style.overflow;
-    element.showModal();
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      element.close();
-      document.documentElement.style.overflow = previousOverflow;
-    };
-  }, [open]);
+  const { dialog, close, onAnimationEnd } = useAnimatedDialog(open, onClose);
 
   return (
     <dialog
       ref={dialog}
-      className="booking-dialog"
+      className="booking-dialog animated-dialog"
+      onAnimationEnd={onAnimationEnd}
       aria-labelledby="booking-dialog-title"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        close();
       }}
     >
       {open && (
@@ -48,7 +38,7 @@ export function BookingDialog({
             <button
               type="button"
               className="booking-dialog-close"
-              onClick={onClose}
+              onClick={close}
               aria-label="Cerrar agenda"
             >
               <X size={22} />

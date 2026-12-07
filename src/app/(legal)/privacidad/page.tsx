@@ -7,11 +7,12 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1>Tu privacidad</h1>
-      <p>Actualizado el 25 de noviembre de 2026.</p>
+      <p>Actualizado el 6 de diciembre de 2026.</p>
       <p>
         Esta página explica el funcionamiento de la demostración actual. Los
-        servicios, precios, datos de contacto y reglas de fidelidad mostrados
-        son ejemplos.
+        datos de contacto del estudio siguen pendientes de completar. La oferta
+        de servicios y membresías corresponde a la información facilitada por el
+        estudio.
       </p>
       <h2>Quién está detrás de la web</h2>
       <p>

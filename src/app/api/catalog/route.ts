@@ -5,7 +5,9 @@ export async function GET() {
     return Response.json({ services, professionals, demo: true });
   try {
     return Response.json({
-      services: await db.service.findMany(),
+      services: await db.service.findMany({
+        where: { id: { in: services.map((service) => service.id) } },
+      }),
       professionals: await db.professional.findMany(),
       demo: false,
     });

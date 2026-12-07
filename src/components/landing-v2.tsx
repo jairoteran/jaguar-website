@@ -14,19 +14,19 @@ import {
   Instagram,
   Phone,
   Mail,
-  Gift,
   CalendarDays,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { BookingDialog } from "./booking-dialog";
 import { BrandIntro } from "./brand-intro";
+import { MembershipsSection } from "./memberships-section";
 import { services, business } from "@/lib/catalog";
 
 const links = [
   ["inicio", "Inicio"],
   ["servicios", "Servicios"],
   ["experiencia", "Experiencia"],
-  ["fidelidad", "Fidelidad"],
+  ["membresias", "Membresías"],
   ["contacto", "Contacto"],
 ];
 
@@ -45,15 +45,7 @@ function Wordmark({ light = false }: { light?: boolean }) {
   );
 }
 
-export function Landing({
-  loyalty,
-}: {
-  loyalty: {
-    pointsPerVisit: number;
-    rewardThreshold: number;
-    rewardLabel: string;
-  };
-}) {
+export function Landing() {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("inicio");
@@ -64,9 +56,6 @@ export function Landing({
   const mapQuery =
     business.mapQuery || (hasAddress ? business.address : "Guayaquil, Ecuador");
   const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
-  const visitsForReward = Math.ceil(
-    loyalty.rewardThreshold / loyalty.pointsPerVisit,
-  );
   const whatsappHref = `https://wa.me/${business.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hola, quisiera información sobre los servicios de Jaguar Society Studio.")}`;
   useEffect(() => {
     const scroll = () => setScrolled(window.scrollY > 40);
@@ -365,72 +354,7 @@ export function Landing({
           </div>
         </section>
 
-        <section id="fidelidad" className="society-section page-padding">
-          <div className="society-copy" data-reveal>
-            <p className="eyebrow">ASÍ FUNCIONA JAGUAR SOCIETY</p>
-            <h2>
-              TU VISITA.
-              <br />
-              <span>TU RECOMPENSA.</span>
-            </h2>
-            <p>
-              Cuidar tu estilo tiene recompensa. Visítanos, acumula puntos y
-              disfruta de un detalle de parte del estudio.
-            </p>
-            <div className="loyalty-equation">
-              <span>1 visita completada</span>
-              <span aria-hidden="true">=</span>
-              <strong>{loyalty.pointsPerVisit} puntos</strong>
-            </div>
-          </div>
-          <div className="loyalty-method" data-reveal>
-            <ol className="loyalty-steps">
-              <li>
-                <span className="method-number">1</span>
-                <div>
-                  <h3>Disfruta tu servicio</h3>
-                  <p>
-                    Reserva tu cita y visítanos para tu corte, barba o
-                    experiencia Jaguar.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="method-number">2</span>
-                <div>
-                  <h3>Suma {loyalty.pointsPerVisit} puntos</h3>
-                  <p>
-                    Al completar la visita, el equipo registra tus puntos.
-                    Reservar una cita todavía no suma.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="method-number">3</span>
-                <div>
-                  <h3>Canjea al llegar a {loyalty.rewardThreshold}</h3>
-                  <p>
-                    Pide tu recompensa al equipo:{" "}
-                    <strong>{loyalty.rewardLabel.toLowerCase()}</strong>. Al
-                    canjear, se descuentan {loyalty.rewardThreshold} puntos.
-                  </p>
-                </div>
-              </li>
-            </ol>
-            <div className="reward-explainer">
-              <Gift size={26} strokeWidth={1.5} />
-              <div>
-                <strong>
-                  {visitsForReward} visitas · {loyalty.rewardThreshold} puntos
-                </strong>
-                <span>
-                  {loyalty.rewardLabel}. Consulta tu saldo directamente en el
-                  estudio.
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <MembershipsSection />
 
         <section
           id="contacto"

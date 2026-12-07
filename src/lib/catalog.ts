@@ -1,31 +1,31 @@
 export const services = [
   {
     id: "corte",
-    name: "Corte de autor",
+    name: "Corte Jaguar",
     description:
-      "Un corte que entiende tu estilo. Diagnóstico, corte y acabado con atención a cada detalle.",
-    duration: 45,
-    price: 18,
+      "Corte con asesoramiento para encontrar tu estilo. Incluye una bebida de cortesía.",
+    duration: 30,
+    price: 10,
     image: "/images/cut.jpg",
     tag: "TU ESTILO, TU FIRMA",
   },
   {
-    id: "barba",
-    name: "Ritual de barba",
+    id: "signature",
+    name: "Corte Signature",
     description:
-      "Perfilado preciso, toalla caliente y cuidado para una barba con carácter.",
+      "Corte, diseño y perfilado de barba y cejas, con asesoría y bebida VIP.",
     duration: 30,
-    price: 12,
+    price: 13,
     image: "/images/hero.jpg",
     tag: "EL DETALLE LO CAMBIA TODO",
   },
   {
     id: "completo",
-    name: "La experiencia Jaguar",
+    name: "Experiencia Jaguar VIP",
     description:
-      "Corte y barba en un mismo ritual. Una pausa para renovar tu imagen.",
-    duration: 75,
-    price: 28,
+      "Corte, diseño de barba y cejas, limpieza facial y asesoría completa y personalizada. Incluye bebida premium.",
+    duration: 45,
+    price: 16,
     image: "/images/cut.jpg",
     tag: "EL RITUAL COMPLETO",
   },
