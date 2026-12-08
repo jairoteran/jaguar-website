@@ -78,7 +78,7 @@ html.jaguar-intro-active {
   z-index: 51;
   inset: 0;
   opacity: var(--intro-symbol-opacity);
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   pointer-events: none;
 }
 .intro-symbol img {
@@ -89,8 +89,8 @@ html.jaguar-intro-active {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  /* Turn the original white mark dark; its background blends into the page. */
-  filter: grayscale(1) invert(1) brightness(1.2);
+  /* Same direct background match as the final hero, without Safari blending. */
+  filter: grayscale(1) invert(1) brightness(1.0978);
   /* The supplied PNG has a discolored outermost column. */
   clip-path: inset(1px);
   mask-image: linear-gradient(

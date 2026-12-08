@@ -49,8 +49,12 @@ body:has(.site) {
   background: #f7f7f7;
 }
 .home-unified .identity-art .jaguar-art {
-  filter: grayscale(1) invert(1) brightness(1.2);
-  mix-blend-mode: multiply;
+  /* Match the source's flat RGB(35,29,25) ground to #f7f7f7 directly.
+     Safari can composite a filtered, masked image separately from its blend
+     backdrop, exposing a white rectangle. No blending is needed here. */
+  filter: grayscale(1) invert(1) brightness(1.0978);
+  mix-blend-mode: normal;
+  z-index: 0;
   height: 185%;
   left: 50%;
   top: 50%;
