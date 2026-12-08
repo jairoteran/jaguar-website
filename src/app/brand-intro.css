@@ -81,7 +81,7 @@ html.jaguar-intro-active {
   mix-blend-mode: normal;
   pointer-events: none;
 }
-.intro-symbol img {
+.intro-symbol .jaguar-symbol {
   position: absolute;
   max-width: none;
   height: 185%;
@@ -89,8 +89,8 @@ html.jaguar-intro-active {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  /* Same direct background match as the final hero, without Safari blending. */
-  filter: grayscale(1) invert(1) brightness(1.0978);
+  /* Transparency keeps the travelling canvas from covering the title. */
+  filter: none;
   /* The supplied PNG has a discolored outermost column. */
   clip-path: inset(1px);
   mask-image: linear-gradient(
@@ -164,7 +164,7 @@ html.jaguar-intro-active {
   .brand-intro {
     display: none;
   }
-  .intro-symbol img,
+  .intro-symbol .jaguar-symbol,
   .intro-name,
   .intro-backdrop {
     will-change: auto;

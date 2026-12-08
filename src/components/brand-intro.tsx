@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { JaguarSymbol } from "./jaguar-symbol";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 function fade(start: number, end: number, progress: number) {
@@ -48,10 +49,11 @@ export function BrandIntro() {
     let started: number | undefined;
     const symbolFrame = root.querySelector<HTMLElement>(".intro-symbol");
     const symbolOrigin = root.querySelector<HTMLElement>(".intro-origin");
-    const symbolImage =
-      root.querySelector<HTMLImageElement>(".intro-symbol img");
+    const symbolImage = root.querySelector<SVGSVGElement>(
+      ".intro-symbol .jaguar-symbol",
+    );
     const destinationImage =
-      document.querySelector<HTMLImageElement>(".jaguar-art");
+      document.querySelector<SVGSVGElement>(".jaguar-art");
 
     function unlock() {
       html.classList.remove("jaguar-intro-active");
@@ -226,14 +228,7 @@ export function BrandIntro() {
         </a>
         <span className="intro-origin" aria-hidden="true" />
         <div className="intro-symbol" aria-hidden="true">
-          <Image
-            src="/brand/original-15.png"
-            width={3000}
-            height={3000}
-            unoptimized
-            alt=""
-            preload
-          />
+          <JaguarSymbol />
         </div>
         <div className="intro-name" aria-hidden="true">
           <Image

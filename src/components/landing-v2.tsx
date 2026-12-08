@@ -19,6 +19,7 @@ import {
 import { Button } from "./ui/button";
 import { BookingDialog } from "./booking-dialog";
 import { BrandIntro } from "./brand-intro";
+import { JaguarSymbol } from "./jaguar-symbol";
 import { MembershipsSection } from "./memberships-section";
 import { services, business } from "@/lib/catalog";
 
@@ -174,14 +175,9 @@ export function Landing() {
       <main id="main">
         <section id="inicio" className="identity-hero home-unified">
           <div className="identity-art">
-            <Image
+            <JaguarSymbol
               className="jaguar-art"
-              src="/brand/original-15.png"
-              width={3000}
-              height={3000}
-              unoptimized
-              alt="Símbolo de Jaguar: medio rostro de un jaguar, con su ojo y manchas estilizadas"
-              preload
+              label="Símbolo de Jaguar: medio rostro de un jaguar, con su ojo y manchas estilizadas"
             />
           </div>
           <div className="identity-copy">
