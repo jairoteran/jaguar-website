@@ -16,6 +16,8 @@ Versión básica en Next.js App Router, TypeScript, Tailwind CSS, componentes de
 
 ## Ejecutar
 
+El panel de demostración está disponible en `/admin/preview`, también en producción. Usa únicamente registros ficticios; sus cambios viven en la vista y se reinician al recargar. No requiere iniciar sesión ni conectar una base de datos. El acceso real en `/admin` conserva la autenticación y sus acciones protegidas. La demo está marcada para no indexarse y se puede abrir desde `/admin/login`.
+
 Requiere Node.js 20.9 o posterior, npm y PostgreSQL.
 
 ```sh
