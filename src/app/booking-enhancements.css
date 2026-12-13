@@ -91,6 +91,22 @@
 }
 
 /* Keep the reservation readable without a full-height panel. */
+.booking-summary .summary-service-total {
+  grid-column: 1 / -1;
+  flex: 1 0 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #ffffff30;
+  padding-top: 16px;
+  margin-top: 4px;
+}
+.booking-summary .summary-service-total strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
 .site .booking-panel {
   scroll-margin-top: 96px;
   width: 100%;

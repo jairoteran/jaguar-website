@@ -1,0 +1,502 @@
+/* Approved photographic concept. Existing booking and administrative UI stay scoped separately. */
+.cinema-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: calc(100svh - var(--site-header-expanded-height) - 42px);
+  min-height: 620px;
+  max-height: 1040px;
+  background: #171717;
+  color: #111;
+}
+.cinema-photograph {
+  position: absolute;
+  inset: 0;
+}
+.cinema-photograph img {
+  object-fit: cover;
+  object-position: 70% 45%;
+}
+.cinema-paper {
+  position: absolute;
+  inset: 0;
+  background: #f2f2f2;
+  clip-path: polygon(0 0, 41% 0, 32% 100%, 0 100%);
+}
+.cinema-symbol {
+  position: absolute;
+  left: 4vw;
+  top: 24px;
+  width: 112px;
+  height: 160px;
+}
+.cinema-symbol .jaguar-art {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  filter: none;
+  mix-blend-mode: normal;
+}
+.cinema-title {
+  position: absolute;
+  left: 4vw;
+  top: 30%;
+  width: 65%;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+.site .cinema-title .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  margin-bottom: 24px;
+  color: inherit;
+}
+.site .cinema-title h1 {
+  font-size: clamp(76px, 8.1vw, 136px);
+  line-height: 0.91;
+  letter-spacing: -0.065em;
+  color: inherit;
+}
+.cinema-title h1 span {
+  display: block;
+  color: inherit;
+}
+.cinema-action {
+  position: absolute;
+  left: 4vw;
+  bottom: 44px;
+}
+.cinema-action p {
+  font-size: 15px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+.cinema-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 50px;
+  padding: 14px 22px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  border-radius: 4px;
+  font-size: 14px;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.cinema-cta:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+.cinema-cta:active {
+  transform: translateY(1px);
+}
+.cinema-cta svg {
+  transition: transform 0.2s;
+}
+.cinema-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+.cinema-discover {
+  position: absolute;
+  right: 4vw;
+  bottom: 44px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: #fff;
+  font-size: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff60;
+}
+.site .brand-line {
+  height: 42px;
+  padding-block: 0;
+  background: #111;
+  color: #f7f7f7;
+  font-size: 10px;
+}
+.site .brand-line-track {
+  min-height: 42px;
+  align-items: center;
+}
+.site .experience-editorial {
+  display: grid;
+  grid-template-columns: 0.92fr 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: clamp(64px, 9svh, 104px) 4vw;
+  min-height: calc(100svh - var(--site-header-compact-height));
+  background: #f2f2f2;
+  color: #111;
+}
+.experience-intro .eyebrow {
+  margin-bottom: 32px;
+}
+.site .experience-intro h2 {
+  font-size: clamp(34px, 3.25vw, 55px);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  margin-bottom: 24px;
+}
+.experience-intro > p:not(.eyebrow) {
+  color: #555;
+  max-width: 30ch;
+  line-height: 1.7;
+  font-size: 15px;
+}
+.experience-drinks {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid #1113;
+  max-width: 32ch;
+}
+.experience-drinks h3 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin: 16px 0 12px;
+}
+.experience-drinks p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.experience-photo {
+  position: relative;
+  height: clamp(320px, 49svh, 560px);
+  overflow: clip;
+  background: #222;
+}
+.experience-photo img {
+  object-fit: cover;
+  filter: grayscale(1);
+  object-position: 43% center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.experience-photo span {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 6px 10px;
+  background: #111b;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.experience-story h3 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  margin: 24px 0 12px;
+}
+.experience-story > p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 43ch;
+}
+.experience-story-lounge {
+  margin-top: 64px;
+}
+.experience-story-lounge .experience-photo {
+  height: clamp(320px, 43svh, 490px);
+}
+.experience-story-lounge .experience-photo img {
+  object-position: 55% center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .experience-story:hover .experience-photo img {
+    transform: scale(1.025);
+  }
+}
+/* A dark services chapter separates the pale hero/experience from memberships. */
+.site .services-showcase {
+  background: #161616;
+  color: #f7f7f7;
+}
+.site .services-showcase .ritual-editorial > p:not(.eyebrow) {
+  color: #bdbdbd;
+}
+.site .services-showcase h2 {
+  font-size: clamp(48px, 5.5vw, 88px);
+}
+.site .services-showcase .ritual-row {
+  border-radius: 4px;
+  box-shadow: none;
+}
+.site .services-showcase .ritual-row:hover,
+.site .services-showcase .ritual-row:focus-within {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+.site .services-showcase .ritual-row:nth-child(3) .service-visual img {
+  transform: none;
+}
+.site .services-showcase .ritual-row:hover .service-visual img {
+  transform: scale(1.025);
+}
+.site .services-showcase .ritual-selection-mark {
+  border-radius: 4px;
+}
+.site .services-showcase .ritual-row:hover .ritual-selection-mark {
+  transform: none;
+}
+.site .service-track-controls {
+  color: #ccc;
+}
+.site .service-track-controls button {
+  color: #fff;
+  border-color: #ffffff50;
+}
+.site .membership-section {
+  background: #f2f2f2;
+  color: #111;
+}
+.site .membership-heading > p {
+  color: #555;
+}
+.site .membership-heading h2 span {
+  color: #777;
+}
+.site .membership-card {
+  border: 1px solid #1113;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+.site .membership-card:hover,
+.site .membership-card:focus-within {
+  transform: translateY(-2px);
+  border-color: #1118;
+  box-shadow: none;
+}
+.site .membership-card .membership-allowance,
+.site .membership-card .membership-benefits {
+  border-color: #1113;
+}
+.site .membership-card .membership-allowance p {
+  color: #555;
+}
+.site .membership-card .membership-contact {
+  border-radius: 4px;
+  border-color: #1116;
+}
+.site .membership-card .membership-contact:hover {
+  background: #1111;
+}
+.site .membership-card-society {
+  background: #161616;
+  color: #f7f7f7;
+  border-color: #161616;
+}
+.site .membership-card-society .membership-allowance,
+.site .membership-card-society .membership-benefits {
+  border-color: #fff3;
+}
+.site .membership-card-society .membership-allowance p {
+  color: #bbb;
+}
+.site .membership-card-society .membership-contact {
+  border-color: #fff;
+  background: #f7f7f7;
+  color: #111;
+}
+.site .membership-card-society .membership-contact:hover {
+  background: #ddd;
+}
+@media (max-width: 1100px) and (min-width: 701px) {
+  .cinema-hero {
+    min-height: 620px;
+  }
+  .cinema-title {
+    top: 32%;
+    width: 70%;
+  }
+  .site .cinema-title h1 {
+    font-size: 8.3vw;
+  }
+  .site .cinema-title .eyebrow {
+    max-width: 30ch;
+    font-size: 9px;
+  }
+  .cinema-action p {
+    max-width: 24ch;
+    font-size: 14px;
+  }
+  .site .experience-editorial {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 64px 5vw;
+  }
+  .experience-intro {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px 48px;
+  }
+  .experience-intro .eyebrow {
+    grid-column: 1/-1;
+    margin-bottom: 0;
+  }
+  .site .experience-intro h2 {
+    font-size: 44px;
+    grid-row: span 2;
+    margin: 0;
+  }
+  .experience-drinks {
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  .experience-drinks h3 {
+    margin-top: 12px;
+  }
+  .experience-photo {
+    height: 400px;
+  }
+  .experience-story-lounge {
+    margin-top: 32px;
+  }
+  .experience-story-lounge .experience-photo {
+    height: 368px;
+  }
+}
+@media (max-width: 700px) {
+  .cinema-hero {
+    --cinema-mobile-photo: clamp(280px, 40svh, 380px);
+    height: auto;
+    min-height: calc(100svh - var(--site-header-expanded-height) - 42px);
+    max-height: none;
+    padding: 28px 24px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+  .cinema-photograph {
+    inset: 0 0 auto;
+    height: var(--cinema-mobile-photo);
+  }
+  .cinema-photograph img {
+    object-position: 100% 36%;
+  }
+  .cinema-paper {
+    clip-path: polygon(
+      0 0,
+      37% 0,
+      18% var(--cinema-mobile-photo),
+      100% var(--cinema-mobile-photo),
+      100% 100%,
+      0 100%
+    );
+  }
+  .cinema-symbol {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 66px;
+    height: 100px;
+    margin-bottom: calc(var(--cinema-mobile-photo) - 104px);
+  }
+  .cinema-symbol .jaguar-art {
+    width: 200px;
+    height: 200px;
+  }
+  .cinema-title {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+  }
+  .site .cinema-title .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    max-width: 32ch;
+  }
+  .site .cinema-title h1 {
+    font-size: clamp(42px, 14vw, 96px);
+    line-height: 0.94;
+  }
+  .cinema-title h1 span {
+    white-space: nowrap;
+  }
+  .cinema-action {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin-top: 24px;
+  }
+  .cinema-action p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .cinema-cta {
+    font-size: 13px;
+    min-height: 48px;
+    padding-inline: 18px;
+    gap: 16px;
+  }
+  .cinema-discover {
+    display: none;
+  }
+  .site .experience-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 48px 24px;
+    min-height: 0;
+  }
+  .experience-intro .eyebrow {
+    margin-bottom: 24px;
+  }
+  .site .experience-intro h2 {
+    font-size: clamp(36px, 10vw, 56px);
+    max-width: 14ch;
+  }
+  .experience-intro > p:not(.eyebrow) {
+    max-width: 38ch;
+  }
+  .experience-drinks {
+    max-width: none;
+    margin-top: 32px;
+  }
+  .experience-photo,
+  .experience-story-lounge .experience-photo {
+    height: auto;
+    aspect-ratio: 1/1;
+  }
+  .experience-story-lounge {
+    margin-top: 0;
+  }
+  .experience-story h3 {
+    font-size: 23px;
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .brand-line-group {
+    flex-wrap: nowrap;
+  }
+  .cinema-cta,
+  .cinema-cta svg,
+  .experience-photo img {
+    transition: none;
+  }
+  .experience-story:hover .experience-photo img,
+  .cinema-cta:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 700px) {
+  .brand-line-item:nth-child(4),
+  .brand-line-item svg {
+    display: none;
+  }
+}

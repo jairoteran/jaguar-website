@@ -4,46 +4,46 @@
   min-height: calc(100svh - var(--site-header-compact-height));
   align-content: center;
   padding-inline: max(6vw, calc((100vw - 1268px) / 2));
-  background: #161616;
-  color: #f7f7f7;
+  background: #f7f7f7;
+  color: #111;
 }
 .site .ritual-editorial > p:not(.eyebrow),
 .site .ritual-section .image-caption,
 .site .ritual-section .sample-note,
 .site .ritual-row > p {
-  color: #bdbdbd;
+  color: #555;
 }
 .site .ritual-row {
-  border-color: #ffffff30;
+  border-color: #11111130;
 }
 .site .ritual-row:hover,
 .site .ritual-row:focus-within {
-  background: #242424;
-  box-shadow: inset 2px 0 #eee;
+  background: #eee;
+  box-shadow: inset 2px 0 #111;
 }
 .site .ritual-selection-mark {
-  border-color: #ffffff60;
-  color: #ddd;
+  border-color: #11111160;
+  color: #333;
 }
 .site .ritual-row:hover .ritual-selection-mark,
 .site .ritual-row:focus-within .ritual-selection-mark {
-  background: #eee;
-  color: #111;
-  border-color: #eee;
+  background: #111;
+  color: #f7f7f7;
+  border-color: #111;
 }
 .site .studio-editorial {
-  background: #f7f7f7;
-  color: #111;
+  background: #161616;
+  color: #f7f7f7;
 }
 .site .studio-editorial-copy {
   padding: clamp(28px, 4svh, 48px) 5vw;
   align-self: center;
 }
 .site .studio-editorial-copy h2 span {
-  color: #707070;
+  color: #aaa;
 }
 .site .studio-editorial-copy > p:not(.eyebrow) {
-  color: #555;
+  color: #bdbdbd;
   max-width: 540px;
   margin-top: 20px;
 }
@@ -56,13 +56,13 @@
 }
 .site .experience-details li {
   padding: 12px 0;
-  border-color: #11111124;
+  border-color: #ffffff30;
 }
 .site .experience-details svg {
-  color: #555;
+  color: #ddd;
 }
 .site .experience-details p {
-  color: #555;
+  color: #bdbdbd;
 }
 .experience-booking-button {
   display: inline-flex;
@@ -72,16 +72,16 @@
   min-height: 52px;
   margin-top: 24px;
   padding: 14px 24px;
-  border: 1px solid #111;
-  background: #111;
-  color: #fff;
+  border: 1px solid #f7f7f7;
+  background: #f7f7f7;
+  color: #111;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color 0.2s;
 }
 .experience-booking-button:hover {
-  background: #333;
+  background: #ddd;
 }
 .site .society-section {
   background: #161616;

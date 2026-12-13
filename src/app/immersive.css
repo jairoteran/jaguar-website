@@ -1,0 +1,504 @@
+/* Jaguar: photographic depth and composited motion, with native page scrolling. */
+:root {
+  --immersive-paper: #f7f7f7;
+  --immersive-ink: #111;
+  --immersive-muted: #c5c5c5;
+  --immersive-glass: #161616b8;
+  --immersive-line: #ffffff35;
+  --immersive-shadow: #0004;
+  --immersive-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.site .experience-immersive {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  min-height: calc(100svh - var(--site-header-compact-height));
+  background: var(--immersive-ink);
+  color: var(--immersive-paper);
+  overflow: clip;
+}
+.site .experience-immersive .studio-editorial-image {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  z-index: -2;
+}
+.site .experience-immersive .studio-editorial-image img {
+  object-position: center 35%;
+  transform: none;
+  filter: grayscale(1) brightness(0.7);
+}
+.experience-immersive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #1118 0%, #1112 38%, #111b 100%);
+}
+.site .experience-immersive .studio-editorial-copy {
+  max-width: 1440px;
+  margin: auto;
+  padding: clamp(48px, 7svh, 88px) 6vw;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 64px;
+}
+.experience-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 64px;
+}
+.experience-heading .eyebrow {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.site .experience-heading h2 {
+  font-size: clamp(64px, 7vw, 104px);
+  line-height: 0.96;
+}
+.site .experience-heading h2 span {
+  color: var(--immersive-paper);
+}
+.experience-heading > p:not(.eyebrow) {
+  max-width: 36ch;
+  margin-bottom: 8px;
+  color: var(--immersive-paper);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.experience-console {
+  border: 1px solid var(--immersive-line);
+  background: var(--immersive-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 72px var(--immersive-shadow);
+  border-radius: 20px;
+  overflow: clip;
+}
+.experience-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--immersive-line);
+}
+.experience-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 32px;
+  border: 0;
+  background: transparent;
+  color: var(--immersive-muted);
+  text-align: left;
+  font-size: 15px;
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+.experience-tabs button::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  left: 32px;
+  right: 32px;
+  background: var(--immersive-paper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--immersive-ease);
+}
+.experience-tabs button[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+.experience-tabs button[aria-selected="true"],
+.experience-tabs button:hover {
+  color: var(--immersive-paper);
+  background: #ffffff08;
+}
+.experience-tabs svg {
+  flex: none;
+}
+.experience-moment {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 32px;
+  min-height: 200px;
+}
+.experience-moment-copy {
+  max-width: 600px;
+  animation: jaguar-moment-in 0.5s var(--immersive-ease) both;
+}
+.experience-moment h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+.experience-moment p {
+  color: var(--immersive-muted);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+.site .experience-moment .experience-booking-button {
+  flex: none;
+  white-space: nowrap;
+  margin: 0;
+  border-radius: 999px;
+  padding-inline: 24px;
+  transition:
+    transform 0.25s var(--immersive-ease),
+    background-color 0.25s;
+}
+.site .experience-moment .experience-booking-button:hover {
+  transform: translateY(-2px);
+}
+.site .experience-tabs button:focus-visible,
+.site .experience-moment:focus-visible {
+  outline: 2px solid var(--immersive-paper);
+  outline-offset: -5px;
+}
+
+.site .services-showcase {
+  display: block;
+  padding-block: clamp(64px, 9svh, 112px);
+}
+.services-showcase .ritual-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 64px;
+  margin-bottom: 48px;
+}
+.services-showcase .ritual-editorial .eyebrow {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.services-showcase .ritual-editorial > p:not(.eyebrow) {
+  margin: 0;
+  max-width: 36ch;
+  padding-bottom: 8px;
+}
+.services-showcase .ritual-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  perspective: 1400px;
+}
+.site .services-showcase .ritual-row {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 480px;
+  padding: 32px 24px 24px;
+  border: none;
+  border-radius: 16px;
+  color: var(--immersive-paper);
+  background: var(--immersive-ink);
+  box-shadow: 0 16px 28px #1112;
+  transition:
+    transform 0.55s var(--immersive-ease),
+    box-shadow 0.55s var(--immersive-ease);
+}
+.services-showcase .ritual-row:nth-child(2) {
+  margin-top: 28px;
+  margin-bottom: -28px;
+}
+.service-visual {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: clip;
+}
+.service-visual img {
+  object-fit: cover;
+  object-position: 60% center;
+  filter: grayscale(1);
+  transition: transform 0.8s var(--immersive-ease);
+}
+.services-showcase .ritual-row:nth-child(3) .service-visual img {
+  object-position: 20% center;
+  transform: scale(1.3);
+}
+.services-showcase .ritual-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #1110 8%, #1116 40%, #111 100%);
+}
+.site .services-showcase .ritual-row:hover,
+.site .services-showcase .ritual-row:focus-within {
+  background: var(--immersive-ink);
+  transform: translateY(-8px);
+  box-shadow: 0 28px 48px #1114;
+}
+.services-showcase .ritual-row:hover .service-visual img {
+  transform: scale(1.05);
+}
+.services-showcase .ritual-row:nth-child(3):hover .service-visual img {
+  transform: scale(1.35);
+}
+.site .services-showcase .ritual-row h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(25px, 2.7vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.site .services-showcase .ritual-row > p {
+  color: var(--immersive-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 20px;
+  max-width: 40ch;
+  min-height: 68px;
+}
+.services-showcase .ritual-row-bottom {
+  padding-top: 24px;
+  margin-top: 20px;
+  border-top: 1px solid var(--immersive-line);
+}
+.site .services-showcase .ritual-selection-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--immersive-line);
+  border-radius: 50%;
+  background: #ffffff0a;
+  color: var(--immersive-paper);
+  transition:
+    transform 0.3s var(--immersive-ease),
+    background-color 0.3s;
+}
+.site .services-showcase .ritual-row:hover .ritual-selection-mark {
+  transform: rotate(45deg);
+  background: var(--immersive-paper);
+  color: var(--immersive-ink);
+}
+.service-track-controls {
+  display: none;
+}
+.site .membership-card {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff0c, #ffffff02);
+  box-shadow: 0 16px 40px #0002;
+  transition:
+    transform 0.5s var(--immersive-ease),
+    border-color 0.3s,
+    box-shadow 0.5s;
+}
+.site .membership-card:hover,
+.site .membership-card:focus-within {
+  transform: translateY(-6px);
+  border-color: #ffffff80;
+  box-shadow: 0 24px 48px #0005;
+}
+.site .membership-card-society {
+  background: linear-gradient(135deg, #f7f7f7, #d6d6d6);
+  color: #111;
+}
+.site .membership-card .membership-contact {
+  border-radius: 999px;
+}
+@keyframes jaguar-moment-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1000px) {
+  .site .experience-immersive .studio-editorial-copy {
+    padding-block: 56px;
+    gap: 48px;
+  }
+  .experience-heading,
+  .services-showcase .ritual-editorial {
+    gap: 24px 32px;
+  }
+  .experience-tabs button {
+    padding: 24px 20px;
+  }
+  .experience-moment {
+    padding: 28px 24px;
+    gap: 24px;
+  }
+  .experience-moment h3 {
+    font-size: 28px;
+  }
+  .experience-moment p {
+    font-size: 14px;
+  }
+  .site .services-showcase .ritual-row {
+    min-height: 440px;
+    padding-inline: 20px;
+  }
+  .site .services-showcase .ritual-row h3 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .site .experience-immersive .studio-editorial-copy {
+    padding: 56px 24px 40px;
+    gap: 40px;
+  }
+  .site .experience-immersive .studio-editorial-image {
+    height: 100%;
+  }
+  .site .experience-immersive .studio-editorial-image img {
+    object-position: 42% center;
+    filter: grayscale(1) brightness(0.65);
+  }
+  .experience-heading {
+    display: block;
+  }
+  .experience-heading .eyebrow {
+    margin-bottom: 24px;
+  }
+  .site .experience-heading h2 {
+    font-size: clamp(48px, 13vw, 76px);
+  }
+  .experience-heading > p:not(.eyebrow) {
+    font-size: 15px;
+    margin-top: 24px;
+    max-width: 36ch;
+  }
+  .experience-console {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 16px;
+    background: #161616e8;
+  }
+  .experience-tabs button {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 20px 8px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .experience-tabs button::after {
+    left: 16px;
+    right: 16px;
+  }
+  .experience-moment {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 24px;
+    gap: 24px;
+    min-height: 280px;
+  }
+  .experience-moment-copy {
+    min-height: 140px;
+  }
+  .experience-moment h3 {
+    font-size: 28px;
+  }
+  .experience-moment p {
+    font-size: 14px;
+  }
+  .site .experience-moment .experience-booking-button {
+    font-size: 13px;
+    padding: 14px 18px;
+  }
+  .site .services-showcase {
+    padding: 56px 24px 40px;
+    overflow: clip;
+  }
+  .services-showcase .ritual-editorial {
+    display: block;
+    margin-bottom: 32px;
+  }
+  .services-showcase .ritual-editorial .eyebrow {
+    margin-bottom: 24px;
+  }
+  .services-showcase .ritual-editorial > p:not(.eyebrow) {
+    margin-top: 24px;
+  }
+  .services-showcase .ritual-menu {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 8px 24px 32px;
+    margin-inline: -24px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    perspective: none;
+  }
+  .services-showcase .ritual-menu::-webkit-scrollbar {
+    display: none;
+  }
+  .site .services-showcase .ritual-row {
+    flex: 0 0 86%;
+    min-height: 460px;
+    scroll-snap-align: center;
+    margin: 0;
+    padding: 28px 24px 24px;
+  }
+  .services-showcase .ritual-row:nth-child(2) {
+    margin: 0;
+  }
+  .site .services-showcase .ritual-row h3 {
+    font-size: 34px;
+  }
+  .site .services-showcase .ritual-row > p {
+    min-height: 68px;
+  }
+  .service-track-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+    color: #555;
+  }
+  .service-track-controls > div {
+    display: flex;
+    gap: 8px;
+  }
+  .service-track-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #1113;
+    background: transparent;
+    color: #111;
+    border-radius: 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .experience-moment-copy {
+    animation: none;
+  }
+  .site .experience-tabs button::after,
+  .site .ritual-row,
+  .site .service-visual img,
+  .site .ritual-selection-mark,
+  .site .membership-card,
+  .site .experience-booking-button {
+    transition: none;
+  }
+  .site .services-showcase .ritual-row:hover,
+  .site .membership-card:hover {
+    transform: none;
+  }
+  .services-showcase .ritual-menu {
+    scroll-behavior: auto;
+  }
+}

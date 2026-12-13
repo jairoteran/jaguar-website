@@ -1,12 +1,7 @@
 html.jaguar-intro-active {
-  background: #f7f7f7;
+  background: #f2f2f2;
 }
 .brand-intro {
-  --intro-symbol-opacity: 0;
-  --intro-name-opacity: 0;
-  --intro-name-offset: 12px;
-  --intro-cover: 1;
-  --intro-chrome: 1;
   position: relative;
   height: 0;
   pointer-events: none;
@@ -23,85 +18,56 @@ html.jaguar-intro-active {
 .intro-backdrop {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 50;
   pointer-events: auto;
   touch-action: none;
-  background: #f7f7f7;
-  width: 100vw;
-  right: auto;
-  opacity: var(--intro-cover);
-  will-change: opacity;
+  background: #f2f2f2;
+}
+.intro-eye-mark {
+  position: fixed;
+  z-index: 51;
+  width: 290px;
+  height: 426px;
+  left: calc(50% - 145px);
+  top: 15%;
+  opacity: 0;
+  transform-origin: 52.1% 31.5%;
+  pointer-events: none;
+}
+.intro-eye-mark > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.intro-eye-mark [data-jaguar-fragment] {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 .intro-caption,
 .intro-skip {
   position: fixed;
   top: 35px;
-  font-size: 0.75rem;
-  letter-spacing: 0.13em;
   z-index: 52;
-  opacity: var(--intro-chrome);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
 }
 .intro-caption {
   left: 5vw;
-  color: #666;
+  color: #555;
 }
 .intro-skip {
   right: 5vw;
   letter-spacing: 0.025em;
   border-bottom: 1px solid #777;
-  padding-bottom: 5px;
+  padding-bottom: 6px;
   pointer-events: auto;
-}
-.intro-skip:hover {
-  color: #111;
-  border-color: #111;
 }
 .intro-skip:focus-visible {
   outline: 2px solid #555;
   outline-offset: 6px;
-}
-.brand-intro[data-chrome-hidden="true"] .intro-caption,
-.brand-intro[data-chrome-hidden="true"] .intro-skip {
-  visibility: hidden;
-}
-.intro-origin {
-  position: fixed;
-  width: min(36vw, 360px);
-  height: min(52svh, 470px);
-  left: 50%;
-  top: 42%;
-  transform: translate(-50%, -50%);
-  visibility: hidden;
-}
-.intro-symbol {
-  position: fixed;
-  z-index: 51;
-  inset: 0;
-  opacity: var(--intro-symbol-opacity);
-  mix-blend-mode: normal;
-  pointer-events: none;
-}
-.intro-symbol .jaguar-symbol {
-  position: absolute;
-  max-width: none;
-  height: 185%;
-  width: auto;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  /* Transparency keeps the travelling canvas from covering the title. */
-  filter: none;
-  /* The supplied PNG has a discolored outermost column. */
-  clip-path: inset(1px);
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 3%,
-    #000 97%,
-    transparent
-  );
-  transform-origin: top left;
-  will-change: transform;
 }
 .intro-name {
   position: fixed;
@@ -109,11 +75,10 @@ html.jaguar-intro-active {
   width: min(56vw, 420px);
   aspect-ratio: 190 / 55;
   overflow: hidden;
-  top: 80%;
+  top: 77%;
   left: 50%;
-  opacity: var(--intro-name-opacity);
-  transform: translate(-50%, calc(-50% + var(--intro-name-offset)));
-  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 .intro-name img {
@@ -125,11 +90,24 @@ html.jaguar-intro-active {
   top: -254.55%;
   filter: grayscale(1);
 }
+.intro-coordinate {
+  position: fixed;
+  bottom: 32px;
+  left: 5vw;
+  right: 5vw;
+  z-index: 52;
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  padding-top: 16px;
+  border-top: 1px solid #1112;
+  pointer-events: none;
+}
 .brand-intro[data-finished="true"] .intro-stage {
   visibility: hidden;
 }
-.site:has(.brand-intro:not(.intro-bypassed):not([data-finished="true"]))
-  .jaguar-art,
 .site:has(.brand-intro:not(.intro-bypassed):not([data-finished="true"]))
   .whatsapp-shortcut,
 .site:has(.brand-intro:not(.intro-bypassed):not([data-finished="true"]))
@@ -140,7 +118,7 @@ html.jaguar-intro-active {
   .intro-caption,
   .intro-skip {
     top: 24px;
-    font-size: 0.65rem;
+    font-size: 0.6rem;
   }
   .intro-caption {
     left: 24px;
@@ -150,23 +128,19 @@ html.jaguar-intro-active {
   .intro-skip {
     right: 24px;
   }
-  .intro-origin {
-    width: 74vw;
-    height: 46svh;
-    top: 40%;
-  }
   .intro-name {
     width: 72vw;
     top: 76%;
+  }
+  .intro-coordinate {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    font-size: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-intro {
     display: none;
-  }
-  .intro-symbol .jaguar-symbol,
-  .intro-name,
-  .intro-backdrop {
-    will-change: auto;
   }
 }

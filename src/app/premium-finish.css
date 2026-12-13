@@ -1,0 +1,118 @@
+/* Warm ink and mineral stone, scoped to the public site. */
+.site {
+  --j-paper: #f2eee6;
+  --j-ink: #201d19;
+  --j-deep: #14120f;
+  --j-muted: #686157;
+  --j-silver: #c2b8a9;
+  --j-edge: #d2c9ba;
+  --j-champagne: #bca586;
+  --immersive-paper: #f2eee6;
+  --immersive-ink: #201d19;
+  --immersive-muted: #d3cabc;
+  background: var(--j-paper);
+  color: var(--j-ink);
+}
+.site ::selection {
+  background: #cbb89b;
+  color: #201d19;
+}
+.site .site-header,
+.site .mobile-nav,
+.site .intro-backdrop {
+  background: var(--j-paper);
+  color: var(--j-ink);
+}
+.site .site-header {
+  border-color: var(--j-edge);
+}
+.site .reserve-link {
+  background: var(--j-ink);
+  color: var(--j-paper);
+}
+.site .reserve-link:hover {
+  background: #40372d;
+}
+.site .intro-stage,
+.site .cinema-brand-panel {
+  color: var(--j-ink);
+}
+.site .intro-caption,
+.site .cinema-brand-caption {
+  color: var(--j-muted);
+}
+.site .cinema-hero,
+.site .cinema-brand-panel {
+  background: var(--j-paper);
+}
+.site .cinema-paper {
+  background: var(--j-ink);
+}
+.site .cinema-action p {
+  color: #d3cabc;
+}
+.site .cinema-cta {
+  color: var(--j-ink);
+  background: var(--j-paper);
+  border-color: var(--j-edge);
+  border-radius: 0;
+}
+.site .cinema-cta:hover {
+  background: #dfd5c6;
+}
+.site .cinema-discover {
+  color: var(--j-ink);
+  border-color: #9d907e;
+}
+.site .brand-line {
+  background: var(--j-deep);
+  color: var(--j-silver);
+}
+.site .membership-dialog,
+.site .membership-dialog-header {
+  background: var(--j-paper);
+  color: var(--j-ink);
+  border-color: var(--j-edge);
+}
+.site .booking-dialog,
+.site .booking-dialog-header {
+  background: #201d19;
+  color: var(--j-paper);
+  border-color: #595043;
+}
+.site .visit-section {
+  background: var(--j-paper);
+  color: var(--j-ink);
+}
+.site .visit-heading > p:last-child,
+.site .visit-details p,
+.site .visit-details small {
+  color: var(--j-muted);
+}
+.site .visit-details > div {
+  border-color: var(--j-edge);
+}
+.site .visit-map {
+  border-color: var(--j-edge);
+  background: #e3dbce;
+}
+.site .site-footer {
+  background: var(--j-deep);
+  color: var(--j-paper);
+}
+.site .site-footer-bottom {
+  border-color: #f2eee626;
+}
+.site .footer-information,
+.site .footer-copyright {
+  color: var(--j-silver);
+}
+.site .footer-legal a:hover {
+  color: var(--j-paper);
+}
+.site .back-top,
+.site .whatsapp-shortcut {
+  background: var(--j-paper);
+  color: var(--j-ink);
+  border-color: var(--j-edge);
+}

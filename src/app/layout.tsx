@@ -9,6 +9,12 @@ import "./section-balance.css";
 import "./privacy.css";
 import "./memberships.css";
 import "./dialog-motion.css";
+import "./immersive.css";
+import "./editorial-home.css";
+import "./kinetic-home.css";
+import "./premium-finish.css";
+import "./offer-showcase.css";
+import "./jaguar-cinematic.css";
 export const metadata: Metadata = {
   title: "Jaguar Society Studio | Estilo con carácter",
   description:

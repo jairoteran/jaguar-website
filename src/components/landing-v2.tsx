@@ -6,27 +6,27 @@ import {
   Menu,
   X,
   Plus,
-  Check,
   ChevronUp,
   Clock,
   MapPin,
   MessageCircle,
   Instagram,
-  Phone,
   Mail,
-  CalendarDays,
+  ArrowUpRight,
 } from "lucide-react";
-import { Button } from "./ui/button";
 import { BookingDialog } from "./booking-dialog";
 import { BrandIntro } from "./brand-intro";
-import { JaguarSymbol } from "./jaguar-symbol";
+import { KineticTitle } from "./kinetic-title";
+import { ExperienceFilm } from "./experience-film";
+import { JaguarMark } from "./jaguar-mark";
 import { MembershipsSection } from "./memberships-section";
-import { services, business } from "@/lib/catalog";
+import { ServicesPanels } from "./services-panels";
+import { business } from "@/lib/catalog";
 
 const links = [
   ["inicio", "Inicio"],
-  ["servicios", "Servicios"],
   ["experiencia", "Experiencia"],
+  ["servicios", "Servicios"],
   ["membresias", "Membresías"],
   ["contacto", "Contacto"],
 ];
@@ -56,7 +56,9 @@ export function Landing() {
   const hasAddress = business.address !== "Dirección por confirmar";
   const mapQuery =
     business.mapQuery || (hasAddress ? business.address : "Guayaquil, Ecuador");
-  const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const mapHref =
+    business.mapUrl ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
   const whatsappHref = `https://wa.me/${business.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hola, quisiera información sobre los servicios de Jaguar Society Studio.")}`;
   useEffect(() => {
     const scroll = () => setScrolled(window.scrollY > 40);
@@ -67,13 +69,36 @@ export function Landing() {
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add("visible");
+            const reducedMotion = window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            ).matches;
+            if (e.target.hasAttribute("data-depth") && !reducedMotion) {
+              e.target.animate(
+                [
+                  {
+                    opacity: 0,
+                    transform: "translateY(24px)",
+                  },
+                  {
+                    opacity: 1,
+                    transform: "translateY(0)",
+                  },
+                ],
+                {
+                  duration: 850,
+                  delay: Number(e.target.getAttribute("data-depth")) * 95,
+                  easing: "cubic-bezier(.16,1,.3,1)",
+                  fill: "backwards",
+                },
+              );
+            }
             reveal.unobserve(e.target);
           }
         }),
       { threshold: 0.1 },
     );
     document
-      .querySelectorAll("[data-reveal]")
+      .querySelectorAll("[data-reveal], [data-depth]")
       .forEach((e) => reveal.observe(e));
     const sections = new IntersectionObserver(
       (entries) =>
@@ -107,7 +132,7 @@ export function Landing() {
   }
 
   return (
-    <div className="site">
+    <div className="site jaguar-cinematic">
       <a className="skip-link" href="#main">
         Saltar al contenido
       </a>
@@ -169,41 +194,58 @@ export function Landing() {
           >
             Agendar
           </button>
+          <a
+            className="mobile-whatsapp-link"
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setMenu(false)}
+          >
+            <MessageCircle size={17} aria-hidden="true" /> Escribir por WhatsApp
+          </a>
         </nav>
       </header>
 
       <main id="main">
-        <section id="inicio" className="identity-hero home-unified">
-          <div className="identity-art">
-            <JaguarSymbol
-              className="jaguar-art"
-              label="Símbolo de Jaguar: medio rostro de un jaguar, con su ojo y manchas estilizadas"
-            />
-          </div>
-          <div className="identity-copy">
-            <div className="home-headline">
-              <p className="eyebrow">BARBERÍA · ESTILO · CUIDADO PERSONAL</p>
-              <h1>
-                EL ESTILO ES
-                <br />
-                <span>TU INSTINTO.</span>
-              </h1>
+        <section
+          id="inicio"
+          className="cinema-hero"
+          aria-labelledby="home-title"
+        >
+          <div
+            className="cinema-photograph cinema-brand-panel"
+            role="img"
+            aria-label="Símbolo de Jaguar Society Studio: medio rostro de un jaguar"
+          >
+            <div className="cinema-portrait" aria-hidden="true">
+              <Image
+                src="/images/jaguar-barber-chair.webp"
+                fill
+                sizes="100vw"
+                alt=""
+                priority
+              />
             </div>
-            <div className="identity-copy-bottom">
-              <p>
-                Precisión en cada corte.
-                <br />
-                Carácter en cada detalle.
-                <br />
-                Tu próxima versión empieza aquí.
-              </p>
-              <Button onClick={() => chooseService("")}>
-                Agendar mi visita
-              </Button>
-            </div>
+            <div className="cinema-symbol-ground" aria-hidden="true" />
+            <JaguarMark className="cinema-brand-mark" />
+            <span className="cinema-brand-caption" aria-hidden="true">
+              JAGUAR / SOCIETY STUDIO
+            </span>
           </div>
-          <a className="identity-explore" href="#servicios">
-            DESCUBRE TU PRÓXIMO RITUAL <Plus size={16} />
+          <div className="cinema-paper" aria-hidden="true" />
+          <div className="cinema-title">
+            <p className="eyebrow">BARBERÍA · ESTILO · CUIDADO PERSONAL</p>
+            <KineticTitle />
+          </div>
+          <div className="cinema-action">
+            <p>Corte, cuidado y tiempo para ti.</p>
+            <a className="cinema-cta" href="#servicios">
+              Encuentra tu servicio{" "}
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
+          </div>
+          <a className="cinema-discover" href="#experiencia">
+            Descubre Jaguar <span aria-hidden="true">↓</span>
           </a>
         </section>
 
@@ -237,118 +279,9 @@ export function Landing() {
           </div>
         </div>
 
-        <section id="servicios" className="ritual-section page-padding">
-          <div className="ritual-editorial" data-reveal>
-            <p className="eyebrow">ELIGE TU RITUAL</p>
-            <h2>
-              UN CORTE.
-              <br />
-              TU FIRMA.
-            </h2>
-            <p>
-              Tu imagen habla por ti. Selecciona el servicio que va contigo para
-              agendar tu visita.
-            </p>
-            <div className="ritual-photo">
-              <Image
-                src="/images/cut.jpg"
-                fill
-                sizes="(max-width:700px) 90vw, 35vw"
-                alt="Detalle del trabajo de barbería y cuidado personal"
-              />
-            </div>
-            <span className="image-caption">
-              LA DIFERENCIA ESTÁ EN EL DETALLE.
-            </span>
-          </div>
-          <div className="ritual-menu" data-reveal>
-            {services.map((s, index) => (
-              <article
-                className="ritual-row"
-                key={s.id}
-                style={{ "--delay": `${index * 90}ms` } as React.CSSProperties}
-              >
-                <div className="ritual-row-top">
-                  <h3>{s.name}</h3>
-                  <span className="ritual-price">${s.price}</span>
-                </div>
-                <p id={`service-description-${s.id}`}>{s.description}</p>
-                <div className="ritual-row-bottom">
-                  <span>
-                    <Clock size={14} /> {s.duration} min
-                  </span>
-                  <span className="ritual-selection-mark" aria-hidden="true">
-                    <Plus size={16} />
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="ritual-select"
-                  aria-label={`Agendar ${s.name}`}
-                  aria-describedby={`service-description-${s.id}`}
-                  aria-haspopup="dialog"
-                  onClick={() => chooseService(s.id)}
-                />
-              </article>
-            ))}
-          </div>
-        </section>
+        <ExperienceFilm />
 
-        <section id="experiencia" className="studio-editorial">
-          <div className="studio-editorial-image" data-reveal>
-            <Image
-              src="/images/hero.jpg"
-              fill
-              sizes="(max-width:700px) 100vw, 60vw"
-              alt="La precisión de un profesional durante un ritual de barba"
-            />
-            <span>EL TIEMPO ES TUYO.</span>
-          </div>
-          <div className="studio-editorial-copy page-padding" data-reveal>
-            <p className="eyebrow">LA EXPERIENCIA JAGUAR</p>
-            <h2>
-              TU ESTILO.
-              <br />
-              <span>EN BUENAS MANOS.</span>
-            </h2>
-            <p>
-              Un espacio para tomar asiento, bajar el ritmo y dejarte cuidar.
-              Técnica, atención y una forma propia de entender la barbería.
-            </p>
-            <ul className="experience-details">
-              <li>
-                <Check size={18} />
-                <div>
-                  <h3>Primero, te escuchamos.</h3>
-                  <p>
-                    Tu rutina, tu estilo y lo que buscas en tu próxima visita.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <Check size={18} />
-                <div>
-                  <h3>Técnica con intención.</h3>
-                  <p>Corte, barba y acabado pensados para tu imagen.</p>
-                </div>
-              </li>
-              <li>
-                <Check size={18} />
-                <div>
-                  <h3>Un momento para ti.</h3>
-                  <p>Atención cercana y cuidado en cada detalle.</p>
-                </div>
-              </li>
-            </ul>
-            <button
-              type="button"
-              className="experience-booking-button"
-              onClick={() => chooseService("")}
-            >
-              <CalendarDays size={18} aria-hidden="true" /> Agendar una cita
-            </button>
-          </div>
-        </section>
+        <ServicesPanels onBook={chooseService} />
 
         <MembershipsSection />
 
@@ -377,7 +310,7 @@ export function Landing() {
                     ? "Ubicación de Jaguar Society Studio"
                     : "Mapa de Guayaquil"
                 }
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=18&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 allowFullScreen
@@ -423,9 +356,9 @@ export function Landing() {
             <div>
               <MapPin size={20} />
               <h3>Encuéntranos</h3>
-              <p>
-                {hasAddress ? business.address : "Av. Principal 123, Guayaquil"}
-              </p>
+              <a href={mapHref} target="_blank" rel="noreferrer">
+                {business.address}
+              </a>
             </div>
             <div>
               <Clock size={20} />
@@ -433,21 +366,17 @@ export function Landing() {
               <p>{business.hours}</p>
             </div>
             <div>
-              <Phone size={20} />
-              <h3>Teléfono y WhatsApp</h3>
+              <MessageCircle size={20} />
+              <h3>WhatsApp</h3>
               {business.phone ? (
                 <>
-                  <a href={`tel:${business.phone.replace(/[^+\d]/g, "")}`}>
-                    {business.phone}
-                  </a>
                   <a
                     className="contact-whatsapp"
                     href={`https://wa.me/${business.phone.replace(/\D/g, "")}`}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <MessageCircle size={15} />
-                    Escribir por WhatsApp
+                    {business.phone}
                   </a>
                 </>
               ) : (
@@ -484,8 +413,7 @@ export function Landing() {
 
       <footer className="site-footer page-padding">
         <div className="footer-statement" data-reveal>
-          DEJA
-          <br />
+          DEJA <br />
           <span>TU HUELLA.</span>
         </div>
         <div className="site-footer-bottom">
@@ -509,42 +437,49 @@ export function Landing() {
           </div>
         </div>
       </footer>
-      <a
-        className="whatsapp-shortcut"
-        href={whatsappHref}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={
-          business.phone
-            ? "Escribir al estudio por WhatsApp"
-            : "Abrir WhatsApp con un mensaje preparado"
-        }
+      <div
+        className="site-quick-actions"
+        role="group"
+        aria-label="Accesos rápidos"
       >
-        <svg
-          viewBox="0 0 24 24"
-          width="26"
-          height="26"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
+        <a
+          className="whatsapp-shortcut"
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={
+            business.phone
+              ? "Escribir al estudio por WhatsApp"
+              : "Abrir WhatsApp con un mensaje preparado"
+          }
         >
-          <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z" />
-          <path
-            d="m8.3 7.4 1.4 2.7-1 1.1c.8 1.7 2 2.8 3.7 3.5l1.1-1.1 2.7 1.3c-.4 1.7-1.5 2.3-3 1.8-3.4-1.1-5.9-3.5-6.9-6.6-.4-1.2.3-2.3 2-2.7Z"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <span className="whatsapp-tooltip">Hablemos por WhatsApp</span>
-      </a>
-      <a
-        className={`back-top ${scrolled ? "shown" : ""}`}
-        href="#inicio"
-        aria-label="Volver arriba"
-        tabIndex={scrolled ? 0 : -1}
-      >
-        <ChevronUp size={20} />
-      </a>
+          <svg
+            viewBox="0 0 24 24"
+            width="26"
+            height="26"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
+          >
+            <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z" />
+            <path
+              d="m8.3 7.4 1.4 2.7-1 1.1c.8 1.7 2 2.8 3.7 3.5l1.1-1.1 2.7 1.3c-.4 1.7-1.5 2.3-3 1.8-3.4-1.1-5.9-3.5-6.9-6.6-.4-1.2.3-2.3 2-2.7Z"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="quick-action-label">WhatsApp</span>
+          <span className="whatsapp-tooltip">Hablemos por WhatsApp</span>
+        </a>
+        <a
+          className={`back-top ${scrolled ? "shown" : ""}`}
+          href="#inicio"
+          aria-label="Volver arriba"
+          tabIndex={scrolled ? 0 : -1}
+        >
+          <ChevronUp size={20} />
+        </a>
+      </div>
     </div>
   );
 }

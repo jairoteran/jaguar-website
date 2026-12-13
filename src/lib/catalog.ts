@@ -43,11 +43,14 @@ export const professionals = [
   },
 ];
 export const business = {
-  address:
-    process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "Dirección por confirmar",
-  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "",
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "",
+  address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "Jaguar Society Studio",
+  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+593 98 463 3954",
+  email:
+    process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "jaguarsocietystudio@gmail.com",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
-  mapQuery: process.env.NEXT_PUBLIC_MAP_QUERY || "",
+  mapQuery: process.env.NEXT_PUBLIC_MAP_QUERY || "-1.2462612,-78.64021",
+  mapUrl:
+    process.env.NEXT_PUBLIC_MAP_URL ||
+    "https://maps.app.goo.gl/WmgNDCwkuwZFPn6Q6",
   hours: "Lunes a sábado · 10:00–19:00",
 };

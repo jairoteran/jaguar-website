@@ -1,0 +1,404 @@
+/* Two distinct compositions: a photographic service selector and four benefit-led plans. */
+.site .services-showcase {
+  background: #ded5c7;
+  color: var(--j-ink);
+  padding-block: 40px;
+}
+.site .services-showcase .ritual-editorial {
+  margin-bottom: 28px;
+}
+.site .services-showcase .ritual-editorial > p:not(.eyebrow) {
+  color: #5f574c;
+}
+.service-composition {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: stretch;
+  min-height: 500px;
+}
+.site .services-showcase .ritual-menu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  perspective: none;
+  overflow: visible;
+  padding: 0;
+}
+.site .services-showcase .ritual-row,
+.site .services-showcase .ritual-row:nth-child(2) {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-content: center;
+  gap: 10px 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 18px 32px 18px 20px;
+  border: 0;
+  border-top: 1px solid #a99b89;
+  border-radius: 0;
+  color: var(--j-ink);
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  transition:
+    color 0.35s ease,
+    background-color 0.35s ease;
+}
+.site .services-showcase .ritual-row::after {
+  display: none;
+}
+.site .services-showcase .ritual-row[data-preview="true"],
+.site .services-showcase .ritual-row:hover,
+.site .services-showcase .ritual-row:focus-within {
+  background: var(--j-ink);
+  color: var(--j-paper);
+  transform: none;
+  box-shadow: none;
+}
+.service-number {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 11px;
+  padding-top: 8px;
+  opacity: 0.65;
+}
+.site .services-showcase .ritual-row-top {
+  grid-column: 2;
+  display: block;
+}
+.site .services-showcase .ritual-row h3 {
+  font-size: clamp(25px, 2.4vw, 36px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.site .services-showcase .ritual-row > p {
+  grid-column: 2;
+  margin: 0;
+  min-height: 0;
+  max-width: 40ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: inherit;
+  opacity: 0.8;
+}
+.site .services-showcase .ritual-row-bottom {
+  grid-column: 2;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.site .services-showcase .ritual-row-bottom > span:first-child {
+  font-size: 12px;
+}
+.site .services-showcase .ritual-selection-mark {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  transition: transform 0.4s ease;
+}
+.site .services-showcase .ritual-row:hover .ritual-selection-mark,
+.site .services-showcase .ritual-row:focus-within .ritual-selection-mark {
+  background: transparent;
+  color: inherit;
+  transform: translate(3px, -3px);
+}
+.service-gallery {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--j-ink);
+  min-height: 500px;
+}
+.service-gallery-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+.service-gallery-frame[data-preview="true"] {
+  opacity: 1;
+}
+.service-gallery-frame img {
+  object-fit: cover;
+  object-position: 60% center;
+  transform: translateY(var(--service-drift, 0px)) scale(1.1);
+  filter: grayscale(0.5) sepia(0.1);
+  transition: transform 0.4s ease-out;
+}
+.service-gallery::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, #14120fbb);
+  pointer-events: none;
+}
+.service-gallery-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--j-paper);
+  font-size: 13px;
+}
+.service-gallery-caption > span:last-child {
+  white-space: nowrap;
+  font-size: 10px;
+}
+.site .services-showcase .ritual-select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.site .services-showcase .ritual-select {
+  color: inherit;
+}
+
+.site .membership-section {
+  background: var(--j-ink);
+  color: var(--j-paper);
+  padding-block: 48px;
+}
+.site .membership-heading {
+  margin-bottom: 32px;
+}
+.site .membership-heading > p {
+  color: var(--j-silver);
+}
+.site .membership-heading h2 span {
+  color: #b5a38b;
+}
+.site .membership-grid {
+  gap: 16px;
+  align-items: stretch;
+}
+.site .membership-card,
+.site .membership-card:nth-child(2),
+.site .membership-card:nth-child(3),
+.site .membership-card-society {
+  --plan-bg: #e7ded0;
+  --plan-ink: #201d19;
+  --plan-muted: #63594d;
+  --plan-line: #201d1926;
+  position: relative;
+  padding: 24px 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--plan-bg);
+  color: var(--plan-ink);
+  box-shadow: none;
+  min-height: 510px;
+  overflow: clip;
+  transition: transform 0.35s ease;
+}
+.site .membership-card:nth-child(2) {
+  --plan-bg: #c6b69f;
+}
+.site .membership-card:nth-child(3) {
+  --plan-bg: #302b24;
+  --plan-ink: #f2eee6;
+  --plan-muted: #c2b8a9;
+  --plan-line: #f2eee630;
+  border: 1px solid #f2eee62b;
+}
+.site .membership-card-society {
+  --plan-bg: #b59a74;
+}
+.site .membership-card::before {
+  display: none;
+}
+.membership-index {
+  display: block;
+  position: relative;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--plan-muted);
+  margin-bottom: 26px;
+}
+.site .membership-card h3 {
+  position: relative;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  margin-bottom: 20px;
+}
+.site .membership-card .membership-allowance {
+  position: relative;
+  min-height: 146px;
+  padding: 0 0 22px;
+  border-top: 0;
+  border-color: var(--plan-line);
+}
+.site .membership-card .membership-allowance h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.site .membership-card .membership-allowance h4 strong {
+  display: block;
+  font:
+    500 clamp(76px, 7.5vw, 110px)/0.95 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.075em;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site .membership-card .membership-allowance h4 span {
+  font-size: 13px;
+  line-height: 1.2;
+  max-width: 10ch;
+  font-weight: 400;
+}
+.site .membership-card .membership-allowance p {
+  color: var(--plan-muted);
+  margin-top: 18px;
+  font-size: 12px;
+}
+.site .membership-card .membership-highlights {
+  position: relative;
+  font-size: 13px;
+  min-height: 72px;
+}
+.site .membership-card .membership-benefits {
+  position: relative;
+  font-size: 12px;
+  border-color: var(--plan-line);
+}
+.site .membership-card .membership-contact {
+  position: relative;
+  background: var(--plan-ink);
+  color: var(--plan-bg);
+  border: 1px solid var(--plan-ink);
+  border-radius: 0;
+  font-size: 12px;
+  padding-inline: 8px;
+}
+.site .membership-card .membership-contact:hover {
+  background: transparent;
+  color: var(--plan-ink);
+}
+.site .membership-card:hover,
+.site .membership-card:focus-within {
+  transform: translateY(-2px);
+  background: var(--plan-bg);
+  box-shadow: none;
+  border-color: #f2eee62b;
+}
+.site .membership-card:hover .membership-allowance strong,
+.site .membership-card:focus-within .membership-allowance strong {
+  transform: translateX(6px);
+}
+.membership-emblem {
+  position: absolute;
+  right: -12px;
+  top: 12px;
+  height: 155px;
+  width: 106px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.site .membership-benefits svg {
+  transition: transform 0.35s ease;
+}
+.site .membership-benefits:hover svg {
+  transform: rotate(90deg);
+}
+@media (max-width: 1199px) {
+  .site .membership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .site .membership-card {
+    min-height: 500px;
+    padding: 28px;
+  }
+  .site .membership-card .membership-allowance h4 strong {
+    font-size: 96px;
+  }
+}
+@media (max-width: 700px) {
+  .site .services-showcase {
+    padding-block: 48px;
+  }
+  .service-composition {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .service-gallery {
+    order: -1;
+    min-height: 0;
+    height: 300px;
+  }
+  .service-gallery-caption {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+  .site .services-showcase .ritual-menu {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    overflow: visible;
+  }
+  .site .services-showcase .ritual-row,
+  .site .services-showcase .ritual-row:nth-child(2) {
+    flex: none;
+    width: auto;
+    padding: 24px 20px;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .site .services-showcase .ritual-row h3 {
+    font-size: 27px;
+  }
+  .site .membership-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .site .membership-card {
+    min-height: 0;
+    padding: 26px;
+  }
+  .site .membership-card h3 {
+    font-size: 28px;
+  }
+  .site .membership-card .membership-allowance {
+    min-height: 0;
+  }
+  .site .membership-card .membership-allowance h4 strong {
+    font-size: 100px;
+  }
+  .site .membership-card .membership-allowance h4 span {
+    font-size: 15px;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-gallery-frame,
+  .service-gallery-frame img,
+  .site .services-showcase .ritual-row,
+  .site .services-showcase .ritual-selection-mark,
+  .site .membership-card,
+  .site .membership-card .membership-allowance strong,
+  .site .membership-benefits svg {
+    transition: none;
+  }
+  .service-gallery-frame img,
+  .site .membership-card:hover,
+  .site .membership-card:hover .membership-allowance strong {
+    transform: none;
+  }
+}

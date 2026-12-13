@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { business } from "@/lib/catalog";
 export const metadata: Metadata = {
   title: "Privacidad | Jaguar Society Studio",
 };
@@ -7,27 +8,31 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1>Tu privacidad</h1>
-      <p>Actualizado el 6 de diciembre de 2026.</p>
+      <p>Actualizado el 13 de diciembre de 2026.</p>
       <p>
-        Esta página explica el funcionamiento de la demostración actual. Los
-        datos de contacto del estudio siguen pendientes de completar. La oferta
-        de servicios y membresías corresponde a la información facilitada por el
-        estudio.
+        Esta página explica el funcionamiento de la web y de su agenda de
+        demostración. La oferta de servicios y membresías corresponde a la
+        información facilitada por el estudio.
       </p>
       <h2>Quién está detrás de la web</h2>
       <p>
         Jaguar Society Studio es el nombre comercial mostrado. Antes de publicar
         la web definitiva deben incorporarse la identidad o razón social del
-        responsable, su domicilio y un correo real para consultas y solicitudes
-        sobre datos personales. El correo de ejemplo de la demostración no
-        recibe solicitudes.
+        responsable y su domicilio legal.
+      </p>
+      <p>
+        Contacto del estudio:{" "}
+        <a href={`mailto:${business.email}`}>{business.email}</a>. WhatsApp:{" "}
+        {business.phone}. Puedes consultar por estos medios el uso de tus datos
+        o solicitar el ejercicio de tus derechos.
       </p>
       <h2>Qué datos se utilizan actualmente</h2>
       <p>
         Puedes consultar la web sin crear una cuenta. El formulario de citas es
-        una demostración: la confirmación pública está deshabilitada y los datos
-        escritos no se envían como una reserva. Evita introducir datos reales en
-        esta versión.
+        una demostración cuando muestra «Agenda pendiente de habilitar»: en ese
+        modo la confirmación está deshabilitada y los datos escritos no se
+        envían como una reserva. Evita introducir datos reales en la
+        demostración.
       </p>
       <p>
         El servidor que aloje la web puede procesar datos técnicos de conexión,
@@ -37,10 +42,12 @@ export default function PrivacyPage() {
       </p>
       <h2>Mapa, WhatsApp y otros enlaces</h2>
       <p>
-        Google Maps permanece desconectado hasta que pulses «Cargar mapa de
-        Google». Esa decisión solo se aplica a la visita actual. Al cargarlo se
-        establece una conexión con Google. Al cerrar el mapa se elimina el
-        contenido incrustado, pero eso no borra datos ya recibidos por Google.
+        Google Maps solo se conecta cuando pulsas «Cargar mapa de Google» en
+        Contacto. Esa acción permite cargar el servicio externo durante esta
+        visita. Google recibe datos técnicos y puede usar sus propias
+        tecnologías. Puedes cerrar el mapa; eso detiene su visualización, pero
+        no borra datos ya recibidos por Google. Tu elección no se guarda al
+        recargar la página.
       </p>
       <p>
         WhatsApp e Instagram se abren únicamente al pulsar sus enlaces. Esos
@@ -66,9 +73,10 @@ export default function PrivacyPage() {
         Personales.
       </p>
       <p>
-        El canal real para ejercer estos derechos debe figurar aquí antes de
-        recopilar datos de clientes. No se toman decisiones automatizadas sobre
-        visitantes en esta demostración.
+        Escribe a <a href={`mailto:${business.email}`}>{business.email}</a>{" "}
+        indicando tu solicitud. No envíes documentos de identidad ni información
+        sensible sin que sea necesario para tramitarla. No se toman decisiones
+        automatizadas sobre visitantes en esta demostración.
       </p>
       <h2>Qué falta antes del lanzamiento</h2>
       <p>

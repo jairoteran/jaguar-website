@@ -2,16 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { JaguarSymbol } from "./jaguar-symbol";
+import { JaguarMark } from "./jaguar-mark";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
-function fade(start: number, end: number, progress: number) {
-  const value = clamp((progress - start) / (end - start));
-  return value * value * (3 - 2 * value);
-}
-function glide(start: number, end: number, progress: number) {
-  const value = clamp((progress - start) / (end - start));
-  return value * value * value * (value * (value * 6 - 15) + 10);
+function ease(start: number, end: number, progress: number) {
+  const t = clamp((progress - start) / (end - start));
+  return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
 export function BrandIntro() {
@@ -21,19 +17,17 @@ export function BrandIntro() {
     const root = intro.current;
     if (!root) return;
     const hash = window.location.hash;
-    // Keep direct links to reservations and other content usable.
-    if (hash && hash !== "#inicio" && hash !== "#bienvenida") {
+    if (hash && !["#inicio", "#bienvenida"].includes(hash)) {
       root.classList.add("intro-bypassed");
-      const anchorFrame = requestAnimationFrame(() => {
+      const frame = requestAnimationFrame(() =>
         document
           .getElementById(hash.slice(1))
-          ?.scrollIntoView({ behavior: "instant" });
-      });
-      return () => cancelAnimationFrame(anchorFrame);
+          ?.scrollIntoView({ behavior: "instant" }),
+      );
+      return () => cancelAnimationFrame(frame);
     }
-
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const html = document.documentElement;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const previousOverflow = html.style.overflow;
     const previousBodyOverflow = document.body.style.overflow;
     const siblings = Array.from(root.parentElement?.children ?? [])
@@ -42,18 +36,13 @@ export function BrandIntro() {
           element instanceof HTMLElement && element !== root,
       )
       .map((element) => ({ element, inert: element.inert }));
-    let frame = 0;
-    let fallback = 0;
+    const animations: Animation[] = [];
     let cancelled = false;
     let finished = false;
-    let started: number | undefined;
-    const symbolFrame = root.querySelector<HTMLElement>(".intro-symbol");
-    const symbolOrigin = root.querySelector<HTMLElement>(".intro-origin");
-    const symbolImage = root.querySelector<SVGSVGElement>(
-      ".intro-symbol .jaguar-symbol",
-    );
-    const destinationImage =
-      document.querySelector<SVGSVGElement>(".jaguar-art");
+    let running = false;
+    let fallback = 0;
+    const initialWidth = window.innerWidth;
+    const mark = root.querySelector<HTMLElement>(".intro-eye-mark");
 
     function unlock() {
       html.classList.remove("jaguar-intro-active");
@@ -66,10 +55,10 @@ export function BrandIntro() {
     function finish(destination = "inicio") {
       if (finished || cancelled) return;
       finished = true;
-      cancelAnimationFrame(frame);
       clearTimeout(fallback);
       root!.dataset.finished = "true";
       root!.classList.add("intro-bypassed");
+      animations.forEach((animation) => animation.cancel());
       unlock();
       window.history.replaceState(null, "", `#${destination}`);
       if (destination === "inicio")
@@ -78,64 +67,99 @@ export function BrandIntro() {
         document
           .getElementById(destination)
           ?.scrollIntoView({ behavior: "instant" });
+      window.dispatchEvent(new Event("jaguar:intro-finished"));
     }
-    function tick(time: number) {
-      if (cancelled || finished) return;
-      // Cancel any scroll already in flight when hydration started, keeping
-      // Inicio underneath the final fade even after an early keyboard input.
-      if (window.scrollY !== 0)
-        window.scrollTo({ top: 0, behavior: "instant" });
-      started ??= time;
-      const progress = clamp((time - started) / 4000);
-      const name = fade(0.1, 0.23, progress) * (1 - fade(0.34, 0.48, progress));
-      const travel = glide(0.38, 0.98, progress);
-      if (symbolFrame && symbolOrigin && symbolImage && destinationImage) {
-        const start = symbolOrigin.getBoundingClientRect();
-        const viewport = symbolFrame.getBoundingClientRect();
-        const end = destinationImage.getBoundingClientRect();
-        const size = start.height * 1.85;
-        const startLeft = start.left + (start.width - size) / 2;
-        const startTop = start.top + (start.height - size) / 2;
-        symbolImage.style.width = `${size}px`;
-        symbolImage.style.height = `${size}px`;
-        symbolImage.style.left = `${startLeft - viewport.left}px`;
-        symbolImage.style.top = `${startTop - viewport.top}px`;
-        const x = (end.left - startLeft) * travel;
-        const y = (end.top - startTop) * travel;
-        const scale = 1 + (end.width / size - 1) * travel;
-        symbolImage.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-        const panel = destinationImage.parentElement!.getBoundingClientRect();
-        const clipping = fade(0.68, 0.98, progress);
-        const insets = [
-          panel.top - viewport.top,
-          viewport.right - panel.right,
-          viewport.bottom - panel.bottom,
-          panel.left - viewport.left,
-        ]
-          .map((value) => `${Math.max(0, value) * clipping}px`)
-          .join(" ");
-        symbolFrame.style.clipPath = `inset(${insets})`;
+    function start() {
+      if (cancelled || finished || running) return;
+      running = true;
+      clearTimeout(fallback);
+      const width = document.documentElement.clientWidth;
+      const height = window.innerHeight;
+      const markHeight = Math.min(height * 0.51, 460);
+      const markWidth = (markHeight * 960) / 1412;
+      const left = (width - markWidth) / 2;
+      const top = height * 0.15;
+      if (mark)
+        Object.assign(mark.style, {
+          width: `${markWidth}px`,
+          height: `${markHeight}px`,
+          left: `${left}px`,
+          top: `${top}px`,
+        });
+      const samples = Array.from({ length: 101 }, (_, index) => index / 100);
+      function animate(
+        element: Element | null,
+        frames: (p: number) => Keyframe,
+      ) {
+        if (!element) return;
+        const animation = element.animate(
+          samples.map((p) => ({ offset: p, ...frames(p) })),
+          { duration: 5000, fill: "both", easing: "linear" },
+        );
+        animations.push(animation);
+        return animation;
       }
-      root!.style.setProperty(
-        "--intro-symbol-opacity",
-        fade(0, 0.12, progress).toFixed(4),
-      );
-      root!.style.setProperty("--intro-name-opacity", name.toFixed(4));
-      root!.style.setProperty(
-        "--intro-name-offset",
-        `${((1 - fade(0.1, 0.23, progress)) * 8).toFixed(2)}px`,
-      );
-      root!.style.setProperty(
-        "--intro-cover",
-        (1 - glide(0.72, 0.98, progress)).toFixed(4),
-      );
-      root!.style.setProperty(
-        "--intro-chrome",
-        (1 - fade(0.32, 0.5, progress)).toFixed(4),
-      );
-      root!.dataset.chromeHidden = String(progress >= 0.52);
-      if (progress >= 1) finish();
-      else frame = requestAnimationFrame(tick);
+      root!
+        .querySelectorAll("[data-jaguar-fragment]")
+        .forEach((fragment, index) => {
+          const angle = index * 2.399;
+          // These short animations expire before the welcome screen fades out.
+          // Holding 21 SVG transforms for the full intro forces unnecessary work.
+          animations.push(
+            fragment.animate(
+              [
+                {
+                  opacity: 0,
+                  transform: `translate(${Math.cos(angle) * 320}px, ${Math.sin(angle) * 320}px) rotate(${index % 2 ? 18 : -18}deg) scale(.6)`,
+                },
+                {
+                  opacity: 1,
+                  transform: "translate(0, 0) rotate(0deg) scale(1)",
+                },
+              ],
+              {
+                duration: 1050,
+                delay: (index % 7) * 55,
+                fill: "backwards",
+                easing: "cubic-bezier(.22,1,.36,1)",
+              },
+            ),
+          );
+        });
+      animate(mark, (p) => ({ opacity: 1 - ease(0.38, 0.56, p) }));
+      animate(root!.querySelector(".intro-name"), (p) => ({
+        opacity: ease(0.14, 0.28, p) * (1 - ease(0.34, 0.45, p)),
+        transform: `translate(-50%, calc(-50% + ${(1 - ease(0.14, 0.28, p)) * 24}px))`,
+      }));
+      for (const element of root!.querySelectorAll(
+        ".intro-caption, .intro-skip, .intro-coordinate",
+      ))
+        animate(element, (p) => ({ opacity: 1 - ease(0.38, 0.51, p) }));
+      const cover = animate(root!.querySelector(".intro-backdrop"), (p) => ({
+        opacity: 1 - ease(0.43, 0.69, p),
+      }));
+      // The title fades in as one block at its final position and size.
+      animate(document.querySelector(".cinema-title h1"), (p) => ({
+        opacity: ease(0.62, 0.8, p),
+      }));
+      animate(document.querySelector(".cinema-photograph"), (p) => ({
+        opacity: ease(0.47, 0.78, p),
+        transform: `translateY(${(1 - ease(0.47, 0.78, p)) * 24}px)`,
+      }));
+      animate(document.querySelector(".cinema-paper"), (p) => ({
+        opacity: ease(0.43, 0.72, p),
+      }));
+      for (const selector of [
+        ".cinema-action",
+        ".cinema-title .eyebrow",
+        ".cinema-discover",
+      ])
+        animate(document.querySelector(selector), (p) => ({
+          opacity: ease(0.84, 0.99, p),
+          transform: `translateY(${(1 - ease(0.84, 0.99, p)) * 24}px)`,
+        }));
+      if (cover) void cover.finished.then(() => finish()).catch(() => {});
+      else finish();
     }
     function skip(event: MouseEvent) {
       if ((event.target as Element).closest(".intro-skip")) {
@@ -143,9 +167,12 @@ export function BrandIntro() {
         finish();
       }
     }
-    function preventScroll(event: KeyboardEvent) {
+    function onKey(event: KeyboardEvent) {
       if (finished) return;
-      if (
+      if (event.key === "Escape") {
+        event.preventDefault();
+        finish();
+      } else if (
         [
           "ArrowDown",
           "ArrowUp",
@@ -165,13 +192,15 @@ export function BrandIntro() {
       if (window.location.hash && window.location.hash !== "#bienvenida")
         finish(window.location.hash.slice(1));
     }
-
+    function onResize() {
+      if (window.innerWidth !== initialWidth) finish();
+    }
     if (motion.matches) {
       finish();
       return;
     }
-    html.style.overflow = "hidden";
     html.classList.add("jaguar-intro-active");
+    html.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     siblings.forEach(({ element }) => {
       element.inert = true;
@@ -179,41 +208,33 @@ export function BrandIntro() {
     window.scrollTo({ top: 0, behavior: "instant" });
     root.classList.add("intro-ready");
     root.addEventListener("click", skip);
-    window.addEventListener("keydown", preventScroll);
+    window.addEventListener("keydown", onKey);
     window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("resize", onResize);
     motion.addEventListener("change", onMotionChange);
-    // Start with decoded logos, with a timeout so an unavailable asset cannot
-    // leave the visitor stuck on the welcome screen.
-    fallback = window.setTimeout(() => {
-      if (!cancelled && !finished && !frame)
-        frame = requestAnimationFrame(tick);
-    }, 1200);
+    fallback = window.setTimeout(start, 1200);
     void Promise.all(
-      Array.from(root.querySelectorAll("img")).map((img) =>
-        img.decode().catch(() => {}),
-      ),
-    ).then(() => {
-      if (cancelled || finished || frame) return;
-      clearTimeout(fallback);
-      frame = requestAnimationFrame(tick);
-    });
+      Array.from(
+        document.querySelectorAll<HTMLImageElement>(".intro-name img"),
+      ).map((image) => image.decode().catch(() => {})),
+    ).then(start);
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
       clearTimeout(fallback);
+      animations.forEach((animation) => animation.cancel());
       unlock();
-      symbolImage?.removeAttribute("style");
-      symbolFrame?.removeAttribute("style");
+      mark?.removeAttribute("style");
       root.removeEventListener("click", skip);
-      window.removeEventListener("keydown", preventScroll);
+      window.removeEventListener("keydown", onKey);
       window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("resize", onResize);
       motion.removeEventListener("change", onMotionChange);
     };
   }, []);
 
   return (
     <section
-      className="brand-intro"
+      className="brand-intro eye-intro"
       id="bienvenida"
       ref={intro}
       aria-label="Bienvenido a Jaguar Society Studio"
@@ -221,14 +242,13 @@ export function BrandIntro() {
       <div className="intro-stage">
         <div className="intro-backdrop" aria-hidden="true" />
         <span className="intro-caption" aria-hidden="true">
-          ESTILO POR NATURALEZA.
+          JAGUAR / SOCIETY STUDIO
         </span>
         <a className="intro-skip" href="#inicio">
           Saltar introducción
         </a>
-        <span className="intro-origin" aria-hidden="true" />
-        <div className="intro-symbol" aria-hidden="true">
-          <JaguarSymbol />
+        <div className="intro-eye-mark" aria-hidden="true">
+          <JaguarMark fragmented />
         </div>
         <div className="intro-name" aria-hidden="true">
           <Image
@@ -241,6 +261,9 @@ export function BrandIntro() {
             preload
           />
         </div>
+        <span className="intro-coordinate" aria-hidden="true">
+          ESTILO POR NATURALEZA. <span>01 — 05</span>
+        </span>
         <p className="sr-only">
           Bienvenida automática. Al terminar se abrirá Inicio. Puedes saltar la
           introducción.

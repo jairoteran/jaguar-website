@@ -1,0 +1,93 @@
+/* Motion is local to the artwork: native scrolling and the reservation flow stay intact. */
+.cinema-hero {
+  --kinetic-scroll: 0;
+  background: #f7f7f7;
+  color: #f7f7f7;
+}
+.cinema-photograph {
+  transform: translateY(calc(var(--kinetic-scroll) * -40px));
+}
+.cinema-brand-panel {
+  color: #111;
+  background: #f7f7f7;
+}
+.cinema-brand-mark {
+  position: absolute;
+  top: 50%;
+  right: 7vw;
+  height: 76%;
+  width: auto;
+  max-width: 38%;
+  transform: translateY(-50%);
+}
+.cinema-brand-caption {
+  position: absolute;
+  top: 32px;
+  right: 4vw;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #666;
+}
+.cinema-action p {
+  color: #ddd;
+}
+.cinema-cta {
+  background: #f7f7f7;
+  color: #111;
+  border-color: #f7f7f7;
+}
+.cinema-cta:hover {
+  background: #ddd;
+}
+.cinema-discover {
+  color: #111;
+  border-color: #1114;
+}
+@media (max-width: 700px) {
+  .cinema-hero {
+    padding-top: calc(var(--cinema-mobile-photo) + 24px);
+  }
+  .cinema-brand-mark {
+    height: 82%;
+    max-width: 58%;
+    right: 8%;
+  }
+  .cinema-brand-caption {
+    display: none;
+  }
+}
+.cinema-paper {
+  background: #171717;
+  transform: translateX(calc(var(--kinetic-scroll) * -80%));
+}
+.cinema-title {
+  opacity: clamp(0, calc(1 - var(--kinetic-scroll) * 1.6), 1);
+}
+.site .cinema-title h1 .kinetic-line {
+  display: block;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(calc(var(--kinetic-scroll) * -24vw));
+}
+.site .cinema-title h1 .kinetic-line-1 {
+  transform: translateX(calc(var(--kinetic-scroll) * 28vw));
+}
+.site .cinema-title h1 .kinetic-line-2 {
+  transform: translateX(calc(var(--kinetic-scroll) * -34vw));
+}
+.site .cinema-title h1 .kinetic-ink {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+.cinema-action,
+.cinema-discover {
+  opacity: clamp(0, calc(1 - var(--kinetic-scroll) * 2.5), 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-hero {
+    --kinetic-scroll: 0 !important;
+  }
+}

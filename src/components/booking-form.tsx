@@ -106,6 +106,7 @@ export function BookingForm({ initialService }: { initialService: string }) {
   }
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (demo) return;
     setSaving(true);
     setError("");
     const fields = new FormData(e.currentTarget);
@@ -195,9 +196,7 @@ export function BookingForm({ initialService }: { initialService: string }) {
               <div>
                 <small>Servicio elegido</small>
                 <strong>{chosen.name}</strong>
-                <span>
-                  {chosen.duration} min · ${chosen.price}
-                </span>
+                <span>{chosen.duration} min</span>
               </div>
               <button type="button" onClick={() => go(0)}>
                 Cambiar servicio
@@ -223,7 +222,7 @@ export function BookingForm({ initialService }: { initialService: string }) {
                   "¿Qué ritual va contigo?",
                   "Elige a tu profesional.",
                   "Encuentra tu momento.",
-                  "Nos falta conocerte.",
+                  "Revisa tu cita.",
                 ][step]
               }
             </h3>
@@ -255,7 +254,6 @@ export function BookingForm({ initialService }: { initialService: string }) {
                           </small>
                         </span>
                         <span>
-                          ${s.price}
                           <i>{service === s.id ? <Check size={14} /> : null}</i>
                         </span>
                       </button>
@@ -360,9 +358,11 @@ export function BookingForm({ initialService }: { initialService: string }) {
                             }).format(new Date(`${date}T12:00:00Z`))}{" "}
                           · {time}
                         </strong>
-                        <span>
-                          ${chosen?.price} · {chosen?.duration} min
-                        </span>
+                        <span>{chosen?.duration} min</span>
+                      </div>
+                      <div className="summary-service-total">
+                        <span>Total del servicio</span>
+                        <strong>${chosen?.price}</strong>
                       </div>
                     </div>
                     <div className="customer-fields">
@@ -413,8 +413,9 @@ export function BookingForm({ initialService }: { initialService: string }) {
                       </label>
                     </div>
                     <p className="sample-note">
-                      Usaremos tus datos para gestionar esta reserva y su
-                      confirmación.{" "}
+                      {demo
+                        ? "Vista de demostración: no introduzcas datos reales. No se enviará ninguna reserva. "
+                        : "Usaremos tu nombre, teléfono y correo para gestionar la cita y su confirmación. "}
                       <a href="/privacidad" target="_blank" rel="noreferrer">
                         Consulta la información de privacidad
                       </a>

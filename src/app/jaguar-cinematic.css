@@ -1,0 +1,1617 @@
+/* Jaguar's cinematic direction: photography, depth and an intentionally restrained monochrome system. */
+.site.jaguar-cinematic {
+  --j-paper: #ececea;
+  --j-ink: #0b0c0d;
+  --j-deep: #060708;
+  --j-muted: #727578;
+  --j-silver: #b8b9b9;
+  --j-edge: #cbcaca;
+  --j-champagne: #b3a28d;
+  --immersive-paper: #ececea;
+  --immersive-ink: #0b0c0d;
+  --immersive-muted: #c6c8ca;
+  padding-top: 0;
+  background: #08090a;
+  color: #ececea;
+}
+.site.jaguar-cinematic .site-header {
+  background: linear-gradient(#08090a99, #08090a00);
+  color: #f1f1ef;
+  border-color: #ffffff18;
+  padding-inline: 4vw;
+}
+.site.jaguar-cinematic .site-header.is-scrolled {
+  background: #0b0c0de8;
+  backdrop-filter: blur(16px);
+}
+.site.jaguar-cinematic .site-brand .wordmark-window img {
+  filter: grayscale(1) invert(1);
+}
+.site.jaguar-cinematic .site-nav {
+  gap: 28px;
+}
+.site.jaguar-cinematic .site-nav a {
+  font-size: 12px;
+  color: #e6e6e4;
+}
+.site.jaguar-cinematic .site-nav a:after {
+  background: #c5b49d;
+}
+.site.jaguar-cinematic .reserve-link {
+  color: #f1f1ef;
+  background: #161718cc;
+  border: 1px solid #b3a28d80;
+  border-radius: 999px;
+  padding: 13px 24px;
+}
+.site.jaguar-cinematic .reserve-link:hover {
+  background: #f0f0ed;
+  color: #111;
+}
+.site.jaguar-cinematic .site-menu-button {
+  color: #eee;
+}
+.site.jaguar-cinematic .site-mobile-nav {
+  background: #101113;
+  color: #eee;
+  border-color: #ffffff26;
+}
+.site.jaguar-cinematic .site-mobile-nav a,
+.site.jaguar-cinematic .mobile-booking-link {
+  color: #eee;
+}
+.site.jaguar-cinematic .intro-backdrop {
+  background: #ececea;
+}
+.site.jaguar-cinematic .intro-stage {
+  color: #101112;
+}
+.site.jaguar-cinematic .cinema-hero {
+  height: 100svh;
+  min-height: 740px;
+  max-height: 1200px;
+  background: #08090a;
+  color: #f4f4f0;
+  isolation: isolate;
+}
+.site.jaguar-cinematic .cinema-photograph {
+  inset: 0;
+  background: #08090a;
+  transform: translateY(calc(var(--kinetic-scroll) * -30px));
+}
+.cinema-portrait {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.cinema-portrait img {
+  object-fit: cover;
+  object-position: center 38%;
+  filter: grayscale(0.8);
+  transform: scale(1.05);
+}
+.cinema-portrait:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #060708ad, #06070825 43%, #060708ed 78%, #060708),
+    linear-gradient(0deg, #060708cc, transparent 60%);
+}
+.cinema-symbol-ground {
+  display: none;
+}
+.site.jaguar-cinematic .cinema-paper {
+  display: none;
+}
+.site.jaguar-cinematic .cinema-brand-mark {
+  color: #ececea;
+  right: 4vw;
+  height: min(72%, calc(100% - 260px));
+  max-width: 30%;
+  top: 48%;
+}
+.site.jaguar-cinematic .cinema-brand-caption {
+  color: #bdc0c2;
+  right: 4vw;
+  top: auto;
+  bottom: 130px;
+  font-size: 9px;
+}
+.site.jaguar-cinematic .cinema-title {
+  left: 5vw;
+  top: 28%;
+  width: 67%;
+  color: #f2f2ee;
+  mix-blend-mode: normal;
+}
+.site.jaguar-cinematic .cinema-title .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #d5d5d2;
+  margin-bottom: 26px;
+}
+.site.jaguar-cinematic .cinema-title h1 {
+  font-size: clamp(76px, 8.6vw, 142px);
+  line-height: 0.89;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+}
+.site.jaguar-cinematic .cinema-title h1 .kinetic-line-2 .kinetic-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px #f2f2ee;
+}
+.site.jaguar-cinematic .cinema-action {
+  left: 5vw;
+  bottom: 55px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.site.jaguar-cinematic .cinema-action p {
+  color: #b8babc;
+  font-size: 13px;
+  max-width: 20ch;
+  margin: 0;
+}
+.site.jaguar-cinematic .cinema-cta {
+  border: 1px solid #ffffff60;
+  border-radius: 999px;
+  background: #ffffff0c;
+  backdrop-filter: blur(6px);
+  color: #f4f4f0;
+  min-height: 52px;
+  gap: 32px;
+}
+.site.jaguar-cinematic .cinema-cta:hover {
+  background: #f0f0ed;
+  color: #111;
+}
+.site.jaguar-cinematic .cinema-discover {
+  color: #ececea;
+  right: 4vw;
+  bottom: 55px;
+  border-color: #999;
+  gap: 20px;
+}
+.site.jaguar-cinematic .brand-line {
+  background: #08090a;
+  border-block: 1px solid #ffffff20;
+  color: #a7aaac;
+  height: 52px;
+}
+.site.jaguar-cinematic .brand-line-track {
+  min-height: 52px;
+}
+
+/* A photograph opens from its frame into the full scene. The document keeps native scrolling. */
+.experience-film {
+  position: relative;
+  height: 280svh;
+  background: #08090a;
+  color: #f2f2ee;
+}
+.film-stage {
+  position: sticky;
+  top: var(--site-header-compact-height);
+  height: calc(100svh - var(--site-header-compact-height));
+  min-height: 600px;
+  overflow: clip;
+  isolation: isolate;
+}
+.film-picture {
+  position: absolute;
+  inset: 0;
+}
+.film-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.film-frame[data-active="true"] {
+  opacity: 1;
+}
+.film-frame img {
+  object-fit: cover;
+  object-position: center 35%;
+  filter: grayscale(0.7);
+}
+.film-frame-1 img {
+  object-position: center 60%;
+}
+.film-frame-2 img {
+  object-position: 75% center;
+}
+.film-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #08090ab0, #08090a00),
+    linear-gradient(0deg, #08090af0, #08090a00 65%);
+  pointer-events: none;
+}
+.film-topline {
+  position: absolute;
+  top: 36px;
+  left: 5vw;
+  right: 5vw;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.film-topline a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.film-copy {
+  position: absolute;
+  left: 8vw;
+  right: 8vw;
+  bottom: 170px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.film-copy[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.film-overline {
+  display: block;
+  font-size: 13px;
+  color: #b8babc;
+  margin-bottom: 22px;
+}
+.site.jaguar-cinematic .film-copy h3 {
+  max-width: 12ch;
+  font:
+    500 clamp(64px, 8vw, 120px)/0.94 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.065em;
+  margin: 0 0 28px;
+  color: #f2f2ee;
+}
+.film-copy p {
+  font-size: 15px;
+  color: #d0d1d2;
+  line-height: 1.7;
+  max-width: 42ch;
+}
+.film-navigation {
+  position: absolute;
+  left: 5vw;
+  right: 5vw;
+  bottom: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.film-navigation button {
+  border: 0;
+  border-top: 1px solid #ffffff40;
+  color: #989b9d;
+  background: transparent;
+  min-height: 65px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.film-navigation button > span {
+  font-size: 10px;
+}
+.film-navigation button > svg {
+  margin-left: auto;
+}
+.film-navigation button[aria-pressed="true"],
+.film-navigation button:hover {
+  color: #f2f2ee;
+  border-color: #b3a28d;
+}
+
+/* Three photographic offers sit on a shallow arc, with the active portrait coming forward. */
+.site.jaguar-cinematic .services-showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #0b0c0d;
+  color: #f2f2ee;
+  padding: 72px 6vw 48px;
+  min-height: calc(100svh - var(--site-header-compact-height));
+}
+.site.jaguar-cinematic .services-showcase:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#08090ae8, #08090a70),
+    url("/images/cut.jpg") center/cover;
+  opacity: 0.55;
+}
+.site.jaguar-cinematic .services-showcase .ritual-editorial {
+  display: block;
+  text-align: center;
+  margin: 0 auto 40px;
+  max-width: 780px;
+}
+.site.jaguar-cinematic .services-showcase .ritual-editorial .eyebrow {
+  font-size: 9px;
+  color: #a8aaac;
+  margin-bottom: 18px;
+}
+.site.jaguar-cinematic .services-showcase h2 {
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  margin-bottom: 20px;
+}
+.site.jaguar-cinematic .services-showcase h2 br {
+  display: none;
+}
+.site.jaguar-cinematic .services-showcase .ritual-editorial > p:not(.eyebrow) {
+  color: #aeb1b3;
+  max-width: 48ch;
+  margin: 0 auto;
+  font-size: 14px;
+  padding: 0;
+}
+.site.jaguar-cinematic .service-composition {
+  display: block;
+  min-height: 0;
+}
+.site.jaguar-cinematic .services-showcase .ritual-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  perspective: 1200px;
+  padding: 18px 0 38px;
+  overflow: visible;
+}
+.site.jaguar-cinematic .services-showcase .ritual-row,
+.site.jaguar-cinematic .services-showcase .ritual-row:nth-child(2) {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-content: normal;
+  min-height: 460px;
+  margin: 0;
+  padding: 30px 26px;
+  border: 1px solid #ffffff2b;
+  border-radius: 18px;
+  color: #f2f2ee;
+  background: #151719;
+  overflow: clip;
+  gap: 0;
+  box-shadow: 0 24px 40px #0004;
+  transform: translateY(0);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s;
+}
+.site.jaguar-cinematic .services-showcase .ritual-row[data-preview="true"],
+.site.jaguar-cinematic .services-showcase .ritual-row:hover,
+.site.jaguar-cinematic .services-showcase .ritual-row:focus-within {
+  transform: translateY(-4px);
+  border-color: #b3a28d99;
+  background: #151719;
+}
+.service-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.service-card-image img {
+  object-fit: cover;
+  object-position: 60% center;
+  filter: grayscale(1) brightness(0.75);
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s;
+}
+.site.jaguar-cinematic
+  .ritual-row[data-preview="true"]
+  .service-card-image
+  img {
+  transform: scale(1.025);
+}
+.service-card-detail {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0);
+  transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card-detail img {
+  filter: grayscale(0.4) brightness(1);
+  transform: scale(1.09) translateY(6px);
+}
+.site.jaguar-cinematic .ritual-row[data-preview="true"] .service-card-detail {
+  clip-path: inset(0);
+}
+.site.jaguar-cinematic
+  .ritual-row[data-preview="true"]
+  .service-card-detail
+  img {
+  filter: grayscale(0.4) brightness(1);
+  transform: scale(1.06) translateY(-3px);
+}
+.site.jaguar-cinematic .services-showcase .ritual-row::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 10%, #08090a30 35%, #08090af2 100%);
+}
+.site.jaguar-cinematic .service-number {
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.site.jaguar-cinematic .services-showcase .ritual-row h3 {
+  font:
+    500 clamp(26px, 2.6vw, 38px)/1 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.site.jaguar-cinematic .services-showcase .ritual-row > p {
+  color: #bfc1c2;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 20px 0 24px;
+  min-height: 62px;
+  max-width: 36ch;
+  opacity: 1;
+}
+.site.jaguar-cinematic .services-showcase .ritual-row-bottom {
+  display: flex;
+  border-top: 1px solid #ffffff2b;
+  padding-top: 18px;
+  margin: 0;
+  justify-content: space-between;
+}
+.site.jaguar-cinematic .services-showcase .ritual-selection-mark {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  color: #eee;
+  background: transparent;
+}
+.site.jaguar-cinematic
+  .services-showcase
+  .ritual-row:hover
+  .ritual-selection-mark {
+  background: #eee;
+  color: #111;
+  transform: translate(2px, -2px);
+}
+.site.jaguar-cinematic .service-gallery {
+  display: none;
+}
+.service-chapter-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid #ffffff1f;
+  padding-top: 24px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8c9093;
+}
+.service-chapter-note > span:last-child {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+/* A service grows out of its card; the backdrop separates browsing from booking. */
+.service-details-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(940px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100svh - 48px);
+  padding: 0;
+  border: 1px solid #a3a7aa60;
+  border-radius: 20px;
+  background: #111315;
+  color: #eee;
+  overflow: auto;
+  box-shadow: 0 32px 120px #0009;
+}
+.service-details-dialog[open] {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  animation: none;
+  transform: none;
+}
+.service-details-dialog[open][data-closing="true"] {
+  animation: dialog-panel-out 180ms ease-in both;
+}
+.service-details-dialog::backdrop {
+  background: #030405b8;
+  backdrop-filter: blur(8px);
+}
+.service-details-photo {
+  position: relative;
+  min-height: 560px;
+}
+.service-details-photo img {
+  object-fit: cover;
+  object-position: 60% center;
+}
+.service-details-copy {
+  padding: 52px 38px 38px;
+}
+.service-details-copy .eyebrow {
+  font-size: 9px;
+  color: #a3a7aa;
+  margin: 0 0 24px;
+}
+.service-details-copy h2 {
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  margin: 0 0 20px;
+}
+.service-details-copy > p:not(.eyebrow) {
+  color: #b5b9bc;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.service-details-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin: 22px 0;
+}
+.service-details-copy h3 {
+  border-top: 1px solid #ffffff26;
+  padding-top: 22px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 14px;
+}
+.service-details-copy ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+.service-details-copy li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #bfc3c5;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.service-details-copy li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.service-details-book {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 16px 20px;
+  background: #ececea;
+  color: #111;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.service-details-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffff35;
+  background: #111315d9;
+  color: white;
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .service-details-dialog {
+    width: calc(100vw - 28px);
+    max-height: calc(100svh - 28px);
+  }
+  .service-details-dialog[open] {
+    grid-template-columns: 1fr;
+  }
+  .service-details-photo {
+    min-height: 0;
+    height: 170px;
+  }
+  .service-details-photo img {
+    object-position: 50% 35%;
+  }
+  .service-details-copy {
+    padding: 28px 24px;
+  }
+  .service-details-copy .eyebrow {
+    margin-bottom: 16px;
+  }
+}
+
+/* The centered plan stays readable between two-lap presentations. */
+.site.jaguar-cinematic .membership-section {
+  background: #08090a;
+  color: #f2f2ee;
+  padding: 52px 0 40px;
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+}
+.site.jaguar-cinematic .membership-heading {
+  display: block;
+  text-align: center;
+  max-width: 1050px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+}
+.site.jaguar-cinematic .membership-heading .eyebrow {
+  color: #95999c;
+  font-size: 9px;
+  margin-bottom: 18px;
+}
+.site.jaguar-cinematic .membership-heading h2 {
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  margin: 0 0 22px;
+}
+.site.jaguar-cinematic .membership-heading h2 br {
+  display: none;
+}
+.site.jaguar-cinematic .membership-heading h2 span::before {
+  content: " ";
+}
+.site.jaguar-cinematic .membership-heading h2 span {
+  color: #a3a6a8;
+}
+.site.jaguar-cinematic .membership-heading > p {
+  max-width: 70ch;
+  font-size: 14px;
+  color: #aeb1b3;
+  margin: 0 auto;
+}
+.membership-plan-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+}
+.membership-plan-picker button {
+  cursor: pointer;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  background: transparent;
+  color: #999da0;
+  padding: 10px 18px;
+  font-size: 12px;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.membership-plan-picker button[aria-pressed="true"] {
+  background: #e5e6e4;
+  color: #141516;
+  border-color: #e5e6e4;
+}
+.membership-theater {
+  position: relative;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.site.jaguar-cinematic .membership-grid {
+  display: block;
+  position: relative;
+  height: 570px;
+  max-width: none;
+  margin: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.site.jaguar-cinematic .membership-card,
+.site.jaguar-cinematic .membership-card:nth-child(2),
+.site.jaguar-cinematic .membership-card:nth-child(3),
+.site.jaguar-cinematic .membership-card-society {
+  --plan-bg: #141619;
+  --plan-ink: #e9eaea;
+  --plan-muted: #a3a7aa;
+  --plan-line: #ffffff20;
+  position: absolute;
+  left: calc(50% - 175px);
+  top: 30px;
+  width: 350px;
+  min-height: 510px;
+  max-height: none;
+  padding: 26px;
+  background: linear-gradient(145deg, #24272a, #111315 55%);
+  color: #e9eaea;
+  border: 1px solid #ffffff2b;
+  border-radius: 18px;
+  transform: translateX(calc(var(--plan-slot) * 325px))
+    translateY(calc(var(--plan-distance) * var(--plan-distance) * 12px))
+    scale(calc(1 - var(--plan-distance) * 0.1));
+  opacity: calc(1 - var(--plan-distance) * 0.28);
+  z-index: calc(10 - var(--plan-distance));
+  box-shadow: 0 26px 70px #0006;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s,
+    border-color 0.5s;
+}
+.site.jaguar-cinematic .membership-card[data-featured="true"] {
+  transform: translateX(0) translateY(0) scale(1);
+  opacity: 1;
+  z-index: 10;
+  border-color: #b3a28d99;
+}
+.site.jaguar-cinematic .membership-card[data-edge="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.site.jaguar-cinematic .membership-card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d6c7b2, transparent);
+}
+.site.jaguar-cinematic .membership-card .membership-index {
+  color: #979da0;
+  margin-bottom: 20px;
+}
+.site.jaguar-cinematic .membership-card h3 {
+  font:
+    500 28px/1.1 Arial,
+    Helvetica,
+    sans-serif;
+  margin-bottom: 26px;
+  letter-spacing: -0.045em;
+}
+.site.jaguar-cinematic .membership-card .membership-allowance {
+  min-height: 140px;
+  border-color: #ffffff20;
+  padding-bottom: 20px;
+}
+.site.jaguar-cinematic .membership-card .membership-allowance h4 strong {
+  font-size: 94px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+.site.jaguar-cinematic .membership-card .membership-allowance h4 span {
+  font-size: 13px;
+  max-width: 12ch;
+}
+.site.jaguar-cinematic .membership-card .membership-allowance p {
+  color: #a3a7aa;
+  font-size: 12px;
+}
+.site.jaguar-cinematic .membership-card .membership-highlights {
+  color: #cbcdce;
+  min-height: 64px;
+  font-size: 13px;
+}
+.site.jaguar-cinematic .membership-card .membership-benefits {
+  color: #e9eaea;
+  border-color: #ffffff20;
+}
+.site.jaguar-cinematic .membership-card .membership-contact {
+  border: 1px solid #a0a4a750;
+  border-radius: 999px;
+  background: #e3e5e5;
+  color: #141516;
+  min-height: 46px;
+}
+.site.jaguar-cinematic .membership-card .membership-contact:hover {
+  background: white;
+  color: #111;
+}
+.site.jaguar-cinematic .membership-card:hover .membership-allowance strong {
+  transform: none;
+}
+.site.jaguar-cinematic .membership-emblem {
+  top: 30px;
+  right: -8px;
+  width: 110px;
+  height: 162px;
+  opacity: 0.06;
+}
+.membership-carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-top: 4px;
+}
+.membership-side-select {
+  position: absolute;
+  top: 42px;
+  left: calc(50% - 157px + var(--side-slot) * 325px);
+  width: 315px;
+  height: 459px;
+  z-index: 9;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .membership-side-select {
+    left: calc(
+      50% - min(100vw - 64px, 350px) * 0.45 + var(--side-slot) *
+        min(86vw, 365px)
+    );
+    top: 50px;
+    width: calc(min(100vw - 64px, 350px) * 0.9);
+    height: 459px;
+  }
+}
+.membership-carousel-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  background: #ffffff08;
+  color: #eee;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.membership-carousel-controls button:hover {
+  background: #ffffff20;
+}
+.membership-carousel-controls > span {
+  font-size: 12px;
+  min-width: 50px;
+  text-align: center;
+}
+.membership-carousel-controls > span > span {
+  color: #6e7478;
+}
+.membership-autoplay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 16px auto 0;
+  padding: 8px 12px;
+  min-height: 36px;
+  background: transparent;
+  border: 0;
+  color: #a5abad;
+  font-size: 11px;
+  cursor: pointer;
+}
+.site.jaguar-cinematic .membership-dialog,
+.site.jaguar-cinematic .membership-dialog-header {
+  background: #ececea;
+  color: #121314;
+  border-color: #bbb;
+}
+.site.jaguar-cinematic .booking-dialog,
+.site.jaguar-cinematic .booking-dialog-header {
+  background: #141619;
+  color: #eee;
+  border-color: #ffffff30;
+}
+.site.jaguar-cinematic .visit-section {
+  background: #e5e6e3;
+  color: #161819;
+  padding-block: 80px;
+}
+.site.jaguar-cinematic .visit-heading h2 {
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.site.jaguar-cinematic .visit-map {
+  position: relative;
+  border: 1px solid #babdbb;
+  border-radius: 16px;
+  overflow: clip;
+  background: #d8dbd7;
+}
+.site.jaguar-cinematic .visit-map > .map-disconnect {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid #1112;
+  border-radius: 999px;
+  background: #f5f5f2ed;
+  color: #303334;
+  box-shadow: 0 2px 8px #0002;
+  font-size: 11px;
+  cursor: pointer;
+}
+.site.jaguar-cinematic .visit-details > div {
+  border-color: #bfc2bf;
+}
+.site.jaguar-cinematic .site-footer {
+  background: #08090a;
+  color: #eee;
+  padding-top: 50px;
+}
+.site.jaguar-cinematic .footer-statement {
+  display: block;
+  font-size: clamp(58px, 12vw, 180px);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  margin-bottom: 60px;
+}
+.site.jaguar-cinematic .footer-statement br {
+  display: none;
+}
+.site.jaguar-cinematic .footer-statement span {
+  color: #777d80;
+}
+.site.jaguar-cinematic .footer-information,
+.site.jaguar-cinematic .footer-copyright {
+  color: #969c9f;
+}
+.site.jaguar-cinematic .back-top,
+.site.jaguar-cinematic .whatsapp-shortcut {
+  background: #1b1d20;
+  color: #e5e5e4;
+  border-color: #ffffff40;
+  box-shadow: none;
+}
+.site.jaguar-cinematic :is(button, a):focus-visible {
+  outline: 2px solid #b3a28d;
+  outline-offset: 4px;
+}
+
+.membership-compare-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  margin: -8px auto 24px;
+  padding: 8px 0;
+  border-bottom: 1px solid #b3a28d70;
+  color: #d8dadb;
+  font-size: 12px;
+}
+.membership-compare-link:hover {
+  color: #fff;
+  border-color: #d8dadb;
+}
+.membership-comparison {
+  max-width: 1268px;
+  margin: 64px auto 24px;
+  padding-inline: 24px;
+  scroll-margin-top: 24px;
+}
+.membership-comparison > header {
+  margin-bottom: 32px;
+  max-width: 700px;
+}
+.membership-comparison > header .eyebrow {
+  color: #b3a28d;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  margin-bottom: 18px;
+}
+.site.jaguar-cinematic .membership-comparison h3 {
+  color: #ececea;
+  font:
+    500 clamp(27px, 3vw, 40px)/1.1 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 0 0 12px;
+}
+.membership-comparison > header p {
+  font-size: 14px;
+  color: #a3a7aa;
+}
+.membership-comparison-hint {
+  display: none;
+}
+.membership-comparison-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid #ffffff24;
+  border-radius: 18px;
+  background: #101213;
+  scrollbar-color: #5b6064 #17191b;
+}
+.membership-comparison table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: 100%;
+  min-width: 940px;
+  color: #d8dadb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.membership-comparison :is(th, td) {
+  padding: 22px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #ffffff12;
+  border-right: 1px solid #ffffff0c;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+.membership-comparison thead th {
+  background: #151819;
+  color: #f2f2ee;
+  font-weight: 500;
+  font-size: 14px;
+}
+.membership-comparison thead th:first-child {
+  width: 180px;
+}
+.comparison-corner {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #a1a6a7;
+  padding-top: 24px;
+}
+.comparison-plan-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.comparison-plan-index {
+  color: #939a9c;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+}
+.comparison-plan-name {
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.comparison-plan-heading strong {
+  font-size: 64px;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  margin: 22px 0 8px;
+}
+.comparison-plan-allowance {
+  font-size: 11px;
+  color: #9ba2a4;
+  min-height: 36px;
+}
+.membership-comparison :is(th, td)[data-current="true"] {
+  background: #242826;
+  color: #f4f4ef;
+}
+.membership-comparison thead th[data-current="true"] {
+  box-shadow: inset 0 2px #b3a28d;
+}
+.membership-comparison th[data-current="true"] .comparison-plan-index {
+  color: #d3c5b1;
+}
+.membership-comparison tbody th {
+  color: #f2f2ee;
+  font-weight: 400;
+}
+.membership-comparison tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.membership-comparison tbody tr {
+  background: #101213;
+}
+.membership-comparison tbody tr:nth-child(even) {
+  background: #131617;
+}
+.membership-comparison tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #151819;
+  border-right: 1px solid #ffffff18;
+}
+.membership-comparison-shared {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff20;
+}
+.membership-comparison tfoot :is(th, td) {
+  border-bottom: 0;
+  padding-block: 24px;
+}
+.membership-comparison tfoot th {
+  font-size: 12px;
+  font-weight: 400;
+  color: #a3a7aa;
+}
+.comparison-benefits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #ffffff3a;
+  border-radius: 999px;
+  background: transparent;
+  color: #e5e6e2;
+  cursor: pointer;
+  font-size: 11px;
+}
+.comparison-benefits:hover {
+  background: #ececea;
+  color: #111;
+}
+.site.jaguar-cinematic .membership-comparison-shared h4 {
+  font:
+    500 14px/1.5 Arial,
+    Helvetica,
+    sans-serif;
+  margin: 0 0 14px;
+}
+.membership-comparison-shared ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.membership-comparison-shared li {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  color: #a3a7aa;
+  font-size: 12px;
+  padding: 20px;
+  border: 1px solid #ffffff18;
+  border-radius: 12px;
+  background: #131617;
+}
+.membership-comparison-shared svg {
+  flex: none;
+  margin-top: 2px;
+}
+.site-quick-actions {
+  display: contents;
+}
+.quick-action-label {
+  display: none;
+}
+.site.jaguar-cinematic .site-mobile-nav .mobile-whatsapp-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1100px) {
+  .site.jaguar-cinematic .site-nav {
+    gap: 18px;
+  }
+  .site.jaguar-cinematic .site-nav a {
+    font-size: 11px;
+  }
+  .site.jaguar-cinematic .cinema-title h1 {
+    font-size: 9vw;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-row {
+    padding: 24px 20px;
+    min-height: 440px;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-row h3 {
+    font-size: 29px;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-row > p {
+    min-height: 84px;
+  }
+}
+@media (max-width: 700px) {
+  .membership-compare-link {
+    margin-left: 24px;
+  }
+  .membership-comparison {
+    margin-top: 48px;
+  }
+  .membership-comparison-hint {
+    display: block;
+    font-size: 11px;
+    color: #999fa3;
+    margin: 0 0 14px;
+  }
+  .membership-comparison thead th:first-child {
+    width: 126px;
+  }
+  .membership-comparison :is(th, td) {
+    padding: 16px 14px;
+  }
+  .membership-comparison-shared ul {
+    grid-template-columns: 1fr;
+  }
+  .membership-comparison-shared li {
+    padding: 16px;
+  }
+  .comparison-corner {
+    font-size: 23px;
+  }
+  .site.jaguar-cinematic .site-quick-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: #08090a;
+    border-top: 1px solid #ffffff20;
+  }
+  .site.jaguar-cinematic
+    .site-quick-actions
+    :is(.whatsapp-shortcut, .back-top) {
+    position: static;
+    inset: auto;
+    transform: none;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    flex: none;
+    margin: 0;
+    opacity: 1;
+    visibility: visible;
+    transition: background 0.2s;
+  }
+  .site.jaguar-cinematic .site-quick-actions .whatsapp-shortcut {
+    display: flex;
+    width: auto;
+    padding: 0 16px;
+    gap: 10px;
+    border-radius: 999px;
+  }
+  .site.jaguar-cinematic .site-quick-actions .quick-action-label {
+    display: inline;
+    font-size: 12px;
+  }
+  .site.jaguar-cinematic .site-quick-actions .whatsapp-tooltip {
+    display: none;
+  }
+  .site.jaguar-cinematic .site-header {
+    padding-inline: 20px;
+  }
+  .site.jaguar-cinematic .reserve-link {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+  .site.jaguar-cinematic .cinema-hero {
+    display: block;
+    height: 100svh;
+    min-height: 720px;
+    max-height: 1000px;
+    padding: 0;
+  }
+  .site.jaguar-cinematic .cinema-photograph {
+    inset: 0;
+    height: 100%;
+  }
+  .cinema-portrait {
+    inset: 0;
+  }
+  .cinema-portrait img {
+    object-position: 55% center;
+  }
+  .cinema-portrait:after {
+    background:
+      linear-gradient(0deg, #08090af0, #08090a30 70%),
+      linear-gradient(90deg, #08090a90, transparent);
+  }
+  .cinema-symbol-ground {
+    inset: 98px 22px auto auto;
+    width: 82px;
+    height: 132px;
+    background: transparent;
+    border: 0;
+    border-radius: 70px;
+  }
+  .site.jaguar-cinematic .cinema-brand-mark {
+    top: 112px;
+    right: 24px;
+    width: 80px;
+    height: 118px;
+    max-width: none;
+    transform: none;
+    color: #ececea;
+  }
+  .site.jaguar-cinematic .cinema-brand-caption {
+    display: none;
+  }
+  .site.jaguar-cinematic .cinema-title {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: auto;
+    bottom: 206px;
+    width: auto;
+  }
+  .site.jaguar-cinematic .cinema-title .eyebrow {
+    font-size: 8px;
+    max-width: 24ch;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .site.jaguar-cinematic .cinema-title h1 {
+    font-size: clamp(52px, 13.8vw, 94px);
+    line-height: 0.93;
+  }
+  .site.jaguar-cinematic .cinema-action {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 54px;
+    display: block;
+    margin: 0;
+  }
+  .site.jaguar-cinematic .cinema-action p {
+    max-width: none;
+    margin: 0 0 20px;
+    font-size: 13px;
+  }
+  .site.jaguar-cinematic .cinema-cta {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 12px;
+  }
+  .site.jaguar-cinematic .cinema-discover {
+    display: none;
+  }
+  .experience-film {
+    height: 280svh;
+  }
+  .film-stage {
+    min-height: 630px;
+  }
+  .film-topline {
+    left: 24px;
+    right: 24px;
+    top: 24px;
+    font-size: 8px;
+  }
+  .film-topline a {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .film-copy {
+    left: 24px;
+    right: 24px;
+    bottom: 180px;
+  }
+  .site.jaguar-cinematic .film-copy h3 {
+    font-size: clamp(50px, 13vw, 78px);
+    max-width: 10ch;
+  }
+  .film-copy p {
+    font-size: 14px;
+    max-width: 33ch;
+  }
+  .film-overline {
+    font-size: 12px;
+  }
+  .film-navigation {
+    left: 24px;
+    right: 24px;
+    bottom: 36px;
+    gap: 14px;
+  }
+  .film-navigation button {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    min-height: 90px;
+    align-content: center;
+  }
+  .film-navigation button > span {
+    width: 100%;
+    font-size: 9px;
+  }
+  .film-navigation button > svg {
+    display: none;
+  }
+  .site.jaguar-cinematic .services-showcase {
+    padding: 54px 24px 36px;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-editorial {
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .site.jaguar-cinematic .services-showcase h2 {
+    font-size: 46px;
+  }
+  .site.jaguar-cinematic .services-showcase h2 br {
+    display: block;
+  }
+  .site.jaguar-cinematic
+    .services-showcase
+    .ritual-editorial
+    > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .site.jaguar-cinematic .service-composition {
+    display: block;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-menu {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 0 20px;
+    perspective: none;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-row,
+  .site.jaguar-cinematic .services-showcase .ritual-row:nth-child(2),
+  .site.jaguar-cinematic .services-showcase .ritual-row[data-preview="true"] {
+    flex: 0 0 88%;
+    min-width: 0;
+    min-height: 455px;
+    transform: none;
+    scroll-snap-align: start;
+    padding: 26px 22px;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-row h3 {
+    font-size: 32px;
+  }
+  .site.jaguar-cinematic .services-showcase .ritual-row > p {
+    min-height: 62px;
+  }
+  .service-chapter-note {
+    margin-top: 18px;
+    font-size: 8px;
+    gap: 16px;
+  }
+  .service-chapter-note > span:last-child {
+    font-size: 11px;
+  }
+  .site.jaguar-cinematic .membership-section {
+    padding-top: 60px;
+  }
+  .site.jaguar-cinematic .membership-heading {
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .site.jaguar-cinematic .membership-heading h2 {
+    font-size: 46px;
+  }
+  .site.jaguar-cinematic .membership-heading h2 br {
+    display: block;
+  }
+  .site.jaguar-cinematic .membership-heading > p {
+    font-size: 13px;
+  }
+  .membership-plan-picker {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .membership-plan-picker button {
+    font-size: 11px;
+    padding: 9px 13px;
+  }
+  .site.jaguar-cinematic .membership-grid {
+    height: 565px;
+  }
+  .site.jaguar-cinematic .membership-card,
+  .site.jaguar-cinematic .membership-card:nth-child(2),
+  .site.jaguar-cinematic .membership-card:nth-child(3),
+  .site.jaguar-cinematic .membership-card-society {
+    width: calc(100vw - 64px);
+    max-width: 350px;
+    left: 50%;
+    margin-left: max(calc((100vw - 64px) / -2), -175px);
+    padding: 26px 24px;
+    transform: translateX(calc(var(--plan-slot) * min(86vw, 365px)))
+      translateY(calc(var(--plan-distance) * 20px))
+      scale(calc(1 - var(--plan-distance) * 0.1));
+    min-height: 510px;
+  }
+  .site.jaguar-cinematic .membership-card[data-featured="true"] {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+  .site.jaguar-cinematic .membership-card .membership-allowance h4 strong {
+    font-size: 94px;
+  }
+  .site.jaguar-cinematic .membership-card h3 {
+    font-size: 27px;
+  }
+  .site.jaguar-cinematic .visit-section {
+    padding-block: 54px;
+  }
+  .site.jaguar-cinematic .visit-heading h2 {
+    font-size: 44px;
+  }
+  .site.jaguar-cinematic .footer-statement {
+    font-size: clamp(48px, 10.5vw, 80px);
+    margin-bottom: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site.jaguar-cinematic .cinema-photograph,
+  .site.jaguar-cinematic .cinema-title,
+  .site.jaguar-cinematic .cinema-action {
+    transform: none;
+    opacity: 1;
+  }
+  .experience-film {
+    height: auto;
+  }
+  .film-stage {
+    position: relative;
+    top: 0;
+    height: 760px;
+  }
+  .film-picture {
+    clip-path: none;
+  }
+  .film-frame,
+  .film-copy {
+    animation: none;
+    transition: none;
+  }
+  .site.jaguar-cinematic .membership-card,
+  .site.jaguar-cinematic .service-card-detail,
+  .site.jaguar-cinematic .services-showcase .ritual-row,
+  .site.jaguar-cinematic .service-card-image img,
+  .site.jaguar-cinematic .membership-benefits svg {
+    transition: none;
+  }
+}

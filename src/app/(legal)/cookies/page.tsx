@@ -6,7 +6,7 @@ export default function CookiesPage() {
   return (
     <article>
       <h1>Cookies y servicios externos</h1>
-      <p>Actualizado el 25 de noviembre de 2026.</p>
+      <p>Actualizado el 13 de diciembre de 2026.</p>
       <h2>La navegación pública</h2>
       <p>
         Esta versión no incorpora herramientas de analítica, píxeles
@@ -24,15 +24,18 @@ export default function CookiesPage() {
       </p>
       <h2>El mapa de Google</h2>
       <p>
-        El mapa no se carga automáticamente. Puedes consultar la web sin
-        activarlo. Si lo cargas, Google recibe datos técnicos de conexión y
-        puede utilizar cookies o tecnologías propias según su configuración. No
-        controlamos esos elementos ni fijamos su duración.
+        El mapa permanece desconectado hasta que pulsas «Cargar mapa de Google»
+        en la sección de contacto. Puedes seguir navegando sin cargarlo. Al
+        hacerlo, Google recibe datos técnicos de conexión y puede utilizar
+        cookies o tecnologías propias según su configuración. No controlamos
+        esos elementos ni fijamos su duración.
       </p>
       <p>
         Puedes cerrar el mapa desde la sección de contacto. Al recargar la
-        página vuelve a estar desactivado. Para eliminar cookies que un tercero
-        ya haya guardado, utiliza las opciones de privacidad de tu navegador.
+        página vuelve a estar desconectado; no guardamos esa decisión. Cerrar el
+        mapa no elimina lo que Google ya haya recibido. Para eliminar cookies
+        que un tercero ya haya guardado, utiliza las opciones de privacidad de
+        tu navegador.
       </p>
       <p>
         <a
