@@ -52,7 +52,7 @@ export function Landing() {
   const [active, setActive] = useState("inicio");
   const [selection, setSelection] = useState({ service: "", revision: 0 });
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [mapLoaded, setMapLoaded] = useState(false);
+  const [mapLoaded, setMapLoaded] = useState(true);
   const hasAddress = business.address !== "Dirección por confirmar";
   const mapQuery =
     business.mapQuery || (hasAddress ? business.address : "Guayaquil, Ecuador");
@@ -320,9 +320,9 @@ export function Landing() {
                 <MapPin size={32} strokeWidth={1.3} aria-hidden="true" />
                 <h3>Encuentra tu próximo ritual.</h3>
                 <p>
-                  El mapa es de Google. Solo se conecta a ese servicio cuando lo
-                  cargas; Google podrá recibir tu dirección IP y otros datos del
-                  navegador.
+                  Has cerrado el mapa de Google. Puedes volver a cargarlo o
+                  abrir la ubicación con «Cómo llegar». Google recibe datos
+                  técnicos al cargar su mapa.
                 </p>
                 <button type="button" onClick={() => setMapLoaded(true)}>
                   Cargar mapa de Google

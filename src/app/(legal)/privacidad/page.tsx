@@ -42,12 +42,11 @@ export default function PrivacyPage() {
       </p>
       <h2>Mapa, WhatsApp y otros enlaces</h2>
       <p>
-        Google Maps solo se conecta cuando pulsas «Cargar mapa de Google» en
-        Contacto. Esa acción permite cargar el servicio externo durante esta
-        visita. Google recibe datos técnicos y puede usar sus propias
-        tecnologías. Puedes cerrar el mapa; eso detiene su visualización, pero
-        no borra datos ya recibidos por Google. Tu elección no se guarda al
-        recargar la página.
+        Google Maps se carga automáticamente al acercarte a Contacto, incluida
+        la primera visita. Google recibe datos técnicos y puede usar sus propias
+        tecnologías. Puedes pulsar «Cerrar mapa» para retirar el contenido
+        incrustado; eso no borra datos ya recibidos por Google. Al recargar
+        vuelve a mostrarse y no guardamos esa elección en el navegador.
       </p>
       <p>
         WhatsApp e Instagram se abren únicamente al pulsar sus enlaces. Esos

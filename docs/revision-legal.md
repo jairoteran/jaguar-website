@@ -5,7 +5,7 @@
 ## Cambios realizados
 
 - Servicios vuelve al estado de tres tarjetas iguales cuando el mouse sale. El teclado conserva su foco y el móvil permite abrir por toque.
-- Google Maps no se conecta hasta pulsar «Cargar mapa de Google». Cerrar desconecta el iframe; no borra datos que Google ya recibió. No se persiste la elección y recargar exige otra acción. «Cómo llegar» sigue disponible.
+- A petición del negocio, Google Maps vuelve a cargarse automáticamente al acercarse a Contacto, incluida la primera visita. Cerrar retira el iframe; no borra datos que Google ya recibió. No se persiste la elección. «Cómo llegar» sigue disponible. Esta configuración no es un mecanismo de consentimiento previo; revisar su base jurídica y los tratamientos del proveedor antes del lanzamiento definitivo.
 - Privacidad usa el correo y WhatsApp reales. No se inventó la identidad del titular ni su domicilio.
 - La demostración de reservas indica que no se introduzcan datos reales y evita enviar el formulario en ese modo, además del bloqueo existente del servidor.
 
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | Navegación | Peticiones al alojamiento, posibles registros técnicos | Confirmar proveedor, registros, región y conservación en producción |
 | Animaciones y carrusel | Estado en memoria | Sin almacenamiento persistente de preferencias encontrado |
-| Google Maps | Conexión directa con Google tras acción del visitante | Puede recibir IP e información del navegador; no se inventaría una lista fija de sus cookies |
+| Google Maps | Conexión automática con Google al acercarse a Contacto | Puede recibir IP e información del navegador; no se inventaría una lista fija de sus cookies |
 | WhatsApp | Enlace externo, sin widget incrustado | Los mensajes posteriores se gestionan también fuera de esta web |
 | Reservas habilitadas | Nombre, teléfono, correo, servicio, profesional, fecha y hora; correo de confirmación | API interna preparada; depende de BOOKINGS_ENABLED=true y base de datos. La futura integración externa aún no existe |
 | Administración real | Clientes, historial de citas, asistencia, puntos y canjes | Acceso autenticado; sin política automática de borrado observada |
@@ -38,7 +38,7 @@ Preguntas pendientes:
 
 ## Cookies y proveedores
 
-La configuración actual permite navegar sin cargar Google. No se añadió un banner general de «aceptar todo» cuando no hay analítica propia detectada. Si se incorporan píxeles o herramientas opcionales, implementar opciones previas y revocables según el tratamiento real, sin casillas premarcadas. La [política de la SPDP](https://www.spdp.gob.ec/politica-de-cookies/) distingue usos técnicos y no técnicos; no es por sí sola una norma universal para cualquier web.
+La configuración actual carga Google automáticamente en Contacto por decisión del negocio. No se añadió un banner general de «aceptar todo». Documentar la base jurídica aplicable al mapa y verificar sus tecnologías en producción; cerrar el iframe no equivale a consentimiento previo. Si se incorporan píxeles o herramientas opcionales, implementar opciones previas y revocables según el tratamiento real, sin casillas premarcadas. La [política de la SPDP](https://www.spdp.gob.ec/politica-de-cookies/) distingue usos técnicos y no técnicos; no es por sí sola una norma universal para cualquier web.
 
 Revisar contratos, instrucciones, subencargados y ubicación con cada proveedor. No asumir que toda relación con un proveedor extranjero es automáticamente la misma figura jurídica: determinar encargo o comunicación y garantías aplicables según la [normativa vigente publicada por SPDP](https://www.spdp.gob.ec/resoluciones/) y su [consulta sobre encargados en el exterior](https://www.spdp.gob.ec/docs/consultas-absueltas/2026-2/oficio-n-spdp-ird-2026-0300-o/).
 

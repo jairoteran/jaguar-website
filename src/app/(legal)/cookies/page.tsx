@@ -24,18 +24,17 @@ export default function CookiesPage() {
       </p>
       <h2>El mapa de Google</h2>
       <p>
-        El mapa permanece desconectado hasta que pulsas «Cargar mapa de Google»
-        en la sección de contacto. Puedes seguir navegando sin cargarlo. Al
-        hacerlo, Google recibe datos técnicos de conexión y puede utilizar
-        cookies o tecnologías propias según su configuración. No controlamos
-        esos elementos ni fijamos su duración.
+        El mapa se carga automáticamente al acercarte a la sección de contacto,
+        también en tu primera visita. Al cargarse, Google recibe datos técnicos
+        de conexión y puede utilizar cookies o tecnologías propias según su
+        configuración. No controlamos esos elementos ni fijamos su duración.
       </p>
       <p>
-        Puedes cerrar el mapa desde la sección de contacto. Al recargar la
-        página vuelve a estar desconectado; no guardamos esa decisión. Cerrar el
-        mapa no elimina lo que Google ya haya recibido. Para eliminar cookies
-        que un tercero ya haya guardado, utiliza las opciones de privacidad de
-        tu navegador.
+        Puedes pulsar «Cerrar mapa» en Contacto para retirarlo durante esa
+        visita. Al recargar la página vuelve a mostrarse. No guardamos esa
+        elección. Cerrar el mapa no elimina lo que Google ya haya recibido. Para
+        eliminar cookies que un tercero ya haya guardado, utiliza las opciones
+        de privacidad de tu navegador.
       </p>
       <p>
         <a
