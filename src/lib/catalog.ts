@@ -1,3 +1,5 @@
+import { schedule } from "./schedule";
+
 export const services = [
   {
     id: "corte",
@@ -43,7 +45,9 @@ export const professionals = [
   },
 ];
 export const business = {
-  address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "Jaguar Society Studio",
+  address:
+    process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
+    "Av. Los Guaytambos 1667 y Frambuesas",
   phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+593 98 463 3954",
   email:
     process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "jaguarsocietystudio@gmail.com",
@@ -52,5 +56,8 @@ export const business = {
   mapUrl:
     process.env.NEXT_PUBLIC_MAP_URL ||
     "https://maps.app.goo.gl/WmgNDCwkuwZFPn6Q6",
-  hours: "Lunes a sábado · 10:00–19:00",
+  hours: schedule.hours
+    .map((period) => `${period.label} · ${period.display}`)
+    .join(" / "),
+  openingHours: schedule.hours,
 };

@@ -38,33 +38,26 @@
 .panels {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 14px;
-  transition: grid-template-columns 650ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.panels[data-active="0"] {
-  grid-template-columns: 2fr 1fr 1fr;
-}
-.panels[data-active="1"] {
-  grid-template-columns: 1fr 2fr 1fr;
-}
-.panels[data-active="2"] {
-  grid-template-columns: 1fr 1fr 2fr;
+  gap: 20px;
 }
 .panel {
   position: relative;
   min-width: 0;
-  min-height: 520px;
+  height: 540px;
   display: flex;
   align-items: end;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #ffffff24;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #151719;
-  transition: border-color 400ms;
+  transition:
+    border-color 350ms,
+    box-shadow 350ms;
 }
 .panel[data-active="true"] {
   border-color: #b3a28d90;
+  box-shadow: inset 0 0 0 1px #b3a28d25;
 }
 .photograph {
   position: absolute;
@@ -74,15 +67,12 @@
 .photograph img {
   object-fit: cover;
   object-position: 58% center;
-  filter: grayscale(1) brightness(0.65);
-  transform: scale(1.04);
-  transition:
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 650ms;
+  filter: grayscale(0.7) brightness(0.85);
+  transform: scale(1);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .panel[data-active="true"] .photograph img {
-  transform: scale(1);
-  filter: grayscale(0.65) brightness(0.9);
+  transform: scale(1.025);
 }
 .panel::after {
   content: "";
@@ -91,9 +81,9 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    #07090a15 10%,
-    #07090a55 40%,
-    #07090afa 100%
+    #07090a10 15%,
+    #07090a80 45%,
+    #07090af5 80%
   );
 }
 .number {
@@ -109,7 +99,7 @@
 }
 .content {
   width: 100%;
-  padding: 28px;
+  padding: 26px;
 }
 .content h3 {
   margin: 0;
@@ -124,7 +114,8 @@
   padding: 0;
   background: transparent;
   color: inherit;
-  font-size: clamp(24px, 2.6vw, 38px);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-family: inherit;
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.045em;
@@ -133,15 +124,17 @@
 }
 .content h3 svg {
   flex-shrink: 0;
-  transition: transform 450ms;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff45;
+  border-radius: 50%;
+  padding: 6px;
+  transition:
+    transform 350ms,
+    background 350ms;
 }
 .panel[data-active="true"] h3 svg {
-  opacity: 0.5;
-}
-.panel[data-active="false"] h3 svg {
-  position: absolute;
-  top: 24px;
-  right: 24px;
+  background: #ffffff15;
 }
 .panel[data-active="false"] h3 button::after {
   content: "";
@@ -159,9 +152,11 @@
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
+  transform: translateY(8px);
   transition:
-    grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 200ms;
+    grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms,
+    transform 380ms;
 }
 .expansion > div {
   overflow: hidden;
@@ -170,18 +165,20 @@
 .expansion[data-active="true"] {
   grid-template-rows: 1fr;
   opacity: 1;
+  transform: translateY(0);
   transition:
-    grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 400ms 180ms;
+    grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms 70ms,
+    transform 380ms;
 }
 .details {
-  padding-top: 22px;
+  padding-top: 18px;
 }
-.details > p {
+.description {
   color: #c0c4c6;
   font-size: 13px;
   line-height: 1.65;
-  margin: 0 0 18px;
+  margin: 16px 0 0;
 }
 .details ul {
   margin: 0 0 24px;
@@ -233,7 +230,7 @@
   min-height: 44px;
   cursor: pointer;
 }
-@media (max-width: 1100px) and (min-width: 701px) {
+@media (max-width: 1100px) and (min-width: 901px) {
   .content {
     padding: 22px 18px;
   }
@@ -247,7 +244,7 @@
     flex-wrap: wrap;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .section {
     padding-block: 44px;
   }
@@ -261,21 +258,19 @@
   .heading h2 span {
     display: block;
   }
-  .panels,
-  .panels[data-active="0"],
-  .panels[data-active="1"],
-  .panels[data-active="2"] {
+  .panels {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   .panel {
-    min-height: 150px;
+    height: auto;
+    min-height: 270px;
     transition:
-      min-height 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 400ms;
   }
   .panel[data-active="true"] {
-    min-height: 540px;
+    min-height: 460px;
   }
   .content {
     padding: 24px;

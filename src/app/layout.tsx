@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./redesign.css";
 import "./booking-enhancements.css";
@@ -15,6 +16,25 @@ import "./kinetic-home.css";
 import "./premium-finish.css";
 import "./offer-showcase.css";
 import "./jaguar-cinematic.css";
+import "./brand-typography.css";
+import "./membership-finishes.css";
+
+const megante = localFont({
+  src: "./fonts/megante.ttf",
+  variable: "--font-megante",
+  display: "swap",
+  weight: "400",
+});
+const raleway = localFont({
+  src: [
+    { path: "./fonts/raleway-Regular.ttf", weight: "400" },
+    { path: "./fonts/raleway-Medium.ttf", weight: "500" },
+    { path: "./fonts/raleway-SemiBold.ttf", weight: "600" },
+    { path: "./fonts/raleway-Bold.ttf", weight: "700" },
+  ],
+  variable: "--font-raleway",
+  display: "swap",
+});
 export const metadata: Metadata = {
   title: "Jaguar Society Studio | Estilo con carácter",
   description:
@@ -26,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${megante.variable} ${raleway.variable}`}>
       <body>{children}</body>
     </html>
   );

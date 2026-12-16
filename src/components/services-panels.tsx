@@ -31,7 +31,7 @@ export function ServicesPanels({
   useEffect(() => () => clearTimeout(intent.current), []);
   function select(index: number) {
     clearTimeout(intent.current);
-    setActive(index);
+    setActive((current) => (current === index ? null : index));
   }
 
   return (
@@ -97,7 +97,7 @@ export function ServicesPanels({
                 src={photographs[index]}
                 alt=""
                 fill
-                sizes="(max-width:700px) 100vw, (max-width:1100px) 55vw, 60vw"
+                sizes="(max-width:900px) 100vw, 33vw"
               />
             </div>
             <span className={styles.number} aria-hidden="true">
@@ -120,6 +120,7 @@ export function ServicesPanels({
                   )}
                 </button>
               </h3>
+              <p className={styles.description}>{service.description}</p>
               <div
                 className={styles.expansion}
                 data-active={active === index}
@@ -131,7 +132,6 @@ export function ServicesPanels({
                     id={`service-details-${service.id}`}
                     className={styles.details}
                   >
-                    <p>{service.description}</p>
                     <ul>
                       {benefits[index].map((benefit) => (
                         <li key={benefit}>

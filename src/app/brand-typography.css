@@ -1,0 +1,29 @@
+/* Brand fonts are served locally, with no browser connection to Google Fonts. */
+body,
+.site,
+.legal-page,
+.booking-dialog,
+.membership-dialog {
+  font-family: var(--font-raleway), Arial, sans-serif;
+}
+.site :is(h1, h2, h3),
+.booking-dialog :is(h1, h2, h3),
+.membership-dialog :is(h1, h2, h3),
+.legal-page :is(h1, h2, h3) {
+  font-family: var(--font-megante), var(--font-raleway), sans-serif !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.015em !important;
+}
+.comparison-included {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2d5c1;
+}
+.comparison-included svg {
+  flex-shrink: 0;
+}
+.comparison-shared-row th {
+  color: #e2d5c1;
+}

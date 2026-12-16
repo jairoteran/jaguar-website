@@ -363,7 +363,11 @@ export function Landing() {
             <div>
               <Clock size={20} />
               <h3>Horario del estudio</h3>
-              <p>{business.hours}</p>
+              {business.openingHours.map((period) => (
+                <p key={period.label}>
+                  {period.label} · {period.display}
+                </p>
+              ))}
             </div>
             <div>
               <MessageCircle size={20} />

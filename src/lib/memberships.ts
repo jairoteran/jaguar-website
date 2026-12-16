@@ -18,11 +18,25 @@ export const memberships = [
   {
     id: "essential-2",
     name: "Jaguar Essential 2",
-    price: 24.99,
+    price: 25,
     allowance: "3 cortes al mes",
     availability: "Más visitas para mantener tu estilo.",
     highlights: ["Reserva prioritaria", "5% de descuento en productos y ropa"],
     benefits: ["Beneficios de cumpleaños"],
+  },
+  {
+    id: "essential-vip",
+    name: "Jaguar Essential VIP",
+    price: 30,
+    allowance: "2 cortes VIP al mes",
+    availability: "El ritual VIP, dos veces al mes.",
+    highlights: ["Reserva prioritaria", "10% de descuento en productos y ropa"],
+    benefits: [
+      "Corte de 45 minutos con asesoría de imagen",
+      "Diseño de corte, barba y cejas",
+      "Limpieza facial y bebida premium",
+      "Beneficios de cumpleaños",
+    ],
   },
   {
     id: "black",
@@ -41,7 +55,7 @@ export const memberships = [
   {
     id: "society",
     name: "Jaguar Society",
-    price: 44.9,
+    price: 60,
     allowance: "Cortes VIP ilimitados",
     availability: "De lunes a sábado.",
     highlights: ["Prioridad máxima en reservas", "Asesoría de imagen"],
@@ -52,7 +66,7 @@ export const memberships = [
       "Invitaciones a eventos",
       "Regalo de cumpleaños",
       "10% de descuento en servicios de Balam",
-      "2 limpiezas faciales completas",
+      "Limpieza facial premium",
     ],
   },
 ];

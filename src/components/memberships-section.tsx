@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { useAnimatedDialog } from "./use-animated-dialog";
 import {
   Check,
@@ -10,8 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowDown,
-  Pause,
-  Play,
 } from "lucide-react";
 import { business } from "@/lib/catalog";
 import { JaguarMark } from "./jaguar-mark";
@@ -55,7 +53,7 @@ const comparisonRows: { label: string; value: (plan: Membership) => string }[] =
       value: (plan) =>
         [
           plan.highlights.find((benefit) => /premium|imagen/.test(benefit)),
-          plan.benefits.find((benefit) => /faciales/.test(benefit)) ??
+          plan.benefits.find((benefit) => /facial/i.test(benefit)) ??
             plan.benefits.find((benefit) => /eventos/.test(benefit)) ??
             plan.benefits.find((benefit) => /cumpleaños/.test(benefit)),
         ]
@@ -69,6 +67,15 @@ export function MembershipsSection() {
   // Keep logical positions across the loop: a recycled card never crosses the
   // foreground when moving from Society back to Essential 1.
   const [position, setPosition] = useState(0);
+  const lastAdvance = useRef(-Infinity);
+  const pointerEntry = useRef<{ x: number; y: number } | null>(null);
+  // Keep each move intact: scroll momentum and auto-play share the same clock.
+  const advance = useCallback((distance: number, manual = false) => {
+    const now = performance.now();
+    if (!manual && now - lastAdvance.current < 800) return;
+    lastAdvance.current = now;
+    setPosition((current) => current + distance);
+  }, []);
   const featured =
     ((position % memberships.length) + memberships.length) % memberships.length;
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
@@ -77,7 +84,6 @@ export function MembershipsSection() {
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [interaction, setInteraction] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [selected, setSelected] = useState<(typeof memberships)[number] | null>(
@@ -94,68 +100,62 @@ export function MembershipsSection() {
     if (!element) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setInView(entry.isIntersecting && entry.intersectionRatio >= 0.15);
+        const visible = entry.isIntersecting;
+        setInView(visible);
+        if (!visible) {
+          setHovered(false);
+          pointerEntry.current = null;
+        }
       },
-      { threshold: [0, 0.15] },
+      { rootMargin: "200px 0px", threshold: 0 },
     );
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!inView || hovered || focused || paused || selected || dragging) return;
+    if (!inView || hovered || focused || selected || dragging) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let frame = 0;
-    let lastY = window.scrollY;
-    let distance = 0;
-    let lastStep = 0;
     const schedule = (delay: number) => {
       clearTimeout(timer);
       if (document.hidden || motion.matches) return;
       timer = setTimeout(() => {
-        setPosition((current) => current + 1);
-        schedule(2600);
+        advance(1);
+        schedule(3600);
       }, delay);
     };
-    const resume = () => schedule(interaction ? 5000 : 1600);
-    const scroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const delta = window.scrollY - lastY;
-        lastY = window.scrollY;
-        if (document.hidden || motion.matches || !delta) return;
-        distance = Math.max(-260, Math.min(260, distance + delta));
-        if (Math.abs(distance) >= 110 && performance.now() - lastStep >= 220) {
-          const direction = Math.sign(distance);
-          setPosition((current) => current + direction);
-          distance -= direction * 110;
-          lastStep = performance.now();
-        }
-        schedule(4500);
-      });
-    };
+    // Start just before the cards enter the viewport. Vertical scrolling never
+    // delays the timer or changes the selected plan directly.
+    const resume = () => schedule(interaction ? 2200 : 150);
     resume();
     document.addEventListener("visibilitychange", resume);
     motion.addEventListener("change", resume);
-    window.addEventListener("scroll", scroll, { passive: true });
     return () => {
       clearTimeout(timer);
-      cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", resume);
       motion.removeEventListener("change", resume);
-      window.removeEventListener("scroll", scroll);
     };
-  }, [inView, hovered, focused, paused, selected, dragging, interaction]);
+  }, [
+    inView,
+    hovered,
+    focused,
+    selected,
+    dragging,
+    interaction,
+    advance,
+  ]);
 
   function movePlan(distance: number) {
     setInteraction((current) => current + 1);
-    setPosition((current) => current + distance);
+    advance(distance, true);
   }
 
   function choosePlan(index: number) {
-    const distance = ((index - featured + 6) % memberships.length) - 2;
+    const half = Math.floor(memberships.length / 2);
+    const distance =
+      ((index - featured + half + memberships.length) % memberships.length) -
+      half;
     movePlan(distance);
   }
 
@@ -188,7 +188,7 @@ export function MembershipsSection() {
         </div>
         <p>
           Elige cuántas veces quieres volver y los beneficios que van contigo.
-          Cuatro membresías para hacer de Jaguar parte de tu rutina.
+          Cinco membresías para hacer de Jaguar parte de tu rutina.
         </p>
       </header>
       <a className="membership-compare-link" href="#membership-comparison">
@@ -227,9 +227,24 @@ export function MembershipsSection() {
           className="membership-grid"
           id="membership-plans"
           onPointerEnter={(event) => {
-            if (event.pointerType === "mouse") setHovered(true);
+            if (event.pointerType === "mouse")
+              pointerEntry.current = { x: event.clientX, y: event.clientY };
           }}
-          onPointerLeave={() => setHovered(false)}
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse" || hovered) return;
+            const entry = pointerEntry.current;
+            if (
+              !entry ||
+              Math.hypot(event.clientX - entry.x, event.clientY - entry.y) > 4
+            ) {
+              setHovered(true);
+              setInteraction((current) => current + 1);
+            }
+          }}
+          onPointerLeave={() => {
+            pointerEntry.current = null;
+            setHovered(false);
+          }}
           onPointerDown={(event) => {
             suppressSwipeClick.current = false;
             if (event.pointerType === "mouse") return;
@@ -273,6 +288,7 @@ export function MembershipsSection() {
                     className={`membership-card ${plan.id === "society" ? "membership-card-society" : ""}`}
                     key={logicalPosition}
                     data-featured={slot === 0}
+                    data-plan={plan.id}
                     data-edge={Math.abs(slot) > 2}
                     aria-hidden={slot !== 0}
                     inert={slot !== 0}
@@ -353,10 +369,11 @@ export function MembershipsSection() {
             <ChevronLeft size={22} />
           </button>
           <span
-            aria-live={paused || hovered || focused ? "polite" : "off"}
+            aria-live={hovered || focused ? "polite" : "off"}
             aria-atomic="true"
           >
-            0{featured + 1} <span>/ 04</span>
+            0{featured + 1}{" "}
+            <span>/ {String(memberships.length).padStart(2, "0")}</span>
           </span>
           <button
             type="button"
@@ -367,39 +384,20 @@ export function MembershipsSection() {
             <ChevronRight size={22} />
           </button>
         </div>
-        <button
-          type="button"
-          className="membership-autoplay"
-          aria-pressed={paused}
-          onClick={() => {
-            if (paused) {
-              setFocused(false);
-              setHovered(false);
-            }
-            setPaused((current) => !current);
-          }}
-        >
-          {paused ? (
-            <Play size={13} aria-hidden="true" />
-          ) : (
-            <Pause size={13} aria-hidden="true" />
-          )}
-          {paused ? "Reanudar recorrido" : "Pausar recorrido"}
-        </button>
       </div>
       <div className="membership-comparison" id="membership-comparison">
         <header>
-          <p className="eyebrow">CUATRO FORMAS DE SER JAGUAR</p>
+          <p className="eyebrow">CINCO FORMAS DE SER JAGUAR</p>
           <h3>Compara de un vistazo.</h3>
           <p>De tus visitas al mes a esos detalles que hacen la diferencia.</p>
         </header>
         <p className="membership-comparison-hint">
-          Desliza la tabla para ver los cuatro planes.
+          Desliza la tabla para ver los cinco planes.
         </p>
         <div
           className="membership-comparison-scroll"
           role="region"
-          aria-label="Comparación de las cuatro membresías"
+          aria-label="Comparación de las cinco membresías"
           tabIndex={0}
         >
           <table>
@@ -463,6 +461,22 @@ export function MembershipsSection() {
                     ))}
                   </tr>
                 ))}
+              {membershipSharedBenefits.map((benefit) => (
+                <tr key={benefit} className="comparison-shared-row">
+                  <th scope="row">{benefit}</th>
+                  {memberships.map((plan, index) => (
+                    <td
+                      key={plan.id}
+                      data-current={comparisonPlan === index}
+                      onPointerEnter={() => setComparisonPlan(index)}
+                    >
+                      <span className="comparison-included">
+                        <Check size={16} aria-hidden="true" /> Incluido
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
             <tfoot>
               <tr>
@@ -483,17 +497,6 @@ export function MembershipsSection() {
               </tr>
             </tfoot>
           </table>
-        </div>
-        <div className="membership-comparison-shared">
-          <h4>En todas las membresías</h4>
-          <ul>
-            {membershipSharedBenefits.map((benefit) => (
-              <li key={benefit}>
-                <Check size={15} aria-hidden="true" />
-                {benefit}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
       <dialog
