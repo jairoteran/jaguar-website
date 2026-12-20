@@ -1,7 +1,8 @@
 import { db } from "@/lib/db";
 import { services, professionals } from "@/lib/catalog";
+import { bookingsEnabled } from "@/lib/booking-config";
 export async function GET() {
-  if (process.env.BOOKINGS_ENABLED !== "true" || !process.env.DATABASE_URL)
+  if (!bookingsEnabled())
     return Response.json({ services, professionals, demo: true });
   try {
     return Response.json({

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { business } from "@/lib/catalog";
 export const metadata: Metadata = {
-  title: "Privacidad | Jaguar Society Studio",
+  title: "Privacidad",
+  description:
+    "Información sobre datos de contacto, reservas y derechos de privacidad en Jaguar Society Studio.",
+  alternates: { canonical: "/privacidad" },
 };
 
 export default function PrivacyPage() {
@@ -45,13 +48,20 @@ export default function PrivacyPage() {
         Google Maps se carga automáticamente al acercarte a Contacto, incluida
         la primera visita. Google recibe datos técnicos y puede usar sus propias
         tecnologías. Puedes pulsar «Cerrar mapa» para retirar el contenido
-        incrustado; eso no borra datos ya recibidos por Google. Al recargar
-        vuelve a mostrarse y no guardamos esa elección en el navegador.
+        incrustado; eso no borra datos ya recibidos por Google. Guardamos tu
+        elección de privacidad durante 180 días.
       </p>
       <p>
         WhatsApp e Instagram se abren únicamente al pulsar sus enlaces. Esos
         servicios gestionan sus propias plataformas y políticas. No envíes
         información sensible a través de mensajes.
+      </p>
+      <h2>Preferencias y medición</h2>
+      <p>
+        Guardamos las preferencias de privacidad durante 180 días en el
+        navegador. La analítica, si se configura, solo se activa mediante tu
+        autorización expresa y puede desactivarse en las preferencias. Consulta
+        los detalles en <a href="/cookies">Cookies y servicios externos</a>.
       </p>
       <h2>Reservas y fidelidad: siguiente etapa</h2>
       <p>

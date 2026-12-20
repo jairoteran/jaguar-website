@@ -3,7 +3,11 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { slotsFor, overlaps } from "@/lib/schedule";
 import { sendConfirmation } from "@/lib/email";
+import { bookingsEnabled } from "@/lib/booking-config";
+import { clientAddress, consumeRateLimit } from "@/lib/rate-limit";
+import { readJsonBody } from "@/lib/request-body";
 const schema = z.object({
+  website: z.string().max(0).optional(),
   serviceId: z.string().max(100),
   professionalId: z.string().max(100),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -13,7 +17,7 @@ const schema = z.object({
   email: z.email().max(200),
 });
 export async function POST(req: Request) {
-  if (process.env.BOOKINGS_ENABLED !== "true" || !process.env.DATABASE_URL)
+  if (!bookingsEnabled())
     return Response.json(
       {
         error:
@@ -22,7 +26,7 @@ export async function POST(req: Request) {
       { status: 503 },
     );
   const origin = req.headers.get("origin");
-  if (origin && origin !== new URL(req.url).origin)
+  if (origin !== (process.env.APP_ORIGIN || new URL(req.url).origin))
     return Response.json(
       { error: "Origen de solicitud no permitido." },
       { status: 403 },
@@ -32,7 +36,35 @@ export async function POST(req: Request) {
       { error: "Formato de solicitud no permitido." },
       { status: 415 },
     );
-  const parsed = schema.safeParse(await req.json().catch(() => null));
+  let body: unknown;
+  try {
+    const throttle = await consumeRateLimit(
+      `booking:${clientAddress(req.headers)}`,
+      10,
+      3600000,
+    );
+    if (!throttle.allowed)
+      return Response.json(
+        { error: "Demasiados intentos. Inténtalo más tarde." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(throttle.retryAfter) },
+        },
+      );
+    body = await readJsonBody(req);
+  } catch (error) {
+    const oversized =
+      error instanceof Error && error.message === "BODY_TOO_LARGE";
+    return Response.json(
+      {
+        error: oversized
+          ? "La solicitud es demasiado grande."
+          : "La agenda no está disponible. Inténtalo más tarde.",
+      },
+      { status: oversized ? 413 : 503 },
+    );
+  }
+  const parsed = schema.safeParse(body);
   if (!parsed.success)
     return Response.json(
       { error: "Revisa los datos del formulario." },

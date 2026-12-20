@@ -1,5 +1,7 @@
 "use client";
 
+import { usePrivacy, savePrivacy } from "@/lib/privacy-preferences";
+import { PrivacyButton } from "./privacy-controls";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
@@ -52,7 +54,10 @@ export function Landing() {
   const [active, setActive] = useState("inicio");
   const [selection, setSelection] = useState({ service: "", revision: 0 });
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [mapLoaded, setMapLoaded] = useState(true);
+  const privacy = usePrivacy();
+  const mapLoaded = privacy.ready && privacy.maps;
+  const setMapLoaded = (maps: boolean) =>
+    savePrivacy({ maps, analytics: privacy.analytics });
   const hasAddress = business.address !== "Dirección por confirmar";
   const mapQuery =
     business.mapQuery || (hasAddress ? business.address : "Guayaquil, Ecuador");
@@ -431,7 +436,11 @@ export function Landing() {
           </div>
           <nav className="footer-legal" aria-label="Información legal">
             <a href="/privacidad">Privacidad</a>
-            <a href="/cookies">Cookies y servicios externos</a>
+            <a href="/condiciones">Condiciones</a>
+            <a href="/informacion-legal">Información legal</a>
+            <a href="/accesibilidad">Accesibilidad</a>
+            <a href="/cookies">Cookies</a>
+            <PrivacyButton />
           </nav>
           <div className="footer-closing">
             <p className="footer-information">Barbería y cuidado personal.</p>

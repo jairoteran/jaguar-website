@@ -18,6 +18,9 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
         <Link href="/#inicio">Página principal</Link>
         <Link href="/privacidad">Privacidad</Link>
         <Link href="/cookies">Cookies y servicios externos</Link>
+        <Link href="/condiciones">Condiciones de reserva</Link>
+        <Link href="/informacion-legal">Información legal</Link>
+        <Link href="/accesibilidad">Accesibilidad</Link>
       </nav>
     </main>
   );

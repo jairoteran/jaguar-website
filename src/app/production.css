@@ -1,0 +1,174 @@
+.site-fallback {
+  min-height: 100svh;
+  padding: clamp(30px, 8vw, 120px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  background: #0b0c0c;
+  color: #f5f4ef;
+}
+.site-fallback h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  max-width: 950px;
+  line-height: 1.08;
+}
+.site-fallback p {
+  max-width: 620px;
+  line-height: 1.7;
+}
+.site-fallback a,
+.site-fallback button {
+  border: 1px solid #777;
+  border-radius: 30px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+.form-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.footer-legal button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  text-align: inherit;
+}
+.footer-legal button:hover {
+  text-decoration: underline;
+}
+.site .footer-legal {
+  max-width: 460px;
+  gap: 12px 20px;
+}
+.privacy-notice {
+  position: fixed;
+  z-index: 80;
+  bottom: 12px;
+  left: 12px;
+  width: min(700px, calc(100% - 24px));
+  padding: 18px 22px;
+  background: #f7f6f2;
+  color: #171818;
+  border: 1px solid #c6c5bf;
+  border-radius: 14px;
+  box-shadow: 0 8px 40px #0003;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.privacy-notice a,
+.privacy-dialog a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.privacy-notice > div,
+.privacy-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.privacy-notice button,
+.privacy-dialog-actions button {
+  cursor: pointer;
+  border: 1px solid #73746e;
+  padding: 9px 14px;
+  border-radius: 22px;
+  min-height: 44px;
+  background: transparent;
+  color: #171818;
+  font: inherit;
+}
+.privacy-notice button:last-child,
+.privacy-dialog-actions button:last-child {
+  background: #171818;
+  color: #fff;
+}
+.privacy-dialog {
+  width: min(580px, calc(100% - 28px));
+  max-height: calc(100svh - 40px);
+  margin: auto;
+  border: 1px solid #b9b9af;
+  border-radius: 20px;
+  padding: 32px;
+  background: #f7f6f2;
+  color: #171818;
+  overflow: auto;
+}
+.privacy-dialog::backdrop {
+  background: #000a;
+}
+.privacy-dialog h2 {
+  font-size: 2rem;
+  padding-right: 30px;
+  margin-bottom: 18px;
+}
+.privacy-dialog p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 14px 0;
+}
+.privacy-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  font-weight: 600;
+}
+.privacy-dialog input {
+  width: 20px;
+  height: 20px;
+  accent-color: #181919;
+}
+.privacy-close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  cursor: pointer;
+}
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #ba985b;
+  outline-offset: 4px;
+}
+.site {
+  padding-bottom: var(--privacy-notice-height, 0px);
+}
+@media (max-width: 760px) {
+  .site .site-quick-actions {
+    bottom: max(16px, var(--privacy-notice-height, 0px));
+  }
+  .privacy-notice {
+    padding: 14px 16px;
+    font-size: 12px;
+  }
+  .privacy-notice button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .privacy-dialog {
+    padding: 24px;
+  }
+  .site .footer-legal {
+    max-width: none;
+  }
+}
+
+html.jaguar-intro-active .privacy-notice {
+  visibility: hidden;
+  pointer-events: none;
+}
+.site.jaguar-cinematic .visit-details :is(p, a),
+.site.jaguar-cinematic .visit-heading > p:last-child {
+  color: #4b4d48;
+}

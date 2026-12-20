@@ -72,3 +72,10 @@ model Admin {
   username String @unique
   passwordHash String
 }
+
+model RateLimit {
+  key String @id
+  count Int
+  expiresAt DateTime
+  @@index([expiresAt])
+}

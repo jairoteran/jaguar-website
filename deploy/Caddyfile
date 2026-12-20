@@ -1,0 +1,13 @@
+{
+  email {$ACME_EMAIL}
+}
+{$SITE_DOMAIN} {
+  encode zstd gzip
+  request_body {
+    max_size 1MB
+  }
+  reverse_proxy app:3000 {
+    # Overwrite any header supplied by the visitor. Caddy is the direct edge.
+    header_up X-Jaguar-Client-IP {remote_host}
+  }
+}

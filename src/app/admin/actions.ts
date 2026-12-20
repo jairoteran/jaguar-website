@@ -8,23 +8,23 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { AdminResult } from "@/lib/admin";
 import { today } from "@/lib/schedule";
-const attempts = new Map<string, { count: number; at: number }>();
+import { clientAddress, consumeRateLimit } from "@/lib/rate-limit";
 export async function login(form: FormData) {
   if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET)
     redirect("/admin/login?error=setup");
-  const key =
-    (await headers()).get("x-forwarded-for")?.split(",")[0] || "local";
-  const previous = attempts.get(key);
-  if (previous && Date.now() - previous.at < 900000 && previous.count >= 5)
-    redirect("/admin/login?error=credentials");
-  attempts.set(key, {
-    count:
-      previous && Date.now() - previous.at < 900000 ? previous.count + 1 : 1,
-    at:
-      previous?.at && Date.now() - previous.at < 900000
-        ? previous.at
-        : Date.now(),
-  });
+  let allowed = false;
+  try {
+    allowed = (
+      await consumeRateLimit(
+        `login:${clientAddress(await headers())}`,
+        5,
+        900000,
+      )
+    ).allowed;
+  } catch {
+    redirect("/admin/login?error=setup");
+  }
+  if (!allowed) redirect("/admin/login?error=credentials");
   const username = String(form.get("username") || "").slice(0, 100),
     password = String(form.get("password") || "").slice(0, 200);
   let valid = false;
@@ -35,7 +35,6 @@ export async function login(form: FormData) {
     redirect("/admin/login?error=setup");
   }
   if (!valid) redirect("/admin/login?error=credentials");
-  attempts.delete(key);
   (await cookies()).set("jaguar-session", createSession(), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

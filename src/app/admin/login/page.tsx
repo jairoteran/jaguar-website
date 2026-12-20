@@ -77,9 +77,12 @@ export default async function Login({
               credenciales del estudio.
             </p>
           )}
-          <Link className="login-preview-link" href="/admin/preview">
-            Explorar panel de ejemplo <span>↗</span>
-          </Link>
+          {(process.env.NODE_ENV !== "production" ||
+            process.env.ADMIN_PREVIEW_ENABLED === "true") && (
+            <Link className="login-preview-link" href="/admin/preview">
+              Explorar panel de ejemplo <span>↗</span>
+            </Link>
+          )}
           <Link className="login-public-link" href="/">
             ← Ir a la página de Jaguar
           </Link>

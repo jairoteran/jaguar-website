@@ -1,0 +1,57 @@
+name: Production checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: jaguar-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm test
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm audit --omit=dev
+      - name: Generate disposable configuration
+        run: node scripts/configure-vps.mjs jaguar.example.test ci@example.test
+      - name: Build Linux image, migrate PostgreSQL and wait for readiness
+        run: docker compose --env-file .env.vps up -d --build --wait --wait-timeout 180 app
+      - name: Verify application database permissions
+        run: |
+          docker compose --env-file .env.vps exec -T app node <<'NODE'
+          const { PrismaClient } = require('@prisma/client');
+          const db = new PrismaClient();
+          (async () => {
+            await db.service.count();
+            await db.rateLimit.create({ data: { key: 'ci-permission-check', count: 1, expiresAt: new Date() } });
+            await db.rateLimit.delete({ where: { key: 'ci-permission-check' } });
+            let denied = false;
+            try { await db.$executeRawUnsafe('CREATE TABLE ci_should_not_exist (id INTEGER)'); }
+            catch (error) { denied = error.meta?.code === '42501'; }
+            if (!denied) throw new Error('Application must not have schema creation rights');
+            console.log('Runtime database read/write permissions verified; DDL denied');
+          })().catch(error => { console.error(error.message); process.exitCode = 1; }).finally(() => db.$disconnect());
+          NODE
+      - name: Verify private application and safe defaults
+        run: >-
+          docker compose --env-file .env.vps exec -T app node -e
+          "(async()=>{const base='http://127.0.0.1:3000';for(const [path,status,method] of [['/api/health',200,'GET'],['/api/bookings',503,'POST'],['/admin/preview',404,'GET'],['/admin',307,'GET']]){const r=await fetch(base+path,{method,redirect:'manual'});if(r.status!==status)throw Error(path+' unexpected status '+r.status);}console.log('Container smoke passed');})().catch(e=>{console.error(e.message);process.exit(1)})"
+      - name: Container diagnostics
+        if: failure()
+        run: docker compose --env-file .env.vps logs --tail 80 app migrate db
+      - name: Remove disposable CI containers and volumes
+        if: always()
+        run: docker compose --env-file .env.vps down --volumes --remove-orphans

@@ -1,40 +1,44 @@
 import type { Metadata } from "next";
+import { PrivacyButton } from "@/components/privacy-controls";
 export const metadata: Metadata = {
-  title: "Cookies y servicios externos | Jaguar Society Studio",
+  title: "Cookies y servicios externos",
+  description:
+    "Cómo funcionan el mapa, las preferencias de privacidad y la analítica opcional de Jaguar.",
+  alternates: { canonical: "/cookies" },
 };
 export default function CookiesPage() {
+  const analytics = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID || "");
   return (
     <article>
       <h1>Cookies y servicios externos</h1>
-      <p>Actualizado el 13 de diciembre de 2026.</p>
-      <h2>La navegación pública</h2>
+      <h2>Funciones esenciales</h2>
       <p>
-        Esta versión no incorpora herramientas de analítica, píxeles
-        publicitarios ni cookies propias de seguimiento. La animación y el
-        formulario de demostración funcionan sin guardar preferencias de
-        visitantes en el navegador.
+        Guardamos tu elección de privacidad en el almacenamiento local del
+        navegador, con la clave «jaguar-privacy-v1», durante 180 días. No
+        contiene un identificador personal. Si el navegador bloquea el
+        almacenamiento, la elección funciona durante esta pestaña. Puedes
+        cambiarla en cualquier momento.
       </p>
-      <h2>La sesión del equipo</h2>
+      <PrivacyButton />
+      <h2>Sesión del equipo</h2>
       <p>
-        Cuando un administrador inicia sesión se utiliza la cookie técnica{" "}
-        <code>jaguar-session</code>, propia de esta web, para mantener su acceso
-        durante un máximo de ocho horas. Es HttpOnly, SameSite=Lax y Secure en
-        producción. Al cerrar sesión se elimina. No se crea por consultar las
-        páginas públicas.
+        La cookie «jaguar-session» mantiene el acceso del administrador durante
+        un máximo de ocho horas. Es HttpOnly, SameSite=Lax y Secure en
+        producción; se elimina al cerrar sesión. No se crea por consultar la web
+        pública.
       </p>
-      <h2>El mapa de Google</h2>
+      <h2>Mapa de Google</h2>
       <p>
-        El mapa se carga automáticamente al acercarte a la sección de contacto,
-        también en tu primera visita. Al cargarse, Google recibe datos técnicos
-        de conexión y puede utilizar cookies o tecnologías propias según su
-        configuración. No controlamos esos elementos ni fijamos su duración.
+        El mapa se carga automáticamente al acercarte a Contacto, también en la
+        primera visita. Google recibe datos técnicos de conexión y puede
+        utilizar cookies o tecnologías propias, según su configuración. No
+        controlamos esas tecnologías ni su duración.
       </p>
       <p>
-        Puedes pulsar «Cerrar mapa» en Contacto para retirarlo durante esa
-        visita. Al recargar la página vuelve a mostrarse. No guardamos esa
-        elección. Cerrar el mapa no elimina lo que Google ya haya recibido. Para
-        eliminar cookies que un tercero ya haya guardado, utiliza las opciones
-        de privacidad de tu navegador.
+        Puedes desactivarlo con «Solo esenciales», en las preferencias o
+        mediante «Cerrar mapa» en Contacto. Guardamos esa elección para futuras
+        visitas. Cerrarlo no elimina datos que Google ya recibió ni sus cookies:
+        para borrarlas, utiliza las opciones de privacidad del navegador.
       </p>
       <p>
         <a
@@ -50,22 +54,34 @@ export default function CookiesPage() {
           target="_blank"
           rel="noreferrer"
         >
-          Uso de cookies de Google
+          Cookies de Google
         </a>
       </p>
-      <h2>Enlaces a otras plataformas</h2>
+      <h2>Analítica opcional</h2>
+      {analytics ? (
+        <p>
+          Google Analytics solo se conecta si activas expresamente la medición
+          de visitas en las preferencias. Puede guardar cookies «_ga» y «_ga_…»,
+          configuradas con una duración de 180 días que puede renovarse con el
+          uso. Medimos visitas a páginas públicas; no enviamos datos de
+          formularios, parámetros de URL ni actividad del panel administrativo.
+          Las señales de Google y la personalización publicitaria están
+          desactivadas. Puedes retirar la autorización para detener nuevos
+          envíos y eliminar las cookies de analítica accesibles desde esta web.
+          La retirada no borra los datos previamente enviados.
+        </p>
+      ) : (
+        <p>
+          No hay analítica configurada en esta versión. No cargamos Google
+          Analytics ni píxeles publicitarios. Si se activa una herramienta de
+          medición se actualizará esta información y se solicitará tu
+          autorización antes de conectarla.
+        </p>
+      )}
+      <h2>Enlaces externos</h2>
       <p>
-        WhatsApp e Instagram no se incrustan en la página. Al abrir sus enlaces
-        sales hacia esos servicios, que aplican sus propias condiciones de
-        privacidad.
-      </p>
-      <h2>Si añadimos nuevas herramientas</h2>
-      <p>
-        Antes de incorporar analítica, publicidad o un proveedor de reservas se
-        revisarán sus tecnologías. Las opciones de consentimiento que sean
-        necesarias permitirán aceptar o rechazar los usos opcionales y cambiar
-        la decisión posteriormente. Esta información se actualizará según la
-        configuración definitiva.
+        WhatsApp e Instagram se abren únicamente al pulsar sus enlaces. Al salir
+        hacia esos servicios se aplican sus condiciones de privacidad.
       </p>
     </article>
   );

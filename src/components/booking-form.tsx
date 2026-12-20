@@ -122,6 +122,7 @@ export function BookingForm({ initialService }: { initialService: string }) {
           name: fields.get("name"),
           phone: fields.get("phone"),
           email: fields.get("email"),
+          website: fields.get("website"),
         }),
       });
       const d = await response.json();
@@ -365,6 +366,16 @@ export function BookingForm({ initialService }: { initialService: string }) {
                         <strong>${chosen?.price}</strong>
                       </div>
                     </div>
+                    <div className="form-trap" aria-hidden="true">
+                      <label>
+                        Deja este campo vacío
+                        <input
+                          name="website"
+                          autoComplete="off"
+                          tabIndex={-1}
+                        />
+                      </label>
+                    </div>
                     <div className="customer-fields">
                       <label>
                         Nombre completo
@@ -418,6 +429,10 @@ export function BookingForm({ initialService }: { initialService: string }) {
                         : "Usaremos tu nombre, teléfono y correo para gestionar la cita y su confirmación. "}
                       <a href="/privacidad" target="_blank" rel="noreferrer">
                         Consulta la información de privacidad
+                      </a>
+                      {" · "}
+                      <a href="/condiciones" target="_blank" rel="noreferrer">
+                        Condiciones de reserva
                       </a>
                       .
                     </p>
