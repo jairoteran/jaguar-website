@@ -1,37 +1,67 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-
 const chapters = [
   {
     label: "El cuidado",
     title: "No es solo un corte.",
     copy: "Es encontrar tu estilo. Asesoría, corte y barba con atención a cada detalle.",
-    image: "/images/hero.jpg",
-    alt: "Detalle de un profesional perfilando una barba",
+    clip: "jaguar-estudio",
   },
   {
     label: "Tu tiempo",
     title: "Haz una pausa.",
-    copy: "PlayStation y espacios recreativos para disfrutar el tiempo que pasas en Jaguar.",
-    image: "/images/jaguar-lounge.webp",
-    alt: "Ilustración de un espacio de descanso con PlayStation",
+    copy: "PlayStation 5 y espacios recreativos para disfrutar el tiempo que pasas en Jaguar.",
+    clip: "mando",
   },
   {
     label: "La experiencia",
     title: "Quédate un momento.",
     copy: "Bebidas y preparación de hookah / shisha para acompañar tu visita al estudio.",
-    image: "/images/jaguar-shisha.webp",
-    alt: "Imagen ilustrativa de una shisha de cristal y acero en un espacio de descanso",
+    clip: "shisha",
   },
 ];
 
 export function ExperienceFilm() {
   const [chapter, setChapter] = useState(0);
-  const activeChapter = useRef(0);
+
   const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const video = root.current?.querySelector<HTMLVideoElement>(
+      '.film-frame[data-active="true"] video',
+    );
+    if (!video) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const update = () => {
+      if (!visible || document.hidden || motion.matches) {
+        video.pause();
+        return;
+      }
+      video.muted = true;
+      void video.play().catch(() => {
+        /* El póster permanece visible si el navegador bloquea la reproducción. */
+      });
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.32;
+        update();
+      },
+      { threshold: [0, 0.32] },
+    );
+    observer.observe(video);
+    document.addEventListener("visibilitychange", update);
+    motion.addEventListener("change", update);
+    return () => {
+      observer.disconnect();
+      video.pause();
+      document.removeEventListener("visibilitychange", update);
+      motion.removeEventListener("change", update);
+    };
+  }, [chapter]);
+  const activeChapter = useRef(0);
   useEffect(() => {
     const section = root.current;
     if (!section) return;
@@ -125,12 +155,17 @@ export function ExperienceFilm() {
               aria-hidden={chapter !== index}
               key={scene.label}
             >
-              <Image
-                src={scene.image}
-                alt={scene.alt}
-                fill
-                sizes="100vw"
-                loading="eager"
+              <video
+                className="film-preview"
+                src={
+                  "/videos/" + scene.clip + ".mp4" + (index === 0 ? "#t=3" : "")
+                }
+                poster={"/videos/" + scene.clip + ".webp"}
+                muted
+                playsInline
+                loop
+                preload="none"
+                aria-hidden="true"
               />
             </div>
           ))}
@@ -154,6 +189,7 @@ export function ExperienceFilm() {
             <p>{scene.copy}</p>
           </div>
         ))}
+
         <nav className="film-navigation" aria-label="La experiencia Jaguar">
           {chapters.map((scene, index) => (
             <button
@@ -169,7 +205,7 @@ export function ExperienceFilm() {
           ))}
         </nav>
         <p className="sr-only">
-          Asesoría, cuidado personal, PlayStation, bebidas y preparación de
+          Asesoría, cuidado personal, PlayStation 5, bebidas y preparación de
           hookah / shisha.
         </p>
       </div>

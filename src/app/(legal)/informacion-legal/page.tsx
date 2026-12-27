@@ -31,7 +31,7 @@ export default function Information() {
       </p>
       <h2>Servicios y terceros</h2>
       <p>
-        La conexión al proveedor externo de reservas todavía no está integrada.
+        La agenda en línea se conecta con Medicloud.
         Los servicios que requieran permisos, restricciones de edad o
         autorizaciones específicas deben ser revisados por el titular antes de
         promocionarse o contratarse.

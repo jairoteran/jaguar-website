@@ -188,7 +188,7 @@ export function MembershipsSection() {
         </div>
         <p>
           Elige cuántas veces quieres volver y los beneficios que van contigo.
-          Cinco membresías para hacer de Jaguar parte de tu rutina.
+          Seis membresías para hacer de Jaguar parte de tu rutina.
         </p>
       </header>
       <a className="membership-compare-link" href="#membership-comparison">
@@ -387,17 +387,17 @@ export function MembershipsSection() {
       </div>
       <div className="membership-comparison" id="membership-comparison">
         <header>
-          <p className="eyebrow">CINCO FORMAS DE SER JAGUAR</p>
+          <p className="eyebrow">SEIS FORMAS DE SER JAGUAR</p>
           <h3>Compara de un vistazo.</h3>
           <p>De tus visitas al mes a esos detalles que hacen la diferencia.</p>
         </header>
         <p className="membership-comparison-hint">
-          Desliza la tabla para ver los cinco planes.
+          Desliza la tabla para ver los seis planes.
         </p>
         <div
           className="membership-comparison-scroll"
           role="region"
-          aria-label="Comparación de las cinco membresías"
+          aria-label="Comparación de las seis membresías"
           tabIndex={0}
         >
           <table>

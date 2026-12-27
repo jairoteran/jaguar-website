@@ -212,17 +212,6 @@
 .film-frame[data-active="true"] {
   opacity: 1;
 }
-.film-frame img {
-  object-fit: cover;
-  object-position: center 35%;
-  filter: grayscale(0.7);
-}
-.film-frame-1 img {
-  object-position: center 60%;
-}
-.film-frame-2 img {
-  object-position: 75% center;
-}
 .film-shade {
   position: absolute;
   inset: 0;
@@ -1640,4 +1629,74 @@
   .site.jaguar-cinematic .membership-benefits svg {
     transition: none;
   }
+}
+
+.film-stage {
+  background: #000;
+}
+.film-preview {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 53%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+.film-frame {
+  --blend: linear-gradient(90deg, transparent 47%, #0001 51%, #0006 57%, #000d 65%, #000 73%);
+  mask-image: var(--blend);
+}
+.film-frame:not(.film-frame-0) {
+  --blend: none;
+}
+.film-frame:not(.film-frame-0) .film-preview {
+  inset: 46% 0 auto auto;
+  translate: 0 -50%;
+  width: min(64vw, 114svh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 25%, #000 94%, transparent),
+    linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+.film-stage .film-frame.film-frame-1 .film-preview {
+  inset: 0 0 auto auto;
+  translate: none;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  mask-image: linear-gradient(90deg, transparent, #0003 12%, #000c 32%, #000 48%);
+}
+.film-stage .film-shade {
+  background: linear-gradient(180deg,#0009,transparent 22%,transparent 63%,#000d);
+}
+.film-stage .film-copy {
+  left: 5vw;
+  right: 46vw;
+  top: 47%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+.site.jaguar-cinematic .film-stage .film-copy h3{font-size:min(7vw,11svh,110px);text-wrap:balance}
+@media(max-width:900px){
+  .film-stage .film-frame {mask-image:none}
+  .film-stage .film-frame .film-preview{width:100%}
+  .film-stage .film-frame:not(.film-frame-0) .film-preview {
+    top: 30%;
+    mask-image: linear-gradient(transparent, #000 15%, #000 82%, transparent);
+  }
+  .film-stage .film-frame.film-frame-1 .film-preview {
+    top: 0;
+    width: 100%;
+    height: 62%;
+    mask-image: linear-gradient(#000, #000 60%, transparent);
+  }
+  .film-stage .film-copy{left:24px;right:24px;top:auto;bottom:155px;translate:none}
+  .film-stage .film-shade{background:linear-gradient(#000a,transparent 16%,transparent 38%,#000c 62%,#000 97%)}
+  .site.jaguar-cinematic .film-stage .film-copy h3{font-size:clamp(44px,12vw,76px)}
 }

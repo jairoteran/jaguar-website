@@ -1,4 +1,4 @@
-/* One family, five distinct materials. Finish follows the plan, never the slot. */
+/* One family, six distinct materials. Finish follows the plan, never the slot. */
 .site.jaguar-cinematic .membership-card[data-plan] {
   --card-ink: #f0eee9;
   --card-muted: #b8b5ad;
@@ -105,10 +105,17 @@
   border-color: var(--card-accent);
 }
 .membership-comparison table {
-  min-width: 1130px;
+  min-width: 1300px;
 }
 @media (max-width: 700px) {
   .site.jaguar-cinematic .membership-card[data-plan] h3 {
     min-height: 54px;
   }
+}
+
+.site.jaguar-cinematic .membership-card[data-plan="signature"] {
+  --card-finish: linear-gradient(125deg,#121212 12%,#404040 54%,#171717 86%);
+  --card-accent:#efefef;
+  --card-muted:#d2d2d2;
+  border-radius:14px 14px 34px 14px;
 }

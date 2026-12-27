@@ -50,7 +50,19 @@ El comando solo crea usuarios nuevos; no cambia una contraseña existente. No co
 
 La demo pública está desactivada por defecto. Si se necesita presentar datos ficticios, definir `ADMIN_PREVIEW_ENABLED=true` y recrear la aplicación; no conecta esos datos a clientes reales.
 
-## Catálogo y reservas
+## Agenda de Medicloud
+
+Configura MEDICLOUD_API_KEY en .env.vps, solo en el servidor. Con la clave presente, Medicloud tiene prioridad. Mantén ambas opciones de la agenda local en false. Una clave con prefijo js_test_ permite probar el formulario con datos ficticios. Verifica el aviso de prueba, los dos profesionales y los turnos antes de probar. Una clave válida de producción permite guardar citas reales aunque la agenda local esté desactivada. Reemplaza la clave únicamente tras completar la revisión de privacidad y condiciones. Aplica cada cambio con:
+
+```sh
+docker compose --env-file .env.vps up -d --no-deps --force-recreate app
+```
+
+Comprueba el dominio HTTPS y APP_ORIGIN. Verifica con el estudio una primera cita autorizada y su referencia en Medicloud. La web consulta disponibilidad sin caché, comprueba el precio antes del envío y conserva la clave de reintento mientras sigan abiertos el formulario y los mismos datos. Ante una respuesta incierta, verifica en el portal antes de crear otra cita. Para volver a pruebas, restaura la clave de prueba y recrea app. El panel local y el SMTP local quedan fuera del flujo de Medicloud.
+
+Para compartir VPS con Balam, configura un único Caddy para ambos dominios. Los dos archivos Compose por defecto publican 80 y 443. Separa las redes de las bases de datos y usa nombres de servicio distintos para las dos aplicaciones en la red del proxy. Conserva la cabecera de IP de cada proyecto.
+
+## Agenda local opcional sin MEDICLOUD_API_KEY
 
 Reemplazar los profesionales genéricos por los reales en `src/lib/catalog.ts`. Para sincronizar servicios y profesionales explícitamente:
 
@@ -60,7 +72,7 @@ docker compose --env-file .env.vps run --rm migrate npm run db:seed
 
 El seed no crea clientes ni administradores y no modifica contraseñas. No se ejecuta automáticamente en cada arranque.
 
-Mantener `BOOKINGS_ENABLED=false` y `BOOKING_CONFIGURATION_READY=false` hasta validar catálogo, horarios, profesionales, precios finales, cancelaciones, identidad legal, conservación y proveedores. La agenda interna aún no se ha conectado al futuro sistema externo del estudio.
+Mantener `BOOKINGS_ENABLED=false` y `BOOKING_CONFIGURATION_READY=false` hasta validar catálogo, horarios, profesionales, precios finales, cancelaciones, identidad legal, conservación y proveedores.
 
 Configurar SMTP transaccional con remitente verificado y SPF/DKIM/DMARC: host, puerto 465 o 587, usuario, contraseña y remitente. Se exige TLS. Comprobar que el proveedor de VPS permite las conexiones salientes. No usar una contraseña personal de correo.
 

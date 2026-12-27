@@ -53,3 +53,7 @@ export function overlaps(a: string, ad: number, b: string, bd: number) {
   const mins = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
   return mins(a) < mins(b) + bd && mins(b) < mins(a) + ad;
 }
+
+export function futureSlot(date: string, time: string, now = Date.now()) {
+  return Date.parse(date + "T" + time + ":00-05:00") > now;
+}

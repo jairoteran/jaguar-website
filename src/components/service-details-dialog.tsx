@@ -12,22 +12,6 @@ export type ServiceDetailsSelection = {
   origin: { left: number; top: number; width: number; height: number };
 };
 
-const photos = [
-  "/images/jaguar-editorial.webp",
-  "/images/hero.jpg",
-  "/images/cut.jpg",
-];
-const includes = [
-  ["Corte con asesoramiento personalizado", "Bebida de cortesía"],
-  ["Corte con asesoría", "Diseño y perfilado de barba y cejas", "Bebida VIP"],
-  [
-    "Corte y diseño de barba y cejas",
-    "Limpieza facial",
-    "Asesoría completa y personalizada",
-    "Bebida premium",
-  ],
-];
-
 export function ServiceDetailsDialog({
   selection,
   onClose,
@@ -154,7 +138,7 @@ export function ServiceDetailsDialog({
         <>
           <div className="service-details-photo">
             <Image
-              src={photos[selection.index]}
+              src={service.image}
               fill
               sizes="(max-width:700px) 90vw, 42vw"
               alt=""
@@ -172,7 +156,7 @@ export function ServiceDetailsDialog({
             </span>
             <h3>Qué incluye</h3>
             <ul>
-              {includes[selection.index].map((benefit) => (
+              {service.benefits.map((benefit) => (
                 <li key={benefit}>
                   <Check size={16} aria-hidden="true" />
                   {benefit}

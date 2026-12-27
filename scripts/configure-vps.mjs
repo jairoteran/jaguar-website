@@ -27,6 +27,8 @@ DATABASE_URL=postgresql://jaguar_app:${appPassword}@db:5432/jaguar?schema=public
 MIGRATION_DATABASE_URL=postgresql://jaguar_owner:${password}@db:5432/jaguar?schema=public
 SESSION_SECRET=${randomBytes(48).toString("hex")}
 TRUST_PROXY=true
+# Medicloud tiene prioridad sobre la agenda local. Usar primero la clave de prueba.
+MEDICLOUD_API_KEY=
 BOOKINGS_ENABLED=false
 BOOKING_CONFIGURATION_READY=false
 ADMIN_PREVIEW_ENABLED=false

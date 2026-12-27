@@ -17,7 +17,7 @@
 
 1. Elegir VPS, dominio y correo técnico de certificados. Configurar DNS y completar .env.vps siguiendo despliegue-vps.md. APP_ORIGIN es público y también se pasa al build para metadatos: al cambiar el dominio hay que reconstruir la imagen.
 2. Completar titular/razón social, RUC, domicilio legal, responsables de privacidad, proveedores, bases jurídicas, transferencias, conservación y atención de derechos/incidentes. Aprobar documentos con asesoría local.
-3. Confirmar condiciones de reservas/membresías, precio total e impuestos, cancelaciones, retrasos, anticipos y devoluciones. La integración externa de reservas aún no existe; no activar solo por tener un formulario.
+3. Confirmar condiciones de reservas/membresías, precio total e impuestos, cancelaciones, retrasos, anticipos y devoluciones. Probar Medicloud con datos ficticios y verificar el aviso de prueba antes de sustituir MEDICLOUD_API_KEY por la clave definitiva.
 4. Acreditar licencia comercial de Meganté y derechos de imágenes y personas. Revisar las condiciones y permisos de los servicios anunciados, incluida shisha.
 5. Documentar la base jurídica del mapa automático. Si debe requerir consentimiento previo, cambiar esa política antes de publicar; el aviso actual no sustituye ese análisis.
 6. Si se desea analítica: crear propiedad GA4, desactivar la medición mejorada automática (incluidos formularios, enlaces e historial; las visitas se envían desde el código) y señales publicitarias en la cuenta, revisar retención/transferencias, añadir NEXT_PUBLIC_GA_ID en .env.vps y reconstruir. Repetir revisión de tráfico antes/después de aceptar y revocar. No activar campañas ni Google Signals sin una revisión nueva.

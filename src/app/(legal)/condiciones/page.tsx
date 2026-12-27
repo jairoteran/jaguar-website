@@ -14,14 +14,15 @@ export default function Conditions() {
       <p>
         Mientras el formulario muestre «Agenda pendiente de habilitar», es una
         demostración: no confirma citas ni recibe pagos. Para consultar una
-        visita, escribe al estudio.
+        visita, escribe al estudio. En modo de prueba, Medicloud valida los
+        datos sin guardar la cita. Usa datos ficticios.
       </p>
       <h2>Confirmación y precio</h2>
       <p>
         Cuando la agenda esté habilitada, podrás revisar servicio, profesional,
-        fecha, hora y total antes de confirmar. La cita solo queda registrada
-        cuando aparece la confirmación con su referencia. Un fallo en el correo
-        no anula una cita ya guardada; conserva la referencia.
+        fecha, hora y total antes de confirmar. Conserva la referencia de tu
+        cita confirmada. Si se interrumpe la conexión y tienes dudas, consulta
+        al estudio antes de iniciar otra reserva.
       </p>
       <h2>Cambios y cancelaciones</h2>
       <p>

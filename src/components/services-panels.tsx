@@ -3,29 +3,43 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Clock, Plus } from "lucide-react";
-import { services } from "@/lib/catalog";
+import { services as initialServices } from "@/lib/catalog";
 import styles from "./services-panels.module.css";
-
-const photographs = [
-  "/images/jaguar-editorial.webp",
-  "/images/hero.jpg",
-  "/images/cut.jpg",
-];
-const benefits = [
-  ["Asesoramiento personalizado", "Bebida de cortesía"],
-  ["Diseño y perfilado de barba y cejas", "Asesoría y bebida VIP"],
-  [
-    "Diseño de barba y cejas",
-    "Limpieza facial",
-    "Asesoría personalizada y bebida premium",
-  ],
-];
 
 export function ServicesPanels({
   onBook,
 }: {
   onBook: (serviceId: string) => void;
 }) {
+  const [services, setServices] = useState(initialServices);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function update() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch("/api/catalog", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        if (controller.signal.aborted) return;
+        setServices(data.services);
+        setFailed(false);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }
+    void update();
+    const timer = setInterval(update, 60_000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
   const [active, setActive] = useState<number | null>(null);
   const intent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(intent.current), []);
@@ -50,6 +64,14 @@ export function ServicesPanels({
           detalles.
         </p>
       </header>
+      {failed ? (
+        <p role="status">
+          No se pudo actualizar el catálogo. Volveremos a intentarlo en un
+          minuto.
+        </p>
+      ) : !services.length ? (
+        <p role="status">No hay servicios disponibles en línea.</p>
+      ) : null}
       <div
         className={styles.panels}
         data-active={active}
@@ -94,15 +116,19 @@ export function ServicesPanels({
           >
             <div className={styles.photograph} aria-hidden="true">
               <Image
-                src={photographs[index]}
+                src={service.image}
                 alt=""
                 fill
-                sizes="(max-width:900px) 100vw, 33vw"
+                sizes={
+                  index < 3
+                    ? "(max-width:900px) 100vw, 33vw"
+                    : "(max-width:900px) 100vw, 50vw"
+                }
               />
             </div>
             <span className={styles.number} aria-hidden="true">
               0{index + 1}
-              <small> / 03</small>
+              <small> / {String(services.length).padStart(2, "0")}</small>
             </span>
             <div className={styles.content}>
               <h3>
@@ -133,8 +159,8 @@ export function ServicesPanels({
                     className={styles.details}
                   >
                     <ul>
-                      {benefits[index].map((benefit) => (
-                        <li key={benefit}>
+                      {service.benefits.map((benefit, i) => (
+                        <li key={i}>
                           <Check size={14} aria-hidden="true" />
                           <span>{benefit}</span>
                         </li>
@@ -148,6 +174,7 @@ export function ServicesPanels({
                       <button
                         type="button"
                         aria-label={`Elegir profesional para ${service.name}`}
+                        disabled={failed}
                         onClick={() => onBook(service.id)}
                       >
                         Elegir profesional{" "}

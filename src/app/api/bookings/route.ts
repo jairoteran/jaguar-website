@@ -1,3 +1,4 @@
+import { portalBooking, portalLimit } from "@/lib/portal-booking";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -17,7 +18,8 @@ const schema = z.object({
   email: z.email().max(200),
 });
 export async function POST(req: Request) {
-  if (!bookingsEnabled())
+  const key = process.env.MEDICLOUD_API_KEY?.trim();
+  if (!key && !bookingsEnabled())
     return Response.json(
       {
         error:
@@ -26,7 +28,15 @@ export async function POST(req: Request) {
       { status: 503 },
     );
   const origin = req.headers.get("origin");
-  if (origin !== (process.env.APP_ORIGIN || new URL(req.url).origin))
+  const expectedOrigin = process.env.APP_ORIGIN || new URL(req.url).origin;
+  if (
+    origin !== expectedOrigin &&
+    !(
+      !process.env.APP_ORIGIN &&
+      key?.startsWith("js_test_") &&
+      /^http:\/\/(localhost|127\.0\.0\.1):3000$/.test(origin ?? "")
+    )
+  )
     return Response.json(
       { error: "Origen de solicitud no permitido." },
       { status: 403 },
@@ -38,11 +48,13 @@ export async function POST(req: Request) {
     );
   let body: unknown;
   try {
-    const throttle = await consumeRateLimit(
-      `booking:${clientAddress(req.headers)}`,
-      10,
-      3600000,
-    );
+    const throttle = key
+      ? await portalLimit(req, "booking", 10, 3600000)
+      : await consumeRateLimit(
+          `booking:${clientAddress(req.headers)}`,
+          10,
+          3600000,
+        );
     if (!throttle.allowed)
       return Response.json(
         { error: "Demasiados intentos. Inténtalo más tarde." },
@@ -64,6 +76,7 @@ export async function POST(req: Request) {
       { status: oversized ? 413 : 503 },
     );
   }
+  if (key) return portalBooking(key, body, req.headers.get("Idempotency-Key"));
   const parsed = schema.safeParse(body);
   if (!parsed.success)
     return Response.json(

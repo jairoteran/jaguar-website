@@ -1,4 +1,6 @@
 "use client";
+import { shiftDate } from "@/lib/calendar";
+
 import { useEffect, useRef, useState } from "react";
 import {
   Check,
@@ -10,7 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { BookingCalendar } from "./booking-calendar";
-import { schedule } from "@/lib/schedule";
+import { schedule, today, futureSlot } from "@/lib/schedule";
 type Service = { id: string; name: string; duration: number; price: number };
 type Professional = { id: string; name: string; specialty: string };
 export function BookingForm({ initialService }: { initialService: string }) {
@@ -26,11 +28,17 @@ export function BookingForm({ initialService }: { initialService: string }) {
   const [slotLoading, setSlotLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [portal, setPortal] = useState(false);
+  const [test, setTest] = useState(false);
+  const [maxDays, setMaxDays] = useState<number>();
+  const attempt = useRef<{ payload: string; key: string } | null>(null);
   const [demo, setDemo] = useState(false);
   const [customer, setCustomer] = useState({ name: "", phone: "", email: "" });
   const [result, setResult] = useState<{
     id: string;
-    emailSent: boolean;
+    emailSent?: boolean;
+    test?: boolean;
+    portal?: boolean;
   } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -39,8 +47,13 @@ export function BookingForm({ initialService }: { initialService: string }) {
         const d = await r.json();
         if (!r.ok) throw new Error(d.error);
         setServices(d.services);
+        if (!d.services.length)
+          setError("No hay servicios disponibles en línea.");
         setProfessionals(d.professionals);
         setDemo(d.demo);
+        setPortal(!!d.portal);
+        setTest(!!d.test);
+        setMaxDays(d.maxDays);
         if (
           initialService &&
           !d.services.some((item: Service) => item.id === initialService)
@@ -67,7 +80,8 @@ export function BookingForm({ initialService }: { initialService: string }) {
       .then(async (r) => {
         const d = await r.json();
         if (!r.ok) throw new Error(d.error);
-        if (!controller.signal.aborted) setSlots(d.slots);
+        if (!controller.signal.aborted)
+          setSlots(d.slots.filter((t: string) => futureSlot(date, t)));
       })
       .catch((e) => {
         if (e.name !== "AbortError") {
@@ -82,7 +96,78 @@ export function BookingForm({ initialService }: { initialService: string }) {
       });
     return () => controller.abort();
   }, [date, professional, service]);
+
+  useEffect(() => {
+    if (step !== 2 && step !== 3) return;
+    const update = () => {
+      setSlots((current) => current.filter((slot) => futureSlot(date, slot)));
+      if (time && !futureSlot(date, time) && !saving && !result) {
+        setTime("");
+        setStep(2);
+        setError("Esa hora ya pasó. Elige otro turno.");
+      }
+    };
+    const timer = setInterval(update, 15000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [date, time, step, saving, result]);
+  async function review() {
+    if (!futureSlot(date, time)) {
+      setTime("");
+      setError("Elige un horario posterior.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch("/api/catalog", { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const next: Service | undefined = data.services.find(
+        (item: Service) => item.id === service,
+      );
+      setServices(data.services);
+      setDemo(data.demo);
+      setProfessionals(data.professionals);
+      setMaxDays(data.maxDays);
+      setPortal(!!data.portal);
+      setTest(!!data.test);
+      if (
+        !!data.portal !== portal ||
+        !!data.test !== test ||
+        !data.professionals.some((p: Professional) => p.id === professional) ||
+        !next ||
+        next.duration !== chosen?.duration
+      ) {
+        setTime("");
+        setDate("");
+        setService("");
+        setProfessional("");
+        setStep(0);
+        setError(
+          "El servicio cambió. Vuelve a elegir el servicio y el horario.",
+        );
+        return;
+      }
+      go(3);
+    } catch {
+      setError("No pudimos confirmar el precio. Intenta continuar de nuevo.");
+    } finally {
+      setLoading(false);
+    }
+  }
   function go(next: number) {
+    if (next === 2 && (!date || date < today())) {
+      const day = today();
+      const sunday = new Date(day + "T12:00:00Z").getUTCDay() === 0;
+      setDate(!portal && sunday ? shiftDate(day, 1) : day);
+      setTime("");
+      setSlots([]);
+      setSlotLoading(true);
+    }
     setStep(next);
     setError("");
     requestAnimationFrame(() => {
@@ -106,35 +191,81 @@ export function BookingForm({ initialService }: { initialService: string }) {
   }
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (demo) return;
+    if (demo || saving) return;
     setSaving(true);
     setError("");
     const fields = new FormData(e.currentTarget);
     try {
+      const payload = JSON.stringify({
+        ...(portal
+          ? {
+              acceptData: fields.get("acceptData") === "on",
+              test,
+              price: chosen?.price,
+              duration: chosen?.duration,
+            }
+          : {}),
+        serviceId: service,
+        professionalId: professional,
+        date,
+        time,
+        name: fields.get("name"),
+        phone: fields.get("phone"),
+        email: portal ? undefined : fields.get("email"),
+        website: fields.get("website"),
+      });
+      if (attempt.current?.payload !== payload)
+        attempt.current = { payload, key: crypto.randomUUID() };
       const response = await fetch("/api/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          serviceId: service,
-          professionalId: professional,
-          date,
-          time,
-          name: fields.get("name"),
-          phone: fields.get("phone"),
-          email: fields.get("email"),
-          website: fields.get("website"),
-        }),
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": attempt.current.key,
+        },
+        body: payload,
       });
       const d = await response.json();
       if (!response.ok) {
-        if (response.status === 409) {
+        if (d.reset) {
+          setStep(0);
+          setProfessional("");
+          setDate("");
           setTime("");
-          setSlots((s) => s.filter((t) => t !== time));
+          setService("");
+          setLoading(true);
+          try {
+            const r = await fetch("/api/catalog");
+            if (!r.ok) throw new Error();
+            const c = await r.json();
+            setServices(c.services);
+            setProfessionals(c.professionals);
+            setPortal(!!c.portal);
+            setTest(!!c.test);
+            setMaxDays(c.maxDays);
+            setDemo(c.demo);
+          } catch {
+            setServices([]);
+            throw new Error(
+              "Recarga la página para volver a consultar el catálogo.",
+            );
+          } finally {
+            setLoading(false);
+          }
+        } else if (response.status === 409) {
+          setTime("");
+          setSlots([]);
+          setDate("");
+          attempt.current = null;
           setStep(2);
         }
         throw new Error(d.error);
       }
       setResult(d);
+      requestAnimationFrame(() =>
+        heading.current
+          ?.closest("dialog")
+          ?.scrollTo({ top: 0, behavior: "instant" }),
+      );
     } catch (e) {
       setError(
         e instanceof Error ? e.message : "No se pudo completar la reserva.",
@@ -145,32 +276,56 @@ export function BookingForm({ initialService }: { initialService: string }) {
   }
   const chosen = services.find((s) => s.id === service);
   const names = ["Servicio", "Profesional", "Fecha y hora", "Tus datos"];
-  const minDate = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Guayaquil",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
+  const minDate = today();
   return (
-    <div className="booking-panel">
+    <div className="booking-panel" data-step={step}>
       {result ? (
         <div className="booking-success" role="status">
           <span className="success-icon">
             <Check size={32} />
           </span>
-          <p className="eyebrow">TE ESPERAMOS EN JAGUAR</p>
-          <h3>Tu ritual está reservado.</h3>
-          <p>
-            {chosen?.name}
-            <br />
-            {date} · {time}
+          <p className="eyebrow">
+            {result.test ? "MODO DE PRUEBA" : "TE ESPERAMOS EN JAGUAR"}
           </p>
-          <p>
-            {result.emailSent
-              ? "Enviamos los detalles a tu correo."
-              : "Tu reserva está guardada. El correo de confirmación no pudo enviarse; conserva estos datos."}
-          </p>
-          <small>Referencia: {result.id}</small>
+          <h3 ref={heading}>
+            {result.test ? "Prueba validada" : "Reserva confirmada"}
+          </h3>
+          {result.test && <p>La prueba terminó sin guardar una cita.</p>}
+          <dl className="booking-receipt">
+            <div>
+              <dt>Servicio</dt>
+              <dd>{chosen?.name}</dd>
+            </div>
+            <div>
+              <dt>Profesional</dt>
+              <dd>{professionals.find((p) => p.id === professional)?.name}</dd>
+            </div>
+            <div>
+              <dt>Fecha y hora</dt>
+              <dd>
+                {new Intl.DateTimeFormat("es-EC", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                  timeZone: "UTC",
+                }).format(new Date(date + "T12:00:00Z"))}{" "}
+                · {time}
+              </dd>
+            </div>
+            {!result.test && (
+              <div>
+                <dt>Referencia</dt>
+                <dd>{result.id}</dd>
+              </div>
+            )}
+          </dl>
+          {!result.portal && (
+            <p>
+              {result.emailSent
+                ? "Enviamos los detalles a tu correo."
+                : "Conserva la referencia. No pudimos enviar el correo de confirmación."}
+            </p>
+          )}
         </div>
       ) : (
         <>
@@ -186,10 +341,15 @@ export function BookingForm({ initialService }: { initialService: string }) {
               </li>
             ))}
           </ol>
+          {test && (
+            <p className="demo-notice">
+              Prueba sin reserva · Usa datos ficticios.
+            </p>
+          )}
           {demo && (
             <p className="demo-notice">
-              Vista previa · la agenda aún no está habilitada. Los datos y
-              horarios son de muestra.
+              Vista previa · los profesionales y horarios son de muestra. No se
+              guardarán citas.
             </p>
           )}
           {step > 0 && step < 3 && chosen && (
@@ -243,8 +403,12 @@ export function BookingForm({ initialService }: { initialService: string }) {
                         onClick={() => {
                           setService(s.id);
                           setTime("");
-                          if (date && professional && s.id !== service)
-                            setSlotLoading(true);
+                          if (s.id !== service) {
+                            setProfessional("");
+                            setDate("");
+                            setSlots([]);
+                            setSlotLoading(false);
+                          }
                         }}
                       >
                         <span>
@@ -263,6 +427,9 @@ export function BookingForm({ initialService }: { initialService: string }) {
                 )}
                 {step === 1 && (
                   <div className="option-list">
+                    {!professionals.length && (
+                      <p>No hay profesionales disponibles en línea.</p>
+                    )}
                     {professionals.map((p, i) => (
                       <button
                         key={p.id}
@@ -275,7 +442,15 @@ export function BookingForm({ initialService }: { initialService: string }) {
                             setSlotLoading(true);
                         }}
                       >
-                        <span className="professional-avatar">J{i + 1}</span>
+                        <span className="professional-avatar">
+                          {portal
+                            ? p.name
+                                .split(" ")
+                                .slice(0, 2)
+                                .map((n) => n[0])
+                                .join("")
+                            : "J" + (i + 1)}
+                        </span>
                         <span>
                           <strong>{p.name}</strong>
                           <small>{p.specialty}</small>
@@ -293,9 +468,20 @@ export function BookingForm({ initialService }: { initialService: string }) {
                       <BookingCalendar
                         minDate={minDate}
                         value={date}
-                        openDays={schedule.days}
+                        maxDate={
+                          maxDays === undefined
+                            ? undefined
+                            : shiftDate(minDate, maxDays)
+                        }
+                        openDays={
+                          portal ? [0, 1, 2, 3, 4, 5, 6] : schedule.days
+                        }
                         onSelect={(selectedDate) => {
-                          if (selectedDate === date) return;
+                          if (
+                            !selectedDate ||
+                            (selectedDate === date && !error)
+                          )
+                            return;
                           setDate(selectedDate);
                           setTime("");
                           setSlotLoading(true);
@@ -321,7 +507,13 @@ export function BookingForm({ initialService }: { initialService: string }) {
                                 key={t}
                                 className={time === t ? "selected" : ""}
                                 aria-pressed={time === t}
-                                onClick={() => setTime(t)}
+                                onClick={() => {
+                                  if (futureSlot(date, t)) setTime(t);
+                                  else
+                                    setSlots((current) =>
+                                      current.filter((slot) => slot !== t),
+                                    );
+                                }}
                               >
                                 {t}
                               </button>
@@ -338,7 +530,11 @@ export function BookingForm({ initialService }: { initialService: string }) {
                   </div>
                 )}
                 {step === 3 && (
-                  <form onSubmit={submit} className="customer-form">
+                  <form
+                    id="jaguar-appointment"
+                    onSubmit={submit}
+                    className="customer-form"
+                  >
                     <div className="booking-summary">
                       <div>
                         <strong>{chosen?.name}</strong>
@@ -362,7 +558,7 @@ export function BookingForm({ initialService }: { initialService: string }) {
                         <span>{chosen?.duration} min</span>
                       </div>
                       <div className="summary-service-total">
-                        <span>Total del servicio</span>
+                        <span>Total con IVA</span>
                         <strong>${chosen?.price}</strong>
                       </div>
                     </div>
@@ -399,7 +595,7 @@ export function BookingForm({ initialService }: { initialService: string }) {
                           type="tel"
                           autoComplete="tel"
                           placeholder="Tu número de contacto"
-                          pattern="[+0-9 ()\-]{7,20}"
+                          pattern={String.raw`[+0-9 \(\)\-]{7,20}`}
                           required
                           value={customer.phone}
                           onChange={(e) =>
@@ -407,28 +603,42 @@ export function BookingForm({ initialService }: { initialService: string }) {
                           }
                         />
                       </label>
-                      <label className="customer-email">
-                        Correo electrónico
-                        <input
-                          name="email"
-                          type="email"
-                          autoComplete="email"
-                          placeholder="nombre@correo.com"
-                          maxLength={200}
-                          required
-                          value={customer.email}
-                          onChange={(e) =>
-                            setCustomer({ ...customer, email: e.target.value })
-                          }
-                        />
-                      </label>
+                      {!portal && (
+                        <label className="customer-email">
+                          Correo electrónico
+                          <input
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            placeholder="nombre@correo.com"
+                            maxLength={200}
+                            required
+                            value={customer.email}
+                            onChange={(e) =>
+                              setCustomer({
+                                ...customer,
+                                email: e.target.value,
+                              })
+                            }
+                          />
+                        </label>
+                      )}
                     </div>
+                    {portal && (
+                      <label className="booking-consent">
+                        <input type="checkbox" name="acceptData" required />
+                        Acepto que Jaguar envíe mi nombre, teléfono y datos de
+                        la cita a Medicloud para gestionar esta reserva.
+                      </label>
+                    )}
                     <p className="sample-note">
-                      {demo
-                        ? "Vista de demostración: no introduzcas datos reales. No se enviará ninguna reserva. "
-                        : "Usaremos tu nombre, teléfono y correo para gestionar la cita y su confirmación. "}
+                      {portal
+                        ? ""
+                        : demo
+                          ? "Vista de demostración: no introduzcas datos reales. No se enviará ninguna reserva. "
+                          : "Usaremos tu nombre, teléfono y correo para gestionar la cita y su confirmación. "}
                       <a href="/privacidad" target="_blank" rel="noreferrer">
-                        Consulta la información de privacidad
+                        Privacidad
                       </a>
                       {" · "}
                       <a href="/condiciones" target="_blank" rel="noreferrer">
@@ -436,18 +646,6 @@ export function BookingForm({ initialService }: { initialService: string }) {
                       </a>
                       .
                     </p>
-                    <Button type="submit" disabled={saving || demo}>
-                      {saving ? (
-                        <>
-                          <LoaderCircle className="spinner" size={16} />
-                          Guardando reserva…
-                        </>
-                      ) : demo ? (
-                        "Agenda pendiente de habilitar"
-                      ) : (
-                        "Confirmar mi reserva"
-                      )}
-                    </Button>
                   </form>
                 )}
               </>
@@ -462,13 +660,33 @@ export function BookingForm({ initialService }: { initialService: string }) {
             {step > 0 ? (
               <button
                 onClick={() => go(step - 1)}
-                disabled={saving}
+                disabled={saving || loading}
                 className="previous"
               >
                 Volver
               </button>
             ) : (
               <span className="booking-footnote">TU MOMENTO, A TU MEDIDA.</span>
+            )}
+            {step === 3 && !loading && (
+              <Button
+                type="submit"
+                form="jaguar-appointment"
+                disabled={saving || demo}
+              >
+                {saving ? (
+                  <>
+                    <LoaderCircle className="spinner" size={16} />
+                    {test ? "Validando prueba…" : "Guardando reserva…"}
+                  </>
+                ) : test ? (
+                  "Validar prueba"
+                ) : demo ? (
+                  "Agenda pendiente de habilitar"
+                ) : (
+                  "Confirmar mi reserva"
+                )}
+              </Button>
             )}
             {step < 3 && (
               <Button
@@ -480,7 +698,7 @@ export function BookingForm({ initialService }: { initialService: string }) {
                       ? professional
                       : date && time && !slotLoading)
                 }
-                onClick={() => go(step + 1)}
+                onClick={() => (step === 2 ? void review() : go(step + 1))}
               >
                 Continuar
               </Button>

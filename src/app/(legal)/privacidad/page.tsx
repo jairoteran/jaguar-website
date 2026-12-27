@@ -11,11 +11,11 @@ export default function PrivacyPage() {
   return (
     <article>
       <h1>Tu privacidad</h1>
-      <p>Actualizado el 13 de diciembre de 2026.</p>
+      <p>Actualizado el 22 de diciembre de 2026.</p>
       <p>
-        Esta página explica el funcionamiento de la web y de su agenda de
-        demostración. La oferta de servicios y membresías corresponde a la
-        información facilitada por el estudio.
+        Esta página explica el funcionamiento de la web y de su agenda. La
+        oferta de servicios y membresías corresponde a la información facilitada
+        por el estudio.
       </p>
       <h2>Quién está detrás de la web</h2>
       <p>
@@ -63,14 +63,15 @@ export default function PrivacyPage() {
         autorización expresa y puede desactivarse en las preferencias. Consulta
         los detalles en <a href="/cookies">Cookies y servicios externos</a>.
       </p>
-      <h2>Reservas y fidelidad: siguiente etapa</h2>
+      <h2>Reservas con Medicloud</h2>
       <p>
-        La futura conexión al sistema de reservas del estudio aún no está
-        integrada. Antes de habilitarla se informará de los datos necesarios,
-        finalidades, base jurídica, proveedor, destinatarios, posibles
-        transferencias internacionales y plazos de conservación. La información
-        de reservas no se utilizará para publicidad sin una base jurídica
-        adecuada y una información específica.
+        Cuando eliges un servicio, consultamos profesionales y horarios en
+        Medicloud. Al enviar el formulario con tu autorización, compartimos tu
+        nombre, teléfono, servicio, profesional y hora con Medicloud para
+        gestionar tu cita. En modo de prueba se envían los datos para validarlos
+        sin crear una cita. Usa datos ficticios en ese modo. La información de
+        reservas no se utilizará para publicidad sin una base jurídica adecuada
+        y una información específica.
       </p>
       <h2>Tus derechos</h2>
       <p>
@@ -85,7 +86,7 @@ export default function PrivacyPage() {
         Escribe a <a href={`mailto:${business.email}`}>{business.email}</a>{" "}
         indicando tu solicitud. No envíes documentos de identidad ni información
         sensible sin que sea necesario para tramitarla. No se toman decisiones
-        automatizadas sobre visitantes en esta demostración.
+        automatizadas sobre visitantes.
       </p>
       <h2>Qué falta antes del lanzamiento</h2>
       <p>

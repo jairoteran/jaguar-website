@@ -95,7 +95,7 @@
   border: 1px solid #ffffff30;
   background: #191919;
   color: #eee;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto;
 }
 .booking-dialog::backdrop {
   background: #000b;
@@ -202,5 +202,385 @@
   }
   .selected-service-summary button {
     font-size: 0.75rem;
+  }
+}
+
+.booking-dialog:has(.booking-success) {
+  width: min(540px, calc(100% - 24px));
+}
+.site .booking-dialog:has(.booking-success) .booking-panel {
+  background: transparent;
+}
+.booking-dialog .booking-success {
+  padding: clamp(4px, 2vh, 22px) 0 0;
+}
+.booking-dialog .success-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 18px;
+}
+.booking-dialog .booking-success p {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.booking-dialog .booking-success .eyebrow {
+  font-size: 0.66rem;
+  margin: 0 0 10px;
+}
+.booking-dialog .booking-success h3 {
+  font-size: clamp(1.45rem, 5.6vw, 2rem);
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+.booking-receipt {
+  margin: 26px 0 0;
+  font-size: 0.9rem;
+  font-variant-numeric: lining-nums;
+}
+.booking-receipt div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #ffffff26;
+}
+.booking-receipt dt {
+  text-align: left;
+  color: #bdbdbd;
+}
+.booking-receipt dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-weight: 500;
+}
+.booking-receipt div:last-child {
+  padding-bottom: 4px;
+}
+@media (max-width: 420px) {
+  .booking-receipt {
+    font-size: 0.82rem;
+  }
+}
+
+/* Compact reservation flow */
+.site .booking-dialog .booking-dialog-header {
+  align-items: center;
+  padding: 14px 22px;
+}
+.site .booking-dialog .booking-panel:not(:has(.booking-success)) {
+  padding: 16px 22px;
+}
+.site .booking-dialog .stepper {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.site .booking-dialog .stepper li {
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+}
+.site .booking-dialog .demo-notice {
+  margin-bottom: 12px;
+  padding: 6px 10px;
+}
+.booking-dialog .step-heading,
+.booking-dialog .compact-date {
+  display: none;
+}
+.site .booking-dialog .booking-step h3 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+}
+.booking-dialog .selected-service-summary {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+.booking-dialog .selected-service-summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.booking-dialog .selected-service-summary small {
+  display: none;
+}
+.site .booking-dialog .booking-navigation {
+  margin-top: 14px;
+}
+.booking-dialog .previous {
+  border: 1px solid #ffffff75;
+  color: #eee;
+  min-height: 44px;
+  padding: 9px 22px;
+  cursor: pointer;
+}
+.booking-dialog .previous:hover {
+  border-color: white;
+  background: #ffffff10;
+}
+.site .booking-dialog .customer-form .booking-consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.site .booking-dialog .customer-form .booking-consent input {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #ddd;
+}
+.booking-dialog .calendar-and-slots {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.site .booking-dialog .available-times .time-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.booking-dialog .calendar-help {
+  display: none;
+}
+.booking-dialog .calendar-caption {
+  margin: 6px 0 0;
+  padding-top: 8px;
+}
+.booking-dialog .calendar-toolbar {
+  margin-bottom: 6px;
+}
+.booking-dialog .booking-calendar td,
+.booking-dialog .booking-calendar td button {
+  height: 32px;
+}
+.site .booking-dialog .option {
+  padding: 11px 14px;
+}
+.site .booking-dialog .option-list {
+  gap: 8px;
+}
+.site .booking-dialog .option > span:first-child:not(.professional-avatar) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+  text-align: left;
+}
+.site .booking-dialog .option small {
+  margin: 0;
+  white-space: nowrap;
+}
+@media (max-height: 790px), (max-width: 660px) {
+  .site .booking-dialog .booking-dialog-header {
+    padding: 10px 16px;
+  }
+  .site .booking-dialog .booking-dialog-header .eyebrow {
+    display: none;
+  }
+  .site .booking-dialog .booking-dialog-header h2 {
+    font-size: clamp(1.1rem, 4.8vw, 1.45rem);
+  }
+  .site .booking-dialog .booking-panel:not(:has(.booking-success)) {
+    padding: 12px 14px;
+  }
+  .site .booking-dialog .stepper {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+  .site .booking-dialog .booking-navigation {
+    margin-top: 10px;
+  }
+  .site .booking-dialog .demo-notice {
+    font-size: 0.72rem;
+    margin-bottom: 10px;
+  }
+  .site .booking-dialog .booking-step h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+  }
+  .booking-dialog .selected-service-summary {
+    margin-bottom: 10px;
+    padding: 7px 10px;
+  }
+  .booking-dialog .selected-service-summary strong {
+    font-size: 0.85rem;
+  }
+  .booking-dialog .booking-calendar {
+    padding: 8px;
+  }
+  .booking-dialog .booking-calendar td,
+  .booking-dialog .booking-calendar td button {
+    height: 29px;
+  }
+  .site .booking-dialog .customer-form {
+    gap: 10px;
+  }
+  .site .booking-dialog .customer-form .booking-summary {
+    padding: 10px;
+    gap: 6px;
+  }
+  .site .booking-dialog .summary-service-total {
+    padding-top: 6px;
+  }
+}
+@media (max-width: 660px), (max-height: 670px) {
+  .booking-dialog .calendar-and-slots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .booking-dialog .booking-calendar {
+    display: none;
+  }
+  .booking-dialog .compact-date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+  .site .booking-dialog .compact-date input {
+    color-scheme: dark;
+    margin: 0;
+    padding: 7px 10px;
+    width: 75%;
+    min-width: 0;
+    min-height: 40px;
+    font-size: 16px;
+  }
+  .site .booking-dialog .available-times .time-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .site .booking-dialog .available-times .field-label {
+    margin-bottom: 6px;
+  }
+  .site .booking-dialog .stepper li {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .site .booking-dialog .stepper li > span {
+    width: 23px;
+    height: 23px;
+  }
+  .site .booking-dialog .stepper small {
+    font-size: 0.62rem;
+  }
+  .site .booking-dialog .booking-summary .summary-appointment {
+    margin-left: auto;
+    text-align: right;
+  }
+  .site .booking-dialog .customer-fields {
+    gap: 8px;
+  }
+  .site .booking-dialog .customer-fields input {
+    font-size: 16px;
+    margin-top: 3px;
+  }
+  .site .booking-dialog .booking-summary {
+    font-size: 0.78rem;
+  }
+  .site .booking-dialog .customer-form .booking-consent {
+    font-size: 0.77rem;
+  }
+}
+@media (max-height: 705px) {
+  .site .booking-dialog .stepper li:not(.current) {
+    display: none;
+  }
+  .site .booking-dialog .stepper li.current {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .site .booking-dialog .stepper {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    position: absolute;
+    left: 16px;
+    top: 19px;
+    z-index: 6;
+  }
+  .site .booking-dialog:has(.stepper) .booking-dialog-header h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .site .booking-dialog .booking-dialog-header {
+    padding-block: 6px;
+  }
+  .site .booking-dialog .booking-summary .summary-service-total strong {
+    font-size: 1.1rem;
+  }
+  .site .booking-dialog .booking-step h3 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .site .booking-dialog .customer-form {
+    gap: 7px;
+  }
+  .site .booking-dialog .customer-fields input {
+    min-height: 36px;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 430px) {
+  .site .booking-dialog .booking-navigation {
+    gap: 8px;
+  }
+  .site .booking-dialog .booking-navigation :is(.button, .previous) {
+    padding-inline: 12px;
+    font-size: 0.8rem;
+  }
+}
+@media (max-height: 620px) {
+  .site .booking-dialog .booking-panel:not(:has(.booking-success)) {
+    padding: 8px 12px;
+  }
+  .site .booking-dialog .customer-form .booking-summary {
+    padding: 7px;
+    gap: 4px;
+  }
+  .site .booking-dialog .booking-summary .summary-service-total {
+    padding-top: 4px;
+    margin-top: 0;
+  }
+  .site .booking-dialog .customer-form .booking-consent {
+    font-size: 0.75rem;
+  }
+  .site .booking-dialog .demo-notice {
+    padding: 4px 6px;
+    margin-bottom: 6px;
+  }
+}
+@media (max-height: 540px) and (min-width: 640px) {
+  .site .booking-dialog .calendar-and-slots {
+    grid-template-columns: 1fr 2fr;
+  }
+  .site .booking-dialog .compact-date {
+    display: block;
+  }
+  .site .booking-dialog .compact-date input {
+    width: 100%;
+  }
+  .site .booking-dialog .option-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .site .booking-dialog .available-times .time-grid {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
